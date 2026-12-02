@@ -1,8 +1,24 @@
 # Lingo oyun ayarları
-# Değeri "evet" ya da "hayır" yapıp kaydedin; # ile başlayan satırlar yok sayılır.
+# "evet / hayır" satırlarını değiştirip kaydedin; # ile başlayan satırlar yok sayılır.
 
 # Tahminler Türkçe sözlükte aransın mı? Kapatılırsa her harf dizisi kabul edilir.
 sözlük kontrolü: evet
 
 # İki takım modunda sıra rakibe geçince kelimeden rastgele bir harf açılsın mı? (TV kuralı)
 bonus harf: hayır
+
+# Liderlik tablosu açık mı? Kapatılırsa hiçbir skor kaydedilmez.
+liderlik tablosu: evet
+
+# Skorların toplandığı adres. Boş bırakılırsa skorlar yalnızca oynanan
+# cihazda kalır. Ortak bir tablo için docs/liderlik-kurulumu.md dosyasına bakın.
+skor adresi: 
+
+# Okul hesabıyla (Google) giriş için istemci kimliği. Boşsa o düğme görünmez.
+google istemci kimliği: 
+
+# Okul kodu ile girişte istenecek kod. Boşsa her kod kabul edilir.
+okul kodu: 
+
+# Giriş ekranında ve tabloda görünecek okul adı.
+okul adı: 

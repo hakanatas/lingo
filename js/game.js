@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var root = typeof window !== 'undefined' ? window : {};
   var L = window.LingoLogic;
   var WORDS = window.LINGO_WORDS;   // Sunucu varsa api/words ile değiştirilir.
   var serverAvailable = false;
@@ -10,6 +11,8 @@
   // Uzunluğa göre yüklenen Türkçe sözlük: { 5: Set(...) }. Yüklenene kadar tahminler denetlenmez.
   var dictionaries = {};
   var dictionaryLoading = {};
+  // Kelime zorluk kademeleri: { kelime: 1..5 }. Yüklenene kadar tüm kelimeler eşit sayılır.
+  var difficulty = null;
   var $ = function (id) { return document.getElementById(id); };
 
   var MAX_ATTEMPTS = 5;
@@ -28,7 +31,11 @@
     length: 5,
     timer: 20,
     wordsPerGame: 5,
-    theme: 'tv'
+    theme: 'yesil',
+    themePicked: false,
+    ramp: true,
+    music: false,
+    musicVolume: 0.35
   };
   var DEFAULT_STATS = {
     gamesPlayed: 0, wordsPlayed: 0, wordsSolved: 0,
@@ -65,6 +72,11 @@
 
   /* ---------- Başlangıç ekranı ---------- */
   function initStartScreen() {
+    if (settings.theme === 'tv' && !settings.themePicked) {
+      // Yeşil artık varsayılan; eskiden kaydedilmiş varsayılanı taşı.
+      settings.theme = 'yesil';
+      save('lingo.settings', settings);
+    }
     document.body.setAttribute('data-theme', settings.theme);
 
     var lenSeg = $('opt-length');
@@ -182,6 +194,21 @@
     return { name: name, score: 0, lingos: 0, card: card, hopper: L.createHopper(card), solved: 0 };
   }
 
+  /**
+   * Sıradaki kelimenin hedef zorluk kademesi (1 = en kolay, 5 = en zor).
+   * Oyun ilerledikçe yükselir. "Zorluk artışı" ayarı kapalıysa hep orta kademe.
+   */
+  function currentTier() {
+    if (!settings.ramp || !difficulty) return 0;   // 0 = kademe gözetme
+    if (state.mode === 'tournament') {
+      var st = state.tour;
+      if (st.stage === 'final') return L.DIFFICULTY_TIERS;
+      if (st.stage === 'semi') return L.DIFFICULTY_TIERS - 1;
+      return L.tierForProgress(st.round, st.rounds);
+    }
+    return L.tierForProgress(state.wordIndex, state.totalWords);
+  }
+
   function chooseWord() {
     var list = WORDS[state.length];
     if (state.mode === 'daily') {
@@ -189,25 +216,30 @@
       var rng = L.seededRandom(L.dateSeed(todayKey()));
       return L.pickWord(list, rng);
     }
-    if (state.mode === 'tournament') return chooseUnusedWord(state.length);
-    var w;
-    var guard = 0;
-    do {
-      w = L.pickWord(list);
-      guard++;
-    } while (state.usedWords.indexOf(w) !== -1 && guard < 50);
+    var tier = currentTier();
+    if (state.mode === 'tournament') return chooseUnusedWord(state.length, tier);
+    var used = state.usedWords;
+    var w = tier
+      ? L.pickWordByTier(list, tier, difficulty, null, function (c) { return used.indexOf(c) !== -1; })
+      : null;
+    if (!w) {
+      var guard = 0;
+      do { w = L.pickWord(list); guard++; } while (used.indexOf(w) !== -1 && guard < 50);
+    }
     state.usedWords.push(w);
     return w;
   }
 
   /** Cihazda daha önce çıkmamış bir kelime seçer; havuz bitince o uzunluğun kaydı sıfırlanır. */
-  function chooseUnusedWord(length) {
+  function chooseUnusedWord(length, tier) {
     var used = load(USED_KEY, {});
     var list = WORDS[length];
     var usedList = Array.isArray(used[length]) ? used[length] : [];
-    var fresh = list.filter(function (w) { return usedList.indexOf(w) === -1; });
-    if (!fresh.length) { usedList = []; fresh = list.slice(); }
-    var w = L.pickWord(fresh);
+    var isUsed = function (w) { return usedList.indexOf(w) !== -1; };
+    var fresh = list.filter(function (w) { return !isUsed(w); });
+    if (!fresh.length) { usedList = []; fresh = list.slice(); isUsed = function () { return false; }; }
+    var w = tier ? L.pickWordByTier(list, tier, difficulty, null, isUsed) : L.pickWord(fresh);
+    if (!w) w = L.pickWord(fresh);
     usedList.push(w);
     used[length] = usedList;
     save(USED_KEY, used);
@@ -555,6 +587,12 @@
     stats.lastDaily = todayKey();
     save('lingo.stats', stats);
 
+    if (solved) {
+      submitScore('daily', L.wordScore(state.length, state.attempt), {
+        length: state.length, words: 1, solved: 1
+      });
+    }
+
     setTimeout(function () { showDailyResult(record); }, 600);
   }
 
@@ -629,6 +667,8 @@
     });
     html += '</div>';
     if (state.mode === 'solo') html += '<p>En iyi skorun: <b>' + stats.bestScore + '</b></p>';
+    var top = state.teams.reduce(function (m, t) { return t.score > m.score ? t : m; }, state.teams[0]);
+    submitScore(state.mode, best, { length: state.length, words: state.totalWords, solved: top.solved, lingos: top.lingos });
     html += '<div class="btn-row"><button class="btn" id="btn-again">Tekrar oyna</button><button class="btn secondary" id="btn-menu">Ana menü</button></div>';
     showModal(html);
     var mode = state.mode;
@@ -680,7 +720,10 @@
     if (state.mode === 'tournament') {
       $('round-label').textContent = tourStageLabel() + ' · ' + tourProgressLabel();
     } else {
-      $('round-label').textContent = state.mode === 'daily' ? '' : 'Kelime ' + (state.wordIndex + 1) + ' / ' + state.totalWords;
+      var label = state.mode === 'daily' ? '' : 'Kelime ' + (state.wordIndex + 1) + ' / ' + state.totalWords;
+      var tier = state.mode === 'daily' ? 0 : currentTier();
+      if (tier) label += ' · ' + tierName(tier);
+      $('round-label').textContent = label;
     }
   }
 
@@ -873,7 +916,7 @@
       '<h2>Nasıl oynanır?</h2>' +
       '<p>Aranan kelimenin <b>ilk harfi</b> verilir. Aynı uzunlukta, aynı harfle başlayan bir kelime yazıp ENTER\'a bas. Tahminin Türkçe sözlükte bulunmalı; sözlükte olmayan kelime hak yakmaz, yeniden denersin. Toplam <b>5 tahmin</b> hakkın var. İlk harf hazır yazılıdır; istersen sen de yazabilirsin, oyun onu ilk kutuya sayar.</p>' +
       '<div class="legend">' +
-      '<div class="legend-row"><div class="cell correct">K</div><span>Harf doğru ve <b>doğru yerde</b> (kırmızı kare). Sonraki satıra taşınır.</span></div>' +
+      '<div class="legend-row"><div class="cell correct">K</div><span>Harf doğru ve <b>doğru yerde</b> (yeşil). Sonraki satıra taşınır.</span></div>' +
       '<div class="legend-row"><div class="cell present">A</div><span>Harf kelimede var ama <b>yanlış yerde</b> (sarı daire).</span></div>' +
       '<div class="legend-row"><div class="cell absent">Z</div><span>Harf kelimede yok.</span></div>' +
       '</div>' +
@@ -933,13 +976,36 @@
   function showSettings() {
     showModal(
       '<h2>Ayarlar</h2>' +
-      '<div class="setting"><label>Renk teması<small>TV: kırmızı kare / sarı daire · Wordle: yeşil / sarı</small></label><select id="set-theme"><option value="tv"' + (settings.theme === 'tv' ? ' selected' : '') + '>TV (Lingo)</option><option value="wordle"' + (settings.theme === 'wordle' ? ' selected' : '') + '>Wordle</option></select></div>' +
+      '<div class="setting"><label>Renk teması<small>Doğru harf hangi renk olsun? Sarı daire ve gri her temada aynı.</small></label><select id="set-theme">' +
+      '<option value="yesil"' + (settings.theme === 'yesil' ? ' selected' : '') + '>Yeşil (varsayılan)</option>' +
+      '<option value="tv"' + (settings.theme === 'tv' ? ' selected' : '') + '>Klasik TV (kırmızı kare)</option>' +
+      '<option value="wordle"' + (settings.theme === 'wordle' ? ' selected' : '') + '>Wordle</option></select></div>' +
+      '<div class="setting"><label for="set-ramp">Zorluk artışı<small>Açıkken oyun kolay kelimeyle başlar, her kelimede biraz zorlaşır.</small></label><input type="checkbox" id="set-ramp"' + (settings.ramp ? ' checked' : '') + '></div>' +
+      (musicSupported()
+        ? '<div class="setting"><label for="set-music">Arka plan müziği<small>Sakin bir fon. Sınıfta rahatsız etmemesi için varsayılan olarak kapalıdır.</small></label><input type="checkbox" id="set-music"' + (settings.music ? ' checked' : '') + '></div>' +
+          '<div class="setting"><label for="set-music-vol">Müzik sesi<small><span id="set-music-vol-val">' + Math.round(settings.musicVolume * 100) + '%</span></small></label><input type="range" id="set-music-vol" min="0" max="100" step="5" value="' + Math.round(settings.musicVolume * 100) + '"></div>'
+        : '') +
       '<p style="margin-top:14px;color:var(--muted);font-size:13px">Harf sayısı, süre ve kelime sayısı ana menüden seçilir.</p>'
     );
     $('set-theme').addEventListener('change', function (e) {
-      settings.theme = e.target.value; save('lingo.settings', settings);
+      settings.theme = e.target.value;
+      settings.themePicked = true;
+      save('lingo.settings', settings);
       document.body.setAttribute('data-theme', settings.theme);
     });
+    $('set-ramp').addEventListener('change', function (e) {
+      settings.ramp = !!e.target.checked; save('lingo.settings', settings);
+      if (state) renderStatus();
+    });
+    if (musicSupported()) {
+      $('set-music').addEventListener('change', function (e) { setMusic(!!e.target.checked); });
+      $('set-music-vol').addEventListener('input', function (e) {
+        settings.musicVolume = (Number(e.target.value) || 0) / 100;
+        save('lingo.settings', settings);
+        root.LingoMusic.setVolume(settings.musicVolume);
+        $('set-music-vol-val').textContent = Math.round(settings.musicVolume * 100) + '%';
+      });
+    }
   }
 
   /* ---------- Yardımcılar ---------- */
@@ -1345,6 +1411,10 @@
       '<h3>Lig puan durumu</h3>' + tourStandingsTable(0) +
       '<div class="btn-row"><button class="btn" id="btn-tour-again">Yeni turnuva</button><button class="btn secondary" id="btn-menu">Ana menü</button></div>';
     showModal(html);
+    // Turnuvayı yöneten kişi giriş yaptıysa şampiyonun puanı onun adına yazılır.
+    submitScore('tournament', champion.score, {
+      words: champion.played, solved: champion.solved, lingos: champion.lingos
+    });
     $('btn-tour-again').addEventListener('click', function () { closeModal(); state = null; $('screen-game').classList.add('hidden'); showTourSetup(); });
     $('btn-menu').addEventListener('click', function () { closeModal(); goHome(); });
   }
@@ -1394,6 +1464,7 @@
     }
   });
 
+  initAuth();
   $('btn-help').addEventListener('click', showHelp);
   $('btn-stats').addEventListener('click', showStats);
   $('btn-settings').addEventListener('click', showSettings);
@@ -1425,6 +1496,9 @@
   initStartScreen();
   loadServerWords();
   loadServerConfig();
+  loadDifficulty();
+  initMusic();
+  if (!ident().isSignedIn()) showLogin();
 
   /** O anki kelime uzunluğu için yüklü sözlük (yoksa null). */
   function currentDictionary() {
@@ -1458,6 +1532,258 @@
       .then(function () { dictionaryLoading[length] = false; });
   }
 
+  /* ---------- Giriş (kimlik) ---------- */
+
+  function ident() { return root.LingoIdentity; }
+  function board() { return root.LingoBoard; }
+
+  /** Giriş ekranını gösterir; ayarlar okunduğu anda düğmeler güncellenir. */
+  function showLogin() {
+    stopTimer();
+    state = null;
+    ['screen-game', 'screen-tour', 'screen-start'].forEach(function (id) { $(id).classList.add('hidden'); });
+    $('screen-login').classList.remove('hidden');
+    renderLoginOptions();
+  }
+
+  function renderLoginOptions() {
+    var g = $('login-google');
+    if (g) g.classList.toggle('hidden', !ident().googleAvailable(serverConfig.googleClientId));
+    var sn = $('login-school-name');
+    if (sn) sn.textContent = serverConfig.schoolName ? serverConfig.schoolName + ' · Lingo' : '';
+    var code = $('in-code');
+    if (code && serverConfig.schoolCode && !code.value) code.placeholder = 'örn. ' + serverConfig.schoolCode;
+    var note = $('login-note');
+    if (note) {
+      note.textContent = board().isShared()
+        ? 'Ortak liderlik tablosu açık: okul kodu ya da okul hesabıyla girenlerin skorları sınıf tablosuna işlenir.'
+        : 'Ortak tablo kurulu değil; şimdilik tüm skorlar yalnızca bu cihazda tutulur.';
+    }
+  }
+
+  /** Giriş sonrası ana menüye geçer. */
+  function afterSignIn() {
+    renderIdentity();
+    $('screen-login').classList.add('hidden');
+    $('screen-start').classList.remove('hidden');
+    renderTourResume();
+    var me = ident().current();
+    if (me) toast('Hoş geldin, ' + me.name);
+  }
+
+  function renderIdentity() {
+    var me = ident().current();
+    var btn = $('btn-who');
+    if (!btn) return;
+    if (!me) { btn.classList.add('hidden'); return; }
+    btn.classList.remove('hidden');
+    $('who-badge').textContent = ident().initials(me.name);
+    $('who-name').textContent = me.name;
+    btn.title = me.name + (me.shared ? '' : ' (misafir)');
+  }
+
+  function showAccount() {
+    var me = ident().current();
+    if (!me) { closeModal(); showLogin(); return; }
+    var kindLabel = { guest: 'Misafir', school: 'Okul kodu', google: 'Okul hesabı' }[me.kind] || me.kind;
+    var best = board().personalBest(me.id);
+    showModal(
+      '<h2>Hesabım</h2>' +
+      '<div class="stat-grid">' +
+      '<div class="stat"><b>' + escapeHtml(me.name) + '</b><span>ad</span></div>' +
+      '<div class="stat"><b>' + kindLabel + '</b><span>giriş türü</span></div>' +
+      '<div class="stat"><b>' + best + '</b><span>en iyi skor</span></div>' +
+      '</div>' +
+      (me.shared
+        ? '<p>Skorların ortak liderlik tablosuna yazılıyor.</p>'
+        : '<p>Misafir oynuyorsun: skorların <b>yalnızca bu cihazda</b> tutuluyor. Ortak tabloya girmek için çıkıp okul koduyla gir.</p>') +
+      '<div class="btn-row"><button class="btn secondary" id="btn-signout">Çıkış yap</button><button class="btn ghost" id="btn-acc-close">Kapat</button></div>'
+    );
+    $('btn-signout').addEventListener('click', function () {
+      ident().signOut();
+      closeModal();
+      renderIdentity();
+      showLogin();
+    });
+    $('btn-acc-close').addEventListener('click', closeModal);
+  }
+
+  function initAuth() {
+    $('btn-code').addEventListener('click', function () {
+      var res = ident().signInSchool($('in-code').value, $('in-name').value, $('in-no').value,
+        serverConfig.schoolCode, serverConfig.schoolName);
+      if (res && res.error) { $('code-status').textContent = res.error; return; }
+      $('code-status').textContent = '';
+      afterSignIn();
+    });
+    $('in-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btn-code').click(); });
+    $('in-no').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btn-code').click(); });
+
+    $('btn-guest').addEventListener('click', function () {
+      ident().signInGuest($('in-guest').value);
+      afterSignIn();
+    });
+    $('in-guest').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btn-guest').click(); });
+
+    $('btn-google').addEventListener('click', function () {
+      $('google-status').textContent = 'Google penceresi açılıyor…';
+      ident().signInGoogle(serverConfig.googleClientId).then(function () {
+        $('google-status').textContent = '';
+        afterSignIn();
+      }, function (err) {
+        $('google-status').textContent = String(err && err.message || err);
+      });
+    });
+
+    $('btn-who').addEventListener('click', showAccount);
+    $('btn-board').addEventListener('click', showLeaderboard);
+    renderIdentity();
+  }
+
+  /* ---------- Liderlik tablosu ---------- */
+
+  var MODE_LABELS = { solo: 'Tek oyuncu', duo: 'İki takım', daily: 'Günün kelimesi', tournament: 'Sınıf turnuvası' };
+
+  /** Oyun sonunda skoru kaydeder. */
+  function submitScore(mode, score, extra) {
+    if (serverConfig.leaderboard === false) return;
+    var me = ident().current();
+    if (!me) return;
+    board().submit(me, Object.assign({ mode: mode, score: score }, extra || {}))
+      .then(function (res) {
+        if (res && res.saved && res.shared) toast('Skor sınıf tablosuna yazıldı');
+      });
+  }
+
+  function boardRowsHtml(rows, myId) {
+    if (!rows || !rows.length) return '<p class="status">Henüz skor yok. İlk sırayı sen al.</p>';
+    return '<div class="standings board-list">' + rows.map(function (r, i) {
+      var mine = myId && r.playerId === myId;
+      return '<div class="standing' + (mine ? ' active' : '') + '" style="--team-color:' + TEAM_COLORS[i % TEAM_COLORS.length] + '">' +
+        '<span class="rank">' + (i + 1) + '</span>' +
+        '<span class="name"><span>' + escapeHtml(r.name || '—') +
+        (r.number ? ' <span class="team-turn-tag">' + escapeHtml(r.number) + '</span>' : '') + '</span>' +
+        '<span class="meta">' + (MODE_LABELS[r.mode] || r.mode || '') +
+        (r.solved ? ' · ' + r.solved + ' kelime' : '') + (r.lingos ? ' · ' + r.lingos + ' LINGO' : '') + '</span></span>' +
+        '<span class="pts">' + (Number(r.score) || 0) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function showLeaderboard() {
+    var me = ident().current();
+    var myId = me ? me.id : '';
+    var shared = board().isShared();
+    showModal(
+      '<h2>Liderlik tablosu</h2>' +
+      (shared ? '<div class="segmented board-tabs" id="board-tabs"><button data-scope="shared" class="active">Sınıf / okul</button><button data-scope="local">Bu cihaz</button></div>' : '') +
+      '<div id="board-body"><p class="status">Yükleniyor…</p></div>' +
+      (shared ? '' : '<p class="status">Ortak tablo kurulmadığı için yalnızca bu cihazdaki skorlar görünüyor. Kurulum: docs/liderlik-kurulumu.md</p>')
+    );
+
+    function renderScope(scope) {
+      var body = $('board-body');
+      if (scope === 'local' || !shared) {
+        body.innerHTML = boardRowsHtml(board().localTop(20), myId);
+        return;
+      }
+      body.innerHTML = '<p class="status">Sınıf tablosu yükleniyor…</p>';
+      board().remoteTop(20).then(function (rows) {
+        if (rows === null) {
+          body.innerHTML = '<p class="status">Ortak tabloya ulaşılamadı. Bu cihazdaki skorlar:</p>' +
+            boardRowsHtml(board().localTop(20), myId);
+          return;
+        }
+        body.innerHTML = boardRowsHtml(rows, myId);
+      });
+    }
+
+    if (shared) {
+      var tabs = $('board-tabs');
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        Array.prototype.forEach.call(tabs.children, function (b) { b.classList.toggle('active', b === btn); });
+        renderScope(btn.dataset.scope);
+      });
+    }
+    renderScope(shared ? 'shared' : 'local');
+  }
+
+  /* ---------- Arka plan müziği ---------- */
+
+  function musicSupported() {
+    return !!(root.LingoMusic && root.LingoMusic.supported());
+  }
+
+  /** Müziği açar/kapatır, ayarı kaydeder ve düğmeyi günceller. */
+  function setMusic(want) {
+    if (!musicSupported()) return;
+    var m = root.LingoMusic;
+    m.setVolume(settings.musicVolume);
+    if (want) m.start(); else m.stop();
+    settings.music = !!want;
+    save('lingo.settings', settings);
+    renderMusicButton();
+  }
+
+  function renderMusicButton() {
+    var btn = $('btn-music');
+    if (!btn) return;
+    if (!musicSupported()) { btn.classList.add('hidden'); return; }
+    var playing = root.LingoMusic.isOn();
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.classList.toggle('on', playing);
+    btn.title = playing ? 'Müziği kapat' : 'Arka plan müziğini aç';
+  }
+
+  /**
+   * Tarayıcılar sesi ilk kullanıcı hareketine bağlar. Ayar açık kaldıysa
+   * müziği ilk tıklama/tuş anında başlatırız.
+   */
+  function initMusic() {
+    renderMusicButton();
+    var btn = $('btn-music');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        setMusic(!root.LingoMusic.isOn());
+        toast(root.LingoMusic.isOn() ? 'Müzik açık' : 'Müzik kapalı');
+      });
+    }
+    if (!musicSupported() || !settings.music) return;
+    var armed = function () {
+      document.removeEventListener('pointerdown', armed);
+      document.removeEventListener('keydown', armed);
+      root.LingoMusic.setVolume(settings.musicVolume);
+      root.LingoMusic.start();
+      renderMusicButton();
+    };
+    document.addEventListener('pointerdown', armed);
+    document.addEventListener('keydown', armed);
+  }
+
+  /** Kademe adı: oyuncuya "Seviye 3/5 · Orta" diye gösterilir. */
+  function tierName(tier) {
+    var names = ['Çok kolay', 'Kolay', 'Orta', 'Zor', 'Çok zor'];
+    return 'Seviye ' + tier + '/' + L.DIFFICULTY_TIERS + ' · ' + (names[tier - 1] || '');
+  }
+
+  /**
+   * sozluk/zorluk.txt dosyasını yükler. Kelimelerin Türkçedeki kullanım
+   * sıklığına göre 5 kademeye ayrılmış hâlidir; oyun seviye ilerledikçe
+   * daha zor kademelerden kelime seçer. Dosya yoksa tüm kelimeler eşit sayılır.
+   */
+  function loadDifficulty() {
+    if (location.protocol === 'file:' || typeof fetch !== 'function') return;
+    fetch('sozluk/zorluk.txt', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (text) {
+        if (!text) return;
+        var map = L.parseDifficultyText(text);
+        if (Object.keys(map).length) difficulty = map;
+      })
+      .catch(function () { /* dosya yoksa zorluk artışı devre dışı kalır */ });
+  }
+
   /** Kuralları önce sunucudan (api/settings), yoksa depodaki ayarlar.txt dosyasından okur. */
   function loadServerConfig() {
     if (location.protocol === 'file:' || typeof fetch !== 'function') return;
@@ -1466,6 +1792,9 @@
       { url: 'ayarlar.txt', parse: L.parseSettingsText }
     ]).then(function (cfg) {
       if (cfg) serverConfig = Object.assign({}, serverConfig, cfg);
+      board().configure(serverConfig.scoreUrl);
+      if ($('btn-board')) $('btn-board').classList.toggle('hidden', serverConfig.leaderboard === false);
+      if (!$('screen-login').classList.contains('hidden')) renderLoginOptions();
     });
   }
 

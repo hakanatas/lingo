@@ -8,6 +8,9 @@ TRT 1'de yayınlanan **Lingo Türkiye** yarışmasının (ve Hollanda orijinalin
 - Saf HTML / CSS / JavaScript – derleme adımı yok, `index.html` açmak yeterli.
 - Türkçe harf desteği (İ/ı, Ğ, Ş, Ç, Ö, Ü) ve ekran klavyesi; fiziksel klavye de çalışır.
 - Dört mod: **Tek Oyuncu**, **İki Takım** (aynı cihazda sırayla), **Günün Kelimesi** (herkes için aynı kelime, paylaşılabilir sonuç) ve sınıflar için **Sınıf Turnuvası** (2–12 takım, takım başına süre, puan tablosu, yarı final ve final).
+- **Giriş ve liderlik tablosu:** misafir, okul kodu ya da okulun Google hesabıyla girilir; skorlar sınıf tablosunda toplanır ([kurulum](docs/liderlik-kurulumu.md)).
+- **Seviye seviye zorlaşır:** kelimeler Türkçedeki kullanım sıklığına göre 5 kademeye ayrılmıştır; oyun kolaydan başlar, her kelimede biraz zorlaşır.
+- İsteğe bağlı **arka plan müziği** (ses dosyası taşımadan, tarayıcıda üretilir).
 
 ## Nasıl oynanır?
 
@@ -15,9 +18,9 @@ Oyun ilk açılışta adım adım, canlı örneklerle bir tanıtım gösterir (i
 
 1. Kelimenin **ilk harfi** verilir. Aynı uzunlukta, aynı harfle başlayan bir kelime yazıp ENTER'a bas. İlk harf hazır yazılıdır; kelimeyi ilk harfiyle birlikte de yazabilirsin, oyun onu ilk kutuya sayar. Tahminin **Türkçe sözlükte** bulunmalı: 105.000 kelimelik liste çekimli biçimleri de kapsar (`evler`, `geldi`, `kitabı`). Sözlükte olmayan kelime **hak yakmaz**, yeniden denersin.
 2. Her tahminden sonra harfler işaretlenir:
-   - 🟥 **Kırmızı kare**: harf doğru ve doğru yerde. Bir sonraki satıra ipucu olarak taşınır.
+   - 🟩 **Yeşil**: harf doğru ve doğru yerde. Bir sonraki satıra ipucu olarak taşınır.
    - 🟡 **Sarı daire**: harf kelimede var ama yanlış yerde.
-   - ⬜ Gri: harf kelimede yok.
+   - ⬜ **Gri**: harf kelimede yok.
 3. Toplam **5 tahmin** hakkın var. Her tahmin için süre sınırı vardır; süre dolarsa o hak yanar.
 4. Kelimeyi bulunca torbadan **2 top** çekersin:
    - Numaralı top → Lingo kartındaki sayıyı işaretler.
@@ -50,11 +53,68 @@ Sınıfı takımlara bölüp yansıdan yönetmek için tasarlandı.
 | Harf sayısı (4–7) | Ana menü | Yarışmadaki 4/5/6 harfli etaplar ve 7 harfli "Süper Lingo" |
 | Tahmin süresi (0–60 sn) | Ana menü | 0 = süresiz |
 | Kelime sayısı (3/5/10) | Ana menü | Bir oyundaki kelime sayısı |
-| Renk teması | ⚙ Ayarlar | TV (kırmızı kare / sarı daire) veya Wordle (yeşil / sarı) |
+| Renk teması | ⚙ Ayarlar | Yeşil (varsayılan), Klasik TV (kırmızı kare) veya Wordle |
+| Zorluk artışı | ⚙ Ayarlar | Açıkken oyun kolay kelimeyle başlar, her kelimede zorlaşır. Varsayılan açık |
+| Arka plan müziği | ⚙ Ayarlar ya da ♪ düğmesi | Sakin bir fon; sınıfta rahatsız etmemesi için varsayılan kapalı |
 | Sözlük kontrolü | Yönetim paneli ya da `ayarlar.txt` | Tahminler Türkçe sözlükte aransın mı. Varsayılan açık |
 | Bonus harf | Yönetim paneli ya da `ayarlar.txt` | İki takım modunda sıra geçince rakibe bir harf açılır. Varsayılan kapalı |
+| Liderlik tablosu | `ayarlar.txt` | Kapatılırsa hiç skor kaydedilmez. Varsayılan açık |
+| Skor adresi | `ayarlar.txt` | Ortak tablonun adresi. Boşsa skorlar yalnızca o cihazda kalır |
+| Okul kodu / okul adı | `ayarlar.txt` | Giriş ekranında istenen kod ve gösterilen okul adı |
+| Google istemci kimliği | `ayarlar.txt` | Dolduruluca "Okul hesabımla gir" düğmesi belirir |
 
 İstatistikler (oyun, kelime, başarı yüzdesi, deneme dağılımı, LINGO sayısı, günlük seri) tarayıcının `localStorage` alanında tutulur.
+
+## Giriş ve liderlik tablosu
+
+Oyun açılışta kim oynadığını sorar. Üç yol vardır:
+
+| Yol | Gereken | Skor nereye yazılır |
+|-----|---------|---------------------|
+| **Misafir** | Takma ad | Yalnızca o cihaza |
+| **Okul kodu** | Öğretmenin verdiği kod + ad (+ okul numarası) | Ortak sınıf tablosuna |
+| **Okul hesabı** | Okulun Google hesabı | Ortak sınıf tablosuna, adı hesaptan alır |
+
+Kurulum yapılmazsa oyun yine çalışır; skorlar oynanan cihazda tutulur ve
+**Liderlik** düğmesinde görünür. Sınıfça tek bir tabloda toplamak için
+`ayarlar.txt` dosyasına bir **skor adresi** yazmak gerekir: ya ücretsiz bir
+Google E-Tablolar ucu ya da `server.js`. Adım adım anlatım:
+[docs/liderlik-kurulumu.md](docs/liderlik-kurulumu.md).
+
+Tabloda her oyuncunun her moddaki **en iyi** skoru tek satır olarak görünür.
+
+## Zorluk kademeleri
+
+Cevap havuzundaki 6.915 kelime, Türkçe konuşma dilindeki kullanım sıklığına
+göre 1 (en kolay) – 5 (en zor) arası beş kademeye ayrılmıştır. Ölçüt
+OpenSubtitles tabanlı 224 milyon kelimelik frekans listesidir; kademeler
+`sozluk/zorluk.txt` dosyasında durur ve `tools/zorluk-uret.py` ile yeniden
+üretilebilir. Her harf bandı kendi içinde bölündüğü için "5 harfli kolay" ile
+"7 harfli kolay" aynı anlama gelir.
+
+| Kademe | 5 harfli örnekler |
+|--------|-------------------|
+| 1 · Çok kolay | değil, hayır, kadar, tamam, zaman |
+| 3 · Orta | kıyas, kürek, çifte, hitap, sebze |
+| 5 · Çok zor | humma, sifon, nasır, incik, bamya |
+
+Oyun ilk kelimeyi 1. kademeden, son kelimeyi 5. kademeden seçer; aradakiler
+eşit aralıklarla dağıtılır (5 kelimelik oyunda 1→2→3→4→5). Sınıf Turnuvasında
+kademe lig turuyla birlikte yükselir, yarı final 4. ve final 5. kademededir.
+Ayarlardan kapatılırsa tüm kelimeler eşit olasılıkla gelir.
+`kelimeler.txt` dosyasına elle eklenen, zorluk dosyasında bulunmayan kelimeler
+orta kademe sayılır.
+
+## Arka plan müziği
+
+Başlıktaki **♪** düğmesi sakin bir fon müziği açar. Telifli dosya taşımamak
+için müzik Web Audio API ile tarayıcıda üretilir: la minör pentatonik dizide
+yavaş akorlar ve seyrek arpej, her açılışta biraz farklı. Varsayılan olarak
+**kapalıdır** — sınıfta istenmeden çalmasın diye. Ses düzeyi ⚙ Ayarlar'dan
+değiştirilir.
+
+Kendi parçanızı çalmak isterseniz `assets/music/fon.mp3` dosyasını koymanız
+yeterli; varsa oyun üretilen müzik yerine onu döngüye alır.
 
 ## Çalıştırma
 
@@ -119,6 +179,12 @@ Panel hangi ortamda olduğunu kendisi anlar: Node sunucusu varsa şifreyle çal�
 | POST | `/api/auth` | – | `{ "password": "…" }` ile şifre doğrulama |
 | POST | `/api/words` | şifre | `{ "text": "kalem, defter" }` veya `{ "words": ["kalem"] }` ile ekleme; `added / skipped / rejected` döner |
 | DELETE | `/api/words/:kelime` | şifre | Kelime silme |
+| GET | `/api/scores` | – | Liderlik tablosu (`?limit=20&mode=solo`) |
+| POST | `/api/scores` | – | Skor ekleme (`{ "score": { … } }`) |
+| DELETE | `/api/scores` | şifre | Tabloyu temizleme |
+
+Skor uçları başka kökenden de çağrılabilir (CORS açıktır); oyun GitHub
+Pages'te, skor sunucusu başka yerde olabilir.
 
 Yetki gerektiren isteklerde şifre `x-admin-key` başlığında (URI kodlanmış) ya da `Authorization: Bearer …` olarak gönderilir.
 
@@ -137,19 +203,25 @@ index.html          Oyun sayfası
 admin.html          Kelime yönetim paneli (GitHub token'ı ya da Node sunucusu şifresiyle)
 kelimeler.txt       Cevap havuzu: her satıra bir kelime (GitHub'da doğrudan düzenlenir)
 sozluk/4-7.txt      Kabul edilen tahminler: 105.673 kelimelik Türkçe sözlük
-ayarlar.txt         Oyun ayarları: "bonus harf: evet/hayır"
-js/logic.js         Saf oyun mantığı + kelime deposu yardımcıları (DOM'suz; sunucu ve testler de kullanır)
-js/game.js          Oyun akışı, süre, sıra geçişi, kart/top çekme, arayüz
+sozluk/zorluk.txt   Kelimelerin 5 zorluk kademesine ayrılmış hâli
+ayarlar.txt         Oyun ayarları: sözlük, bonus harf, liderlik tablosu, skor adresi, okul kodu
+js/logic.js         Saf oyun mantığı + kelime deposu ve zorluk yardımcıları (DOM'suz; sunucu ve testler de kullanır)
+js/game.js          Oyun akışı, süre, sıra geçişi, kart/top çekme, giriş, liderlik tablosu, arayüz
+js/identity.js      Giriş: misafir / okul kodu / Google okul hesabı
+js/leaderboard.js   Skor kaydı: cihazda + ortak tabloda
+js/music.js         Arka plan müziği (Web Audio ile üretilir)
 js/intro.js         Adım adım giriş tanıtımı (canlı mini örnekler)
 js/admin.js         Yönetim paneli (ortamı algılar: GitHub / sunucu)
 js/github-store.js  GitHub Contents API istemcisi (dosyaları okur, commit atarak yazar; isteğe bağlı token yolu)
 js/words.js         Gömülü kelime listesi (yerel dosya kullanımı için yedek)
-css/style.css       Stil, TV / Wordle temaları, duyarlı düzen
+css/style.css       Stil, yeşil / TV / Wordle temaları, duyarlı düzen
 server.js           İsteğe bağlı Node.js arka ucu
 assets/             Takım logosu
 data/               Node sunucusunun yazdığı dosyalar (git dışı)
+tools/              Veri üretme betikleri (zorluk kademeleri)
 test/               Node yerleşik test çalıştırıcısı ile birim ve API testleri
 docs/arastirma.md   Lingo kuralları ve örnek uygulamalar araştırma notları
+docs/liderlik-kurulumu.md  Ortak liderlik tablosu kurulumu (Google E-Tablolar ya da kendi sunucunuz)
 ```
 
 ## Kelime havuzu

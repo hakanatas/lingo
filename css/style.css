@@ -18,8 +18,8 @@
   --hard: 2px 2px 0 rgba(34, 51, 79, 0.14);
   --hard-lift: 3px 4px 0 rgba(34, 51, 79, 0.18);
 
-  /* Oyun renkleri */
-  --correct: var(--accent);
+  /* Oyun renkleri: doğru harf yeşil, kelimede olup yanlış yerde sarı, kelimede olmayan gri */
+  --correct: var(--green);
   --correct-text: #fdfbf5;
   --present: var(--gold);
   --present-text: #fdfbf5;
@@ -41,6 +41,10 @@
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --cell: clamp(48px, 11vw, 70px);
   --radius: 6px;
+}
+/* Klasik TV görünümü: doğru harf kırmızı kare (isteyenler Ayarlar'dan açar) */
+body[data-theme="tv"] {
+  --correct: var(--accent);
 }
 body[data-theme="wordle"] {
   --correct: var(--green);
@@ -120,6 +124,7 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--paper-3); 
 .start-sub { text-align: center; color: var(--ink-soft); margin: 0 auto 1.8rem; max-width: 46rem; font-size: 1.1rem; line-height: 1.6; }
 .legend-chip { display: inline-block; padding: 0.05em 0.55em; font-weight: 700; color: var(--correct-text); border-radius: 3px; background: var(--correct); }
 .legend-chip.present { background: var(--present); color: var(--present-text); border-radius: 999px; }
+.legend-chip.absent { background: var(--absent); color: var(--absent-text); }
 
 .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
 .mode-card {
@@ -524,3 +529,56 @@ select { padding: 0.5rem 0.7rem; border-radius: 4px; border: 1px solid var(--lin
 @media (prefers-reduced-motion: reduce) {
   body, .modal, .modal-box, .cell.flip, .cell.pop, .cell.bounce, .row.shake, .card-cell.just, .card-cell.pickable, .ball, .timer.danger .timer-clock, .timer.danger .timer-text { animation: none; }
 }
+
+/* Müzik düğmesi açıkken belli olsun */
+.icon-btn.on { background: var(--green); border-color: var(--green); color: #fdfbf5; }
+.icon-btn.on:hover { background: var(--green); color: #fdfbf5; }
+
+/* ===== Giriş ekranı ===== */
+.login-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.login-card {
+  display: flex; flex-direction: column; gap: 0.4rem; text-align: left; padding: 1.1rem 1.2rem 1.3rem;
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--hard);
+}
+.login-card .btn { margin-top: auto; width: 100%; }
+.login-card > *:not(.btn) { flex: none; }   /* alanlar dikine yayılmasın */
+.login-fig {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; margin-bottom: 0.3rem;
+}
+.login-desc { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.5; margin: 0 0 0.3rem; }
+.login-lbl {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-soft); margin-top: 0.45rem;
+}
+.login-lbl small { text-transform: none; letter-spacing: 0; color: var(--muted); }
+.login-card input[type="text"] {
+  width: 100%; flex: none; padding: 0.6rem 0.7rem; font-family: var(--sans); font-size: 1.05rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+.login-card input[type="text"]:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.login-card .status { margin: 0.5rem 0 0; color: var(--accent); min-height: 1.2em; }
+
+/* Kim oynuyor? Başlıktaki rozet */
+.who {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 999px;
+  color: var(--ink); box-shadow: var(--hard); font: inherit; cursor: pointer;
+}
+.who:hover { border-color: var(--blue); }
+.who-badge {
+  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--blue); color: #fdfbf5; font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
+}
+.who-name { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; }
+@media (max-width: 620px) { .who-name { display: none; } }
+
+/* Liderlik tablosu */
+.board-tabs { margin-bottom: 0.9rem; }
+/* Takım noktası olmadığı için turnuva ızgarasından farklı: sıra / ad / puan */
+.standings.board-list .standing { grid-template-columns: 1.8rem 1fr auto; }
+.standings.board-list .standing .name { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.standings.board-list .standing .meta { font-size: 0.72rem; }
+.standings.board-list .standing .pts { font-size: 1.25rem; }
+.standings.board-list .standing .team-turn-tag { align-self: flex-start; }

@@ -21,6 +21,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const WORDS_FILE = path.join(DATA_DIR, 'words.json');
 const DAILY_FILE = path.join(DATA_DIR, 'daily.json');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
+const SCORES_FILE = path.join(DATA_DIR, 'scores.json');
 const PORT = Number(process.env.PORT) || 8080;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const LENGTHS = [4, 5, 6, 7];
@@ -100,6 +101,71 @@ function loadSettings() {
 function saveSettings(settings) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 1));
+}
+
+/* ---------- Liderlik tablosu ---------- */
+
+const SCORE_LIMIT = 5000;          // diskte tutulan en fazla kayıt
+const NAME_LIMIT = 28;
+
+function loadScores() {
+  try {
+    const arr = JSON.parse(fs.readFileSync(SCORES_FILE, 'utf8'));
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveScores(rows) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(SCORES_FILE, JSON.stringify(rows.slice(0, SCORE_LIMIT)));
+}
+
+const MODES = ['solo', 'duo', 'daily', 'tournament'];
+
+/** İstemciden gelen kaydı temizler. Güvenilmeyen veriye asla doğrudan güvenmeyiz. */
+function sanitizeScore(input) {
+  if (!input || typeof input !== 'object') return null;
+  const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+  const name = text(input.name, NAME_LIMIT);
+  if (!name) return null;
+  const score = Number(input.score);
+  if (!Number.isFinite(score) || score < 0 || score > 1e7) return null;
+  const mode = MODES.includes(input.mode) ? input.mode : '';
+  const num = (v, max) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n) : 0;
+  };
+  return {
+    name,
+    playerId: text(input.playerId, 40) || name,
+    kind: ['guest', 'school', 'google'].includes(input.kind) ? input.kind : 'guest',
+    school: text(input.school, 60),
+    number: text(input.number, 10),
+    code: text(input.code, 24),
+    score: Math.round(score),
+    mode,
+    length: num(input.length, 7),
+    words: num(input.words, 100),
+    solved: num(input.solved, 100),
+    lingos: num(input.lingos, 100),
+    at: new Date().toISOString()
+  };
+}
+
+/** Her oyuncunun her moddaki en iyi skorunu, puana göre sıralı döndürür. */
+function topScores(rows, limit, mode) {
+  const pool = mode ? rows.filter((r) => r.mode === mode) : rows;
+  const best = new Map();
+  for (const r of pool) {
+    const key = r.playerId + '|' + r.mode;
+    const cur = best.get(key);
+    if (!cur || r.score > cur.score) best.set(key, r);
+  }
+  return [...best.values()]
+    .sort((a, b) => (b.score - a.score) || String(a.at).localeCompare(String(b.at)))
+    .slice(0, limit);
 }
 
 /* ---------- Günün kelimesi ---------- */
@@ -197,10 +263,18 @@ function serveStatic(req, res, pathname) {
 function createServer() {
   const store = loadWords();
   let gameSettings = loadSettings();
+  let scores = loadScores();
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const p = url.pathname;
+
+    // Oyun GitHub Pages'te, skor sunucusu burada olabilir: skor uçları
+    // başka kökenden çağrılabilsin. Skorlar gizli veri değildir.
+    const cors = p === '/api/scores'
+      ? { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, x-admin-key', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS' }
+      : undefined;
+    if (cors && req.method === 'OPTIONS') return send(res, 204, null, cors);
 
     try {
       if (p === '/api/health') return send(res, 200, { ok: true, counts: counts(store), adminEnabled: !!ADMIN_PASSWORD });
@@ -246,6 +320,31 @@ function createServer() {
         const word = decodeURIComponent(p.slice('/api/words/'.length));
         const removed = removeWord(store, word);
         return removed ? send(res, 200, { removed: normalizeWord(word), counts: counts(store) }) : send(res, 404, { error: 'Kelime bulunamadı' });
+      }
+
+      if (p === '/api/scores' && req.method === 'GET') {
+        const limitRaw = Number(url.searchParams.get('limit'));
+        const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 200) : 20;
+        const mode = url.searchParams.get('mode') || '';
+        return send(res, 200, { scores: topScores(scores, limit, MODES.includes(mode) ? mode : '') }, cors);
+      }
+
+      if (p === '/api/scores' && req.method === 'POST') {
+        if (gameSettings.leaderboard === false) return send(res, 403, { error: 'Liderlik tablosu kapalı' }, cors);
+        const body = await readBody(req);
+        // İstemci hem {action,score} hem de doğrudan kaydı gönderebilir.
+        const row = sanitizeScore(body && body.score ? body.score : body);
+        if (!row) return send(res, 400, { error: 'Geçersiz skor kaydı' }, cors);
+        scores.unshift(row);
+        saveScores(scores);
+        return send(res, 200, { ok: true, saved: row }, cors);
+      }
+
+      if (p === '/api/scores' && req.method === 'DELETE') {
+        if (!requireAuth(req, res)) return undefined;
+        scores = [];
+        saveScores(scores);
+        return send(res, 200, { ok: true }, cors);
       }
 
       if (p.startsWith('/api/')) return send(res, 404, { error: 'Bilinmeyen uç nokta' });

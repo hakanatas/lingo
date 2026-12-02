@@ -133,3 +133,66 @@ test('GET/PUT /api/settings: varsayılan kapalı, yetkiyle değişir, diske yaz�
 
   await fetch(base + '/api/settings', { method: 'PUT', headers: admin, body: JSON.stringify({ bonusLetter: false }) });
 });
+
+test('POST /api/scores: kaydı temizler, tabloda en iyi skor görünür', async () => {
+  const post = (score) => fetch(base + '/api/scores', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // istemci böyle gönderir (preflight olmasın)
+    body: JSON.stringify({ action: 'submit', score })
+  });
+
+  let r = await post({ name: 'Elif Yılmaz', playerId: 'p1', kind: 'school', score: 1200, mode: 'solo', length: 5, solved: 4, lingos: 1 });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).saved.name, 'Elif Yılmaz');
+
+  // Aynı oyuncunun daha düşük skoru tabloyu geriletmez.
+  await post({ name: 'Elif Yılmaz', playerId: 'p1', kind: 'school', score: 300, mode: 'solo' });
+  await post({ name: 'Can Demir', playerId: 'p2', kind: 'guest', score: 900, mode: 'solo' });
+
+  r = await fetch(base + '/api/scores?limit=10&mode=solo');
+  const rows = (await r.json()).scores;
+  assert.equal(rows.length, 2, 'oyuncu başına tek satır');
+  assert.equal(rows[0].name, 'Elif Yılmaz');
+  assert.equal(rows[0].score, 1200, 'en iyi skor kalır');
+  assert.equal(rows[1].score, 900);
+});
+
+test('POST /api/scores geçersiz veriyi reddeder ve alanları kırpar', async () => {
+  const post = (score) => fetch(base + '/api/scores', {
+    method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ score })
+  });
+  assert.equal((await post({ name: '', score: 10 })).status, 400, 'ad zorunlu');
+  assert.equal((await post({ name: 'X', score: -5 })).status, 400, 'eksi skor yok');
+  assert.equal((await post({ name: 'X', score: 'çok' })).status, 400, 'sayı olmayan skor yok');
+  assert.equal((await post({ name: 'X', score: 1e9 })).status, 400, 'uçuk skor yok');
+
+  const r = await post({
+    name: 'A'.repeat(60), score: 10, mode: 'hile', kind: 'yönetici',
+    length: 99, solved: -4, lingos: 1e6, at: '1999-01-01T00:00:00Z'
+  });
+  const saved = (await r.json()).saved;
+  assert.equal(saved.name.length, 28, 'ad kırpılır');
+  assert.equal(saved.mode, '', 'bilinmeyen mod atılır');
+  assert.equal(saved.kind, 'guest', 'bilinmeyen tür misafir olur');
+  assert.equal(saved.length, 0, 'sınır dışı uzunluk sıfırlanır');
+  assert.equal(saved.solved, 0, 'eksi değer sıfırlanır');
+  assert.equal(saved.lingos, 0, 'uçuk değer sıfırlanır');
+  assert.notEqual(saved.at, '1999-01-01T00:00:00Z', 'zaman damgasını sunucu koyar');
+});
+
+test('DELETE /api/scores yetki gerektirir', async () => {
+  let r = await fetch(base + '/api/scores', { method: 'DELETE' });
+  assert.equal(r.status, 401);
+  r = await fetch(base + '/api/scores', { method: 'DELETE', headers: admin });
+  assert.equal(r.status, 200);
+  r = await fetch(base + '/api/scores');
+  assert.deepEqual((await r.json()).scores, []);
+});
+
+test('/api/scores başka kökenden çağrılabilir (CORS)', async () => {
+  const r = await fetch(base + '/api/scores', { method: 'OPTIONS' });
+  assert.equal(r.status, 204);
+  assert.equal(r.headers.get('access-control-allow-origin'), '*');
+  const g = await fetch(base + '/api/scores');
+  assert.equal(g.headers.get('access-control-allow-origin'), '*');
+});

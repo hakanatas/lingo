@@ -5,6 +5,8 @@
   'use strict';
 
   var TR_LOCALE = 'tr-TR';
+  var DIFFICULTY_TIERS = 5;   // 1 = en kolay, 5 = en zor
+  var DEFAULT_TIER = 3;       // zorluk dosyasında bulunmayan kelimeler
 
   /** Türkçe kurallarına göre büyük harfe çevirir (i → İ, ı → I). */
   function toUpperTr(s) {
@@ -144,6 +146,78 @@
   function pickWord(list, rng) {
     rng = rng || Math.random;
     return list[Math.floor(rng() * list.length)];
+  }
+
+  /* ---------- Zorluk kademeleri ---------- */
+
+  /**
+   * sozluk/zorluk.txt metnini { kelime: kademe } eşlemesine çevirir.
+   * Dosya "## kademe N" başlıklarıyla bölünmüş kelime listelerinden oluşur.
+   */
+  function parseDifficultyText(text) {
+    var map = {};
+    var tier = 0;
+    String(text == null ? '' : text).split(/\r?\n/).forEach(function (line) {
+      var header = /^\s*##\s*kademe\s*(\d+)/i.exec(line);
+      if (header) { tier = parseInt(header[1], 10); return; }
+      var word = normalizeWord(line.replace(/#.*$/, ''));
+      if (word && tier >= 1 && tier <= DIFFICULTY_TIERS) map[word] = tier;
+    });
+    return map;
+  }
+
+  /** Kelimenin kademesi. Eşlemede yoksa orta kademe sayılır. */
+  function wordTier(map, word) {
+    if (!map) return DEFAULT_TIER;
+    var tier = map[normalizeWord(word)];
+    return tier >= 1 && tier <= DIFFICULTY_TIERS ? tier : DEFAULT_TIER;
+  }
+
+  /**
+   * Oyunun kaçıncı kelimesinde olduğumuza göre hedef kademe.
+   * İlk kelime en kolay kademeden, son kelime en zor kademeden gelir;
+   * aradakiler eşit aralıklarla dağıtılır. Tek kelimelik oyunda orta kademe.
+   */
+  function tierForProgress(index, total) {
+    if (!(total > 1)) return DEFAULT_TIER;
+    var i = Math.min(Math.max(index, 0), total - 1);
+    var tier = Math.round(1 + i * (DIFFICULTY_TIERS - 1) / (total - 1));
+    return Math.min(Math.max(tier, 1), DIFFICULTY_TIERS);
+  }
+
+  /**
+   * Hedef kademeden bir kelime seçer. O kademede uygun kelime kalmadıysa
+   * kademe kademe dışa doğru genişler; hiçbiri kalmadıysa listenin tamamına
+   * döner. isUsed(kelime) true dönen kelimeler atlanır (tekrara düşmemek için).
+   */
+  function pickWordByTier(list, tier, map, rng, isUsed) {
+    rng = rng || Math.random;
+    var fresh = [];
+    for (var i = 0; i < list.length; i++) {
+      if (!isUsed || !isUsed(list[i])) fresh.push(list[i]);
+    }
+    var source = fresh.length ? fresh : list.slice();
+    if (!source.length) return undefined;
+    if (!map) return pickWord(source, rng);
+
+    var buckets = {};
+    for (var j = 0; j < source.length; j++) {
+      var t = wordTier(map, source[j]);
+      (buckets[t] = buckets[t] || []).push(source[j]);
+    }
+    var want = Math.min(Math.max(Math.round(tier) || DEFAULT_TIER, 1), DIFFICULTY_TIERS);
+    for (var d = 0; d < DIFFICULTY_TIERS; d++) {
+      var below = buckets[want - d];
+      var above = buckets[want + d];
+      if (d === 0) {
+        if (below && below.length) return pickWord(below, rng);
+        continue;
+      }
+      // Eşit uzaklıkta iki kademe varsa kolay olanı tercih et.
+      if (below && below.length) return pickWord(below, rng);
+      if (above && above.length) return pickWord(above, rng);
+    }
+    return pickWord(source, rng);
   }
 
   /* ---------- Lingo kartı ve top havuzu ---------- */
@@ -358,7 +432,12 @@
   var FALSE_WORDS = ['hayır', 'hayir', 'kapalı', 'kapali', 'false', '0', 'off', 'pasif', 'yok'];
   var SETTING_KEYS = {
     bonusharf: 'bonusLetter', bonusletter: 'bonusLetter',
-    sözlükkontrolü: 'dictionary', sozlukkontrolu: 'dictionary', sözlük: 'dictionary', sozluk: 'dictionary', dictionary: 'dictionary'
+    sözlükkontrolü: 'dictionary', sozlukkontrolu: 'dictionary', sözlük: 'dictionary', sozluk: 'dictionary', dictionary: 'dictionary',
+    liderliktablosu: 'leaderboard', liderlik: 'leaderboard', leaderboard: 'leaderboard',
+    skoradresi: 'scoreUrl', skorsunucusu: 'scoreUrl', scoreurl: 'scoreUrl',
+    googleistemcikimliği: 'googleClientId', googleistemcikimligi: 'googleClientId', googleclientid: 'googleClientId',
+    okulkodu: 'schoolCode', schoolcode: 'schoolCode',
+    okuladı: 'schoolName', okuladi: 'schoolName', schoolname: 'schoolName'
   };
 
   /** ayarlar.txt: "bonus harf: evet" gibi satırlar. Bilinmeyen anahtarlar yok sayılır. */
@@ -371,7 +450,13 @@
       var key = toLowerTr(m[1]).replace(/[\s_\-]+/g, '');
       var name = SETTING_KEYS[key];
       if (!name) return;
-      var value = toLowerTr(m[2]).trim();
+      var raw = m[2].trim();
+      if (typeof DEFAULT_GAME_SETTINGS[name] === 'string') {
+        // Adres ve kimlikler büyük/küçük harfe duyarlıdır: olduğu gibi alınır.
+        out[name] = raw;
+        return;
+      }
+      var value = toLowerTr(raw);
       if (TRUE_WORDS.indexOf(value) !== -1) out[name] = true;
       else if (FALSE_WORDS.indexOf(value) !== -1) out[name] = false;
     });
@@ -382,13 +467,29 @@
     var s = Object.assign({}, DEFAULT_GAME_SETTINGS, sanitizeSettings(settings));
     return [
       '# Lingo oyun ayarları',
-      '# Değeri "evet" ya da "hayır" yapıp kaydedin; # ile başlayan satırlar yok sayılır.',
+      '# "evet / hayır" satırlarını değiştirip kaydedin; # ile başlayan satırlar yok sayılır.',
       '',
       '# Tahminler Türkçe sözlükte aransın mı? Kapatılırsa her harf dizisi kabul edilir.',
       'sözlük kontrolü: ' + (s.dictionary ? 'evet' : 'hayır'),
       '',
       '# İki takım modunda sıra rakibe geçince kelimeden rastgele bir harf açılsın mı? (TV kuralı)',
       'bonus harf: ' + (s.bonusLetter ? 'evet' : 'hayır'),
+      '',
+      '# Liderlik tablosu açık mı? Kapatılırsa hiçbir skor kaydedilmez.',
+      'liderlik tablosu: ' + (s.leaderboard ? 'evet' : 'hayır'),
+      '',
+      '# Skorların toplandığı adres. Boş bırakılırsa skorlar yalnızca oynanan',
+      '# cihazda kalır. Ortak bir tablo için docs/liderlik-kurulumu.md dosyasına bakın.',
+      'skor adresi: ' + s.scoreUrl,
+      '',
+      '# Okul hesabıyla (Google) giriş için istemci kimliği. Boşsa o düğme görünmez.',
+      'google istemci kimliği: ' + s.googleClientId,
+      '',
+      '# Okul kodu ile girişte istenecek kod. Boşsa her kod kabul edilir.',
+      'okul kodu: ' + s.schoolCode,
+      '',
+      '# Giriş ekranında ve tabloda görünecek okul adı.',
+      'okul adı: ' + s.schoolName,
       ''
     ].join('\n');
   }
@@ -409,7 +510,18 @@
     // Tahminler sozluk/<uzunluk>.txt dosyasındaki Türkçe sözlükte aranır.
     dictionary: true,
     // İki takım modunda sıra rakibe geçince kelimeden rastgele bir harf açılır (TV kuralı).
-    bonusLetter: false
+    bonusLetter: false,
+    // Liderlik tablosu gösterilsin mi? Kapalıyken skor hiç kaydedilmez.
+    leaderboard: true,
+    // Skorların toplandığı adres (Google Apps Script ya da kendi sunucunuz).
+    // Boşsa skorlar yalnızca oynanan cihazda tutulur.
+    scoreUrl: '',
+    // Okul hesabıyla (Google) giriş için istemci kimliği. Boşsa bu seçenek gizlenir.
+    googleClientId: '',
+    // Okul kodu ile girişte istenecek kod. Boşsa herhangi bir kod kabul edilir.
+    schoolCode: '',
+    // Giriş ekranında ve tabloda görünecek okul adı.
+    schoolName: ''
   };
 
   /** Yalnızca bilinen anahtarları ve doğru tipleri kabul eder. */
@@ -433,6 +545,11 @@
     seededRandom: seededRandom,
     dateSeed: dateSeed,
     pickWord: pickWord,
+    parseDifficultyText: parseDifficultyText,
+    wordTier: wordTier,
+    tierForProgress: tierForProgress,
+    pickWordByTier: pickWordByTier,
+    DIFFICULTY_TIERS: DIFFICULTY_TIERS,
     createCard: createCard,
     createHopper: createHopper,
     drawBall: drawBall,

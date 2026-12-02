@@ -145,9 +145,72 @@ test('ayarlar.txt biçimi', () => {
   assert.deepEqual(L.parseSettingsText('bonus harf: belki\nbaşka: evet'), {});
   assert.deepEqual(L.parseSettingsText('sözlük kontrolü: hayır'), { dictionary: false });
   assert.deepEqual(L.parseSettingsText('Sozluk Kontrolu = Evet'), { dictionary: true });
-  assert.deepEqual(L.parseSettingsText(L.settingsToText({ bonusLetter: true })), { dictionary: true, bonusLetter: true });
+  assert.deepEqual(L.parseSettingsText(L.settingsToText({ bonusLetter: true })), {
+    dictionary: true, bonusLetter: true, leaderboard: true,
+    scoreUrl: '', googleClientId: '', schoolCode: '', schoolName: ''
+  });
   assert.match(L.settingsToText({}), /bonus harf: hayır/);
   assert.match(L.settingsToText({}), /sözlük kontrolü: evet/);
+});
+
+test('ayarlar.txt metin değerleri büyük/küçük harfi korur', () => {
+  const url = 'https://script.google.com/macros/s/AbC_dEf-123/exec';
+  const id = '98765-XyZ.apps.googleusercontent.com';
+  const cfg = L.parseSettingsText(
+    'skor adresi: ' + url + '\n' +
+    'google istemci kimliği: ' + id + '\n' +
+    'okul kodu: 9A-2026\n' +
+    'okul adı: Örnek Anadolu Lisesi\n' +
+    'liderlik tablosu: hayır\n'
+  );
+  assert.equal(cfg.scoreUrl, url, 'adres olduğu gibi kalmalı');
+  assert.equal(cfg.googleClientId, id);
+  assert.equal(cfg.schoolCode, '9A-2026');
+  assert.equal(cfg.schoolName, 'Örnek Anadolu Lisesi');
+  assert.equal(cfg.leaderboard, false);
+  // Gidiş-dönüş: yazıp tekrar okuyunca aynı değerler çıkmalı.
+  assert.deepEqual(L.parseSettingsText(L.settingsToText(cfg)), {
+    dictionary: true, bonusLetter: false, leaderboard: false,
+    scoreUrl: url, googleClientId: id, schoolCode: '9A-2026', schoolName: 'Örnek Anadolu Lisesi'
+  });
+});
+
+test('parseDifficultyText: kademe başlıklarını okur', () => {
+  const map = L.parseDifficultyText(
+    '# yorum\n## kademe 1\nkalem\nKİTAP\n\n## kademe 5\nhumma\n## kademe 9\nsapma\n'
+  );
+  assert.equal(L.wordTier(map, 'kalem'), 1);
+  assert.equal(L.wordTier(map, 'kitap'), 1, 'Türkçe küçük harfe çevrilir');
+  assert.equal(L.wordTier(map, 'humma'), 5);
+  assert.equal(L.wordTier(map, 'sapma'), 3, 'geçersiz kademe başlığı yok sayılır → orta');
+  assert.equal(L.wordTier(map, 'yokbu'), 3, 'listede olmayan kelime orta kademe');
+  assert.equal(L.wordTier(null, 'kalem'), 3, 'eşleme yoksa orta kademe');
+});
+
+test('tierForProgress: ilk kelime en kolay, son kelime en zor', () => {
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => L.tierForProgress(i, 5)), [1, 2, 3, 4, 5]);
+  assert.deepEqual([0, 1, 2].map((i) => L.tierForProgress(i, 3)), [1, 3, 5]);
+  assert.equal(L.tierForProgress(0, 1), 3, 'tek kelimelik oyunda orta kademe');
+  assert.equal(L.tierForProgress(99, 5), 5, 'taşan sıra son kademeye sıkışır');
+  assert.equal(L.tierForProgress(-3, 5), 1, 'eksi sıra ilk kademeye sıkışır');
+});
+
+test('pickWordByTier: hedef kademeden seçer, tükenirse komşu kademeye kayar', () => {
+  const map = { kolay: 1, orta: 3, zorlu: 5 };
+  const list = ['kolay', 'orta', 'zorlu'];
+  const rng = () => 0;
+  assert.equal(L.pickWordByTier(list, 1, map, rng), 'kolay');
+  assert.equal(L.pickWordByTier(list, 3, map, rng), 'orta');
+  assert.equal(L.pickWordByTier(list, 5, map, rng), 'zorlu');
+  // 2. kademe boş: eşit uzaklıktaki kolay kademe tercih edilir.
+  assert.equal(L.pickWordByTier(list, 2, map, rng), 'kolay');
+  // Kullanılmış kelimeler atlanır.
+  assert.equal(L.pickWordByTier(list, 1, map, rng, (w) => w === 'kolay'), 'orta');
+  // Hepsi kullanıldıysa yine de bir kelime döner (oyun kilitlenmez).
+  assert.ok(list.includes(L.pickWordByTier(list, 1, map, rng, () => true)));
+  // Zorluk eşlemesi yoksa listeden seçer.
+  assert.equal(L.pickWordByTier(list, 4, null, rng), 'kolay');
+  assert.equal(L.pickWordByTier([], 1, map, rng), undefined, 'boş liste');
 });
 
 test('parseDictionaryText: yorumları ve geçersizleri atar, Türkçe küçük harfe çevirir', () => {

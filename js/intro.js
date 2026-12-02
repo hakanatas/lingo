@@ -90,7 +90,7 @@
     },
     {
       title: 'Bir kelime yaz, renkleri oku',
-      text: 'Aynı harfle başlayan, aynı uzunlukta gerçek bir Türkçe kelime yazıp ENTER\'a bas. Sözlükte olmayan kelime hak yakmaz, yeniden denersin. Kırmızı kare: harf doğru yerde. Sarı daire: harf kelimede var ama başka yerde. Gri: kelimede yok.',
+      text: 'Aynı harfle başlayan, aynı uzunlukta gerçek bir Türkçe kelime yazıp ENTER\'a bas. Sözlükte olmayan kelime hak yakmaz, yeniden denersin. Yeşil: harf doğru yerde. Sarı daire: harf kelimede var ama başka yerde. Gri: kelimede yok.',
       demo: function (box) {
         var board = el('div', 'board');
         var row = makeRow(['K', '', '', '', ''], ['locked', null, null, null, null]);
@@ -106,7 +106,7 @@
     },
     {
       title: 'Bulduğun harfler bir sonraki satıra taşınır',
-      text: 'Doğru yerde bulduğun harfler sonraki satırda ipucu olarak görünür. Kalanları tamamla; hepsi kırmızı olunca kelimeyi buldun demektir.',
+      text: 'Doğru yerde bulduğun harfler sonraki satırda ipucu olarak görünür. Kalanları tamamla; hepsi yeşil olunca kelimeyi buldun demektir.',
       demo: function (box) {
         var board = el('div', 'board');
         var r1 = makeRow(['K', 'A', 'L', 'I', 'N'], ['correct', 'correct', 'correct', 'absent', 'absent']);
