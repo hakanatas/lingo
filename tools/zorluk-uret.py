@@ -26,11 +26,27 @@ TIERS = 5
 LENGTHS = (4, 5, 6, 7)
 
 
-def read_pool(path="kelimeler.txt"):
+def read_pool(path="kelimeler.txt", themes="sozluk/temalar.txt"):
+    """Cevap havuzu + tema havuzu. Tema kelimeleri de kademelendirilir ki
+    tema modunda da oyun kolaydan zora ilerlesin."""
+    seen = set()
     pool = collections.defaultdict(list)
+
+    def add(word):
+        if word and word not in seen and LENGTHS[0] <= len(word) <= LENGTHS[-1]:
+            seen.add(word)
+            pool[len(word)].append(word)
+
     for line in io.open(path, encoding="utf-8"):
         for word in re.sub(r"#.*", "", line).split():
-            pool[len(word)].append(word)
+            add(word)
+    try:
+        for line in io.open(themes, encoding="utf-8"):
+            if line.lstrip().startswith("#"):
+                continue
+            add(line.strip())
+    except OSError:
+        pass          # tema dosyası yoksa yalnızca cevap havuzu kademelenir
     return pool
 
 

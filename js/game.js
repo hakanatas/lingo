@@ -13,6 +13,8 @@
   var dictionaryLoading = {};
   // Kelime zorluk kademeleri: { kelime: 1..5 }. Yüklenene kadar tüm kelimeler eşit sayılır.
   var difficulty = null;
+  // sozluk/temalar.txt içeriği. Boşsa tema seçimi gösterilmez.
+  var themes = [];
   var $ = function (id) { return document.getElementById(id); };
 
   var MAX_ATTEMPTS = 5;
@@ -34,6 +36,7 @@
     theme: 'yesil',
     themePicked: false,
     ramp: true,
+    theme10: '',          // seçili tema numarası; boş = tüm havuz
     music: false,
     musicVolume: 0.35
   };
@@ -158,7 +161,9 @@
       timerHandle: null,
       timerRemaining: 0,
       timerTotal: 0,
-      usedWords: []
+      usedWords: [],
+      // Günün kelimesi herkes için aynı olmalı; tema onu bozardı.
+      themeNo: mode === 'daily' ? '' : (settings.theme10 || '')
     };
 
     if (mode === 'daily') {
@@ -218,9 +223,10 @@
     }
     var tier = currentTier();
     if (state.mode === 'tournament') return chooseUnusedWord(state.length, tier);
+    list = wordSource(state.length);
     var used = state.usedWords;
     var w = tier
-      ? L.pickWordByTier(list, tier, difficulty, null, function (c) { return used.indexOf(c) !== -1; })
+      ? L.pickWordByTier(list, tier, tierMapFor(state.length), null, function (c) { return used.indexOf(c) !== -1; })
       : null;
     if (!w) {
       var guard = 0;
@@ -233,12 +239,12 @@
   /** Cihazda daha önce çıkmamış bir kelime seçer; havuz bitince o uzunluğun kaydı sıfırlanır. */
   function chooseUnusedWord(length, tier) {
     var used = load(USED_KEY, {});
-    var list = WORDS[length];
+    var list = wordSource(length);
     var usedList = Array.isArray(used[length]) ? used[length] : [];
     var isUsed = function (w) { return usedList.indexOf(w) !== -1; };
     var fresh = list.filter(function (w) { return !isUsed(w); });
     if (!fresh.length) { usedList = []; fresh = list.slice(); isUsed = function () { return false; }; }
-    var w = tier ? L.pickWordByTier(list, tier, difficulty, null, isUsed) : L.pickWord(fresh);
+    var w = tier ? L.pickWordByTier(list, tier, tierMapFor(length), null, isUsed) : L.pickWord(fresh);
     if (!w) w = L.pickWord(fresh);
     usedList.push(w);
     used[length] = usedList;
@@ -1135,9 +1141,11 @@
     state = {
       mode: 'tournament', length: c.lengths[0], teams: teams, current: 0, phase: 'between',
       timerHandle: null, timerRemaining: 0, timerTotal: 0, usedWords: [], wordIndex: 0, totalWords: c.count * c.rounds,
+      themeNo: settings.theme10 || '',
       tour: {
         timePerTeam: c.time, lengths: c.lengths.slice(), rounds: c.rounds, playoff: c.playoff !== false && c.count >= 2,
-        stage: 'league', round: 0, turnInRound: 0, matchIndex: 0, matches: [], log: [], turn: null
+        stage: 'league', round: 0, turnInRound: 0, matchIndex: 0, matches: [], log: [], turn: null,
+        themeNo: settings.theme10 || ''
       }
     };
     $('screen-tour').classList.add('hidden');
@@ -1149,7 +1157,7 @@
 
   function tourSave() {
     if (!state || state.mode !== 'tournament') return;
-    save(TOUR_KEY, { teams: state.teams, tour: state.tour, current: state.current, length: state.length, savedAt: Date.now() });
+    save(TOUR_KEY, { teams: state.teams, tour: state.tour, current: state.current, length: state.length, themeNo: state.themeNo || '', savedAt: Date.now() });
   }
 
   function tourClearSaved() { try { localStorage.removeItem(TOUR_KEY); } catch (e) { /* yok say */ } }
@@ -1170,6 +1178,7 @@
     state = {
       mode: 'tournament', length: saved.length, teams: saved.teams, current: saved.current || 0, phase: 'between',
       timerHandle: null, timerRemaining: 0, timerTotal: 0, usedWords: [], wordIndex: 0, totalWords: saved.teams.length * saved.tour.rounds,
+      themeNo: saved.themeNo || saved.tour.themeNo || '',
       tour: saved.tour
     };
     state.tour.turn = null;
@@ -1499,6 +1508,7 @@
   loadServerWords();
   loadServerConfig();
   loadDifficulty();
+  loadThemes();
   initMusic();
   if (!ident().isSignedIn()) showLogin();
 
@@ -1761,6 +1771,95 @@
     };
     document.addEventListener('pointerdown', armed);
     document.addEventListener('keydown', armed);
+  }
+
+  /* ---------- Tema havuzu ---------- */
+
+  /** Seçili tema nesnesi ya da null. */
+  function currentTheme() { return themeByNo(settings.theme10); }
+
+  /**
+   * Oyunun kelime çekeceği liste. Tema seçiliyse o temanın, o uzunluktaki
+   * kelimeleri; değilse normal cevap havuzu.
+   */
+  function themeByNo(no) {
+    if (!no) return null;
+    for (var i = 0; i < themes.length; i++) {
+      if (themes[i].no === no) return themes[i];
+    }
+    return null;
+  }
+
+  // Tema havuzlarının göreli kademe eşlemesi: { "1|5": { kelime: kademe } }
+  var themeTierCache = {};
+
+  /**
+   * Kelime seçiminde kullanılacak kademe eşlemesi. Tema seçiliyse o temanın
+   * kendi içinde hesaplanmış göreli kademesi, değilse genel zorluk dosyası.
+   */
+  function tierMapFor(length) {
+    var t = state ? themeByNo(state.themeNo) : null;
+    if (!t || !difficulty) return difficulty;
+    var key = t.no + '|' + length;
+    if (!themeTierCache[key]) {
+      themeTierCache[key] = L.relativeTiers(wordSource(length), difficulty);
+    }
+    return themeTierCache[key];
+  }
+
+  function wordSource(length) {
+    var t = state ? themeByNo(state.themeNo) : null;
+    if (!t) return WORDS[length] || [];
+    var byLen = L.themeByLength(t);
+    var list = byLen[length] || [];
+    // Temada o uzunlukta kelime yoksa oyun kilitlenmesin diye havuza düş.
+    return list.length ? list : (WORDS[length] || []);
+  }
+
+  /** Tema seçicisini doldurur; dosya yoksa alanı gizli bırakır. */
+  function renderThemePicker() {
+    var wrap = $('opt-theme-wrap');
+    if (!wrap) return;
+    if (!themes.length) { wrap.classList.add('hidden'); return; }
+    wrap.classList.remove('hidden');
+    var sel = $('opt-theme');
+    if (!sel.options.length) {
+      var html = '<option value="">Tüm kelimeler</option>';
+      themes.forEach(function (t) {
+        html += '<option value="' + escapeHtml(t.no) + '">' + escapeHtml(t.no + '. Tema – ' + t.ad) + '</option>';
+      });
+      sel.innerHTML = html;
+      sel.addEventListener('change', function (e) {
+        settings.theme10 = e.target.value;
+        save('lingo.settings', settings);
+        renderThemeInfo();
+      });
+    }
+    sel.value = settings.theme10 || '';
+    renderThemeInfo();
+  }
+
+  /** Seçili temada hangi uzunlukta kaç kelime olduğunu yazar. */
+  function renderThemeInfo() {
+    var info = $('opt-theme-info');
+    if (!info) return;
+    var t = currentTheme();
+    if (!t) { info.textContent = ''; return; }
+    var byLen = L.themeByLength(t);
+    var parts = [4, 5, 6, 7].map(function (n) { return n + ' harf: ' + byLen[n].length; });
+    info.textContent = t.kelimeler.length + ' kelime · ' + parts.join(' · ');
+  }
+
+  function loadThemes() {
+    if (location.protocol === 'file:' || typeof fetch !== 'function') return;
+    fetch('sozluk/temalar.txt', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (text) {
+        if (!text) return;
+        var list = L.parseThemesText(text);
+        if (list.length) { themes = list; renderThemePicker(); }
+      })
+      .catch(function () { /* dosya yoksa tema seçimi görünmez */ });
   }
 
   /** Kademe adı: oyuncuya "Seviye 3/5 · Orta" diye gösterilir. */

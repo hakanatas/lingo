@@ -235,6 +235,59 @@
     return total;
   }
 
+  /**
+   * sozluk/temalar.txt metnini okur.
+   * Biçim: "## tema <no>: <ad>" başlığı, altında her satırda bir kelime.
+   * Dönen değer: [{ no: '1', ad: 'Sözün Ezgisi', kelimeler: ['ahenk', ...] }]
+   */
+  function parseThemesText(text) {
+    var list = [];
+    var cur = null;
+    String(text == null ? '' : text).split(/\r?\n/).forEach(function (line) {
+      var h = /^\s*##\s*tema\s*([^:]+):\s*(.*)$/i.exec(line);
+      if (h) {
+        cur = { no: h[1].trim(), ad: h[2].trim(), kelimeler: [] };
+        list.push(cur);
+        return;
+      }
+      if (!cur) return;
+      var w = normalizeWord(line.replace(/#.*$/, ''));
+      if (w && validateWord(w).ok) cur.kelimeler.push(w);
+    });
+    return list.filter(function (t) { return t.kelimeler.length; });
+  }
+
+  /** Temadaki kelimeleri uzunluğa göre ayırır: { 4: [...], 5: [...] }. */
+  function themeByLength(theme) {
+    var out = {};
+    WORD_LENGTHS.forEach(function (n) { out[n] = []; });
+    ((theme && theme.kelimeler) || []).forEach(function (w) {
+      if (out[w.length]) out[w.length].push(w);
+    });
+    return out;
+  }
+
+  /**
+   * Verilen kelime kümesi içinde GÖRELİ zorluk kademesi üretir.
+   *
+   * Tema havuzları edebiyat terimlerinden oluştuğu için kelimelerin çoğu
+   * genel sıklık ölçütüne göre "çok zor" çıkar; o hâliyle oyun kolaydan zora
+   * ilerleyemez. Bu işlev kümeyi kendi içinde beşe böler: temanın en bilinen
+   * kelimeleri 1., en seyrekleri 5. kademe olur.
+   */
+  function relativeTiers(words, map) {
+    var out = {};
+    var n = words.length;
+    if (!n) return out;
+    var sorted = words.slice().sort(function (a, b) {
+      return (wordTier(map, a) - wordTier(map, b)) || collate(a, b);
+    });
+    for (var i = 0; i < n; i++) {
+      out[sorted[i]] = Math.min(DIFFICULTY_TIERS, Math.floor(i * DIFFICULTY_TIERS / n) + 1);
+    }
+    return out;
+  }
+
   /* ---------- Lingo kartı ve top havuzu ---------- */
 
   /**
@@ -561,9 +614,12 @@
     dateSeed: dateSeed,
     pickWord: pickWord,
     parseDifficultyText: parseDifficultyText,
+    parseThemesText: parseThemesText,
+    themeByLength: themeByLength,
     wordTier: wordTier,
     tierForProgress: tierForProgress,
     pickWordByTier: pickWordByTier,
+    relativeTiers: relativeTiers,
     DIFFICULTY_TIERS: DIFFICULTY_TIERS,
     createCard: createCard,
     createHopper: createHopper,

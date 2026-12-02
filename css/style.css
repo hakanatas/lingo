@@ -582,3 +582,8 @@ select { padding: 0.5rem 0.7rem; border-radius: 4px; border: 1px solid var(--lin
 .standings.board-list .standing .meta { font-size: 0.72rem; }
 .standings.board-list .standing .pts { font-size: 1.25rem; }
 .standings.board-list .standing .team-turn-tag { align-self: flex-start; }
+
+/* Tema seçimi */
+.opt-theme select { width: 100%; }
+.opt label .kucuk-not { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.opt-theme .status { margin: 0.4rem 0 0; font-size: 0.85rem; }

@@ -11,6 +11,7 @@ TRT 1'de yayınlanan **Lingo Türkiye** yarışmasının (ve Hollanda orijinalin
 - **Giriş ve liderlik tablosu:** misafir, okul kodu ya da okulun Google hesabıyla girilir; skorlar sınıf tablosunda toplanır ([kurulum](docs/liderlik-kurulumu.md)).
 - **Seviye seviye zorlaşır:** kelimeler Türkçedeki kullanım sıklığına göre 5 kademeye ayrılmıştır; oyun kolaydan başlar, her kelimede biraz zorlaşır.
 - İsteğe bağlı **arka plan müziği** (ses dosyası taşımadan, tarayıcıda üretilir).
+- **Tema modu:** 10. sınıf MEB Türk Dili ve Edebiyatı temalarına göre kelime havuzu ([liste](docs/tema-sozlugu-10.md)).
 
 ## Nasıl oynanır?
 
@@ -54,6 +55,7 @@ Sınıfı takımlara bölüp yansıdan yönetmek için tasarlandı.
 | Tahmin süresi (0–60 sn) | Ana menü | 0 = süresiz |
 | Kelime sayısı (3/5/10) | Ana menü | Bir oyundaki kelime sayısı |
 | Renk teması | ⚙ Ayarlar | Yeşil (varsayılan), Klasik TV (kırmızı kare) veya Wordle |
+| Tema | Ana menü | 10. sınıf MEB temalarından biri seçilirse cevaplar yalnızca o temadan gelir |
 | Zorluk artışı | ⚙ Ayarlar | Açıkken oyun kolay kelimeyle başlar, her kelimede zorlaşır. Varsayılan açık |
 | Arka plan müziği | ⚙ Ayarlar ya da ♪ düğmesi | Sakin bir fon; sınıfta rahatsız etmemesi için varsayılan kapalı |
 | Sözlük kontrolü | Yönetim paneli ya da `ayarlar.txt` | Tahminler Türkçe sözlükte aransın mı. Varsayılan açık |
@@ -104,6 +106,35 @@ kademe lig turuyla birlikte yükselir, yarı final 4. ve final 5. kademededir.
 Ayarlardan kapatılırsa tüm kelimeler eşit olasılıkla gelir.
 `kelimeler.txt` dosyasına elle eklenen, zorluk dosyasında bulunmayan kelimeler
 orta kademe sayılır.
+
+## Tema modu
+
+Ana menüdeki **Tema** kutusundan 10. sınıf MEB Türk Dili ve Edebiyatı
+temalarından biri seçilirse, oyunun cevapları yalnızca o temanın
+kelimelerinden gelir. Ünite sonu etkinliği olarak düşünülmüştür.
+
+| Tema | Kelime | 4 harf | 5 harf | 6 harf | 7 harf |
+|---|---:|---:|---:|---:|---:|
+| 1 · Sözün Ezgisi | 71 | 19 | 27 | 12 | 13 |
+| 2 · Kelimelerin Ritmi | 71 | 14 | 30 | 17 | 10 |
+| 3 · Dünden Bugüne | 63 | 14 | 22 | 11 | 16 |
+| 4 · Nesillerin Mirası | 69 | 11 | 19 | 19 | 20 |
+
+Her tema–harf hücresinde en az 10 kelime vardır; bir oyunda 5 kelime çıktığı
+için bu sayı tekrara düşmeden oynamaya yeter. Temanın kendi terimleri yeterli
+gelmediğinde hücre, Türk dili ve edebiyatına uygun başka kelimelerle
+tamamlanmıştır; hangi kelimenin nereden geldiği
+[tema sözlüğünde](docs/tema-sozlugu-10.md) `Kaynak` sütununda yazar.
+
+**Zorluk tema içinde göreli hesaplanır.** Edebiyat terimlerinin çoğu genel
+kullanım sıklığına göre "çok zor" çıktığı için, tema havuzu kendi içinde beşe
+bölünür: temanın en bilinen kelimeleri 1., en seyrekleri 5. kademe olur.
+Böylece 3. temada oyun `bakış → dönem → şeref → izlek → serim` gibi ilerler.
+
+Tema **Günün Kelimesi** modunda uygulanmaz; o kelime herkes için aynı olmalıdır.
+Sınıf Turnuvasında tema seçimi geçerlidir ve turnuva kaydedilip sürdürülürse korunur.
+
+Havuz `sozluk/temalar.txt` dosyasındadır. Dosya yoksa tema kutusu hiç görünmez.
 
 ## Arka plan müziği
 
@@ -204,6 +235,7 @@ admin.html          Kelime yönetim paneli (GitHub token'ı ya da Node sunucusu 
 kelimeler.txt       Cevap havuzu: her satıra bir kelime (GitHub'da doğrudan düzenlenir)
 sozluk/4-7.txt      Kabul edilen tahminler: 105.673 kelimelik Türkçe sözlük
 sozluk/zorluk.txt   Kelimelerin 5 zorluk kademesine ayrılmış hâli
+sozluk/temalar.txt  10. sınıf MEB temalarına göre kelime havuzu
 ayarlar.txt         Oyun ayarları: sözlük, bonus harf, liderlik tablosu, skor adresi, okul kodu
 js/logic.js         Saf oyun mantığı + kelime deposu ve zorluk yardımcıları (DOM'suz; sunucu ve testler de kullanır)
 js/game.js          Oyun akışı, süre, sıra geçişi, kart/top çekme, giriş, liderlik tablosu, arayüz
@@ -222,6 +254,9 @@ tools/              Veri üretme betikleri (zorluk kademeleri)
 test/               Node yerleşik test çalıştırıcısı ile birim ve API testleri
 docs/arastirma.md   Lingo kuralları ve örnek uygulamalar araştırma notları
 docs/liderlik-kurulumu.md  Ortak liderlik tablosu kurulumu (Google E-Tablolar ya da kendi sunucunuz)
+docs/tema-sozlugu-10.md    10. sınıf tema sözlüğü (öğrenci onayı bekleyen liste)
+docs/on-test-son-test.html Araştırma için ön test ve son test
+docs/veli-onam-formu.html  Veli bilgilendirme ve onam formu
 ```
 
 ## Kelime havuzu

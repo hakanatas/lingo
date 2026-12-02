@@ -1,32 +1,44 @@
 # 10. Sınıf Tema Sözlüğü
 
-Türk Dili ve Edebiyatı 10. sınıf MEB temalarına göre hazırlanmış kelime ve
-terim listesi. Lingo oyununun cevap havuzunu temalara bağlamak için
-oluşturulmuştur.
+Türk Dili ve Edebiyatı 10. sınıf MEB temalarına göre kelime ve terim listesi.
+Lingo oyununun **tema modu** bu listeden beslenir.
 
 ## Nasıl kullanılır
 
 **Öğrenciler bu listeyi kontrol edip gerekirse eleyecektir.** Elemek için
-satırın başındaki kutuyu boş bırakın; tutmak için `[x]` yapın. Kararsız
-kaldığınız kelimenin yanına not düşebilirsiniz.
+satır başındaki kutuyu boşaltın (`[ ]`), tutmak için `[x]` bırakın.
 
-Sütunlar:
+Google E-Tablo sürümü (onay kutulu, süzgeçli, canlı sayan):
+<https://docs.google.com/spreadsheets/d/1dY9eG2_Jdoedloy15n4uDaHIo7j9WQAz1aqoOQiqvaQ/edit>
 
-- **Harf** — kelimenin harf sayısı. Oyun yalnızca 4–7 harfli kelimeleri
-  cevap olarak kullanabilir.
-- **Durum** — `havuzda`: oyun bu kelimeyi zaten cevap olarak seçebiliyor.
-  `eklenecek`: oyunun sözlüğünde var (yazılabiliyor) ama cevap havuzunda
-  yok; onaylanırsa eklenir. `oyun dışı`: 4–7 harf kuralına uymadığı için
-  oyunda cevap olamaz, yalnızca ders terimi olarak listede durur.
+### Sütunlar
 
-Toplam **156** giriş: 138 tanesi oyunda cevap olabilir, 18 tanesi yalnızca terim.
-Oyunda kullanılabilenlerin **tamamı** oyunun 105.673 kelimelik Türkçe
-sözlüğünde zaten var; yani öğrenciler hepsini tahmin olarak yazabiliyor.
+- **Harf** — harf sayısı. Oyun yalnızca 4–7 harfli kelimeleri cevap yapabilir.
+- **Durum** — `havuzda`: oyun bu kelimeyi zaten seçebiliyor. `eklenecek`:
+  sözlükte var, cevap havuzuna eklenecek. `oyun dışı`: harf sayısı uymuyor,
+  yalnızca ders terimi.
+- **Kaynak** — `tema listesi`: doğrudan temanın kendi terimi.
+  `eksik doldurma`: o tema–harf hücresinde yeterli kelime olmadığı için
+  eklenen, temaya birebir ait olmasa da Türk dili ve edebiyatına uygun kelime.
 
+Toplam **292** giriş: 274 tanesi oyunda cevap olabilir, 18 tanesi yalnızca terim. Oyunda kullanılabilenlerin
+tamamı oyunun 105.673 kelimelik Türkçe sözlüğünde doğrulanmıştır.
+
+### Tema × harf dağılımı
+
+| Tema | 4 harf | 5 harf | 6 harf | 7 harf | Toplam |
+|---|---:|---:|---:|---:|---:|
+| 1. Sözün Ezgisi | 19 | 27 | 12 | 13 | 71 |
+| 2. Kelimelerin Ritmi | 14 | 30 | 17 | 10 | 71 |
+| 3. Dünden Bugüne | 14 | 22 | 11 | 16 | 63 |
+| 4. Nesillerin Mirası | 11 | 19 | 19 | 20 | 69 |
+
+Her hücrede en az 10 kelime vardır; bir oyunda 5 kelime çıktığı için bu
+sayı tekrara düşmeden oynamaya yeter.
 
 ## 1. Tema — Sözün Ezgisi
 
-*48 giriş*
+*75 giriş*
 
 ### Sözlü kültür ve nazım biçimleri
 
@@ -91,9 +103,41 @@ sözlüğünde zaten var; yani öğrenciler hepsini tahmin olarak yazabiliyor.
 | [x] | **şive** | 4 | Bir dilin ülke içindeki söyleyiş farklılığı | eklenecek |
 | [x] | **ağız** | 4 | Bir bölgeye özgü konuşma biçimi | havuzda |
 
+### Ses, ezgi ve söyleyiş (ek)
+
+| Tut | Kelime | Harf | Anlam | Durum |
+|:---:|---|:---:|---|---|
+| [x] | **nota** | 4 | Müzik sesini gösteren işaret | havuzda |
+| [x] | **usul** | 4 | Müzikte ritim kalıbı | havuzda |
+| [x] | **makam** | 5 | Türk müziğinde ezgi dizisi | havuzda |
+| [x] | **beste** | 5 | Bir güfteye yapılan ezgi | havuzda |
+| [x] | **güfte** | 5 | Bestelenmiş şiirin sözleri | eklenecek |
+| [x] | **tempo** | 5 | Ezginin hızı | havuzda |
+| [x] | **ritmik** | 6 | Ritme dayalı, düzenli yinelenen | havuzda |
+| [x] | **söylem** | 6 | Söyleyiş biçimi | havuzda |
+| [x] | **söylev** | 6 | Topluluk önünde yapılan etkili konuşma; nutuk | eklenecek |
+| [x] | **ahenkli** | 7 | Uyumlu, kulağa hoş gelen | eklenecek |
+| [x] | **ritimli** | 7 | Belli bir dizemi olan | eklenecek |
+| [x] | **anlatım** | 7 | Bir düşüncenin dile getirilişi | havuzda |
+| [x] | **dinleme** | 7 | Anlamak için ses almak | havuzda |
+| [x] | **okuyuş** | 6 | Okuma biçimi | eklenecek |
+| [x] | **sözlü** | 5 | Yazıya geçirilmemiş, ağızdan aktarılan | havuzda |
+| [x] | **türkçe** | 6 | Türk dili | eklenecek |
+| [x] | **sözlük** | 6 | Kelimelerin anlamını veren kitap | havuzda |
+| [x] | **sözcük** | 6 | Kelime | havuzda |
+| [x] | **vurgu** | 5 | Hecelerden birinin baskılı söylenmesi | havuzda |
+| [x] | **ünlü** | 4 | Sesli harf | havuzda |
+| [x] | **ünsüz** | 5 | Sessiz harf | eklenecek |
+| [x] | **ezber** | 5 | Belleğe alma | havuzda |
+| [x] | **nefes** | 5 | Alevi-Bektaşi şiiri; soluk | havuzda |
+| [x] | **ilahi** | 5 | Dinî konulu, ezgiyle söylenen şiir | havuzda |
+| [x] | **şathiye** | 7 | İnançla ilgili konuları şaka yollu anlatan şiir | eklenecek |
+| [x] | **devriye** | 7 | Varlığın evrene yayılışını anlatan tasavvufi şiir | havuzda |
+| [x] | **nutuk** | 5 | Söylev | havuzda |
+
 ## 2. Tema — Kelimelerin Ritmi
 
-*43 giriş*
+*75 giriş*
 
 ### Divan şiiri biçimleri
 
@@ -158,9 +202,46 @@ sözlüğünde zaten var; yani öğrenciler hepsini tahmin olarak yazabiliyor.
 | [x] | **günlük** | 6 | Günü gününe tutulan yazı | havuzda |
 | [x] | **gezi** | 4 | Gezilip görülen yerleri anlatan metin | havuzda |
 
+### Şiir ve dil bilgisi (ek)
+
+| Tut | Kelime | Harf | Anlam | Durum |
+|:---:|---|:---:|---|---|
+| [x] | **şiir** | 4 | Ölçülü ve ahenkli söz sanatı | havuzda |
+| [x] | **şair** | 4 | Şiir yazan kimse | havuzda |
+| [x] | **eser** | 4 | Ortaya konan yapıt | havuzda |
+| [x] | **tema** | 4 | Bir eserin işlediği ana düşünce | havuzda |
+| [x] | **konu** | 4 | Üzerinde durulan mesele | havuzda |
+| [x] | **yazı** | 4 | Yazılmış metin | havuzda |
+| [x] | **akım** | 4 | Edebiyatta ortak anlayışla oluşan hareket | havuzda |
+| [x] | **üslup** | 5 | Anlatım biçimi; biçem | havuzda |
+| [x] | **biçem** | 5 | Üslup | eklenecek |
+| [x] | **anlam** | 5 | Sözün taşıdığı kavram | havuzda |
+| [x] | **cümle** | 5 | Yargı bildiren söz dizisi | havuzda |
+| [x] | **tümce** | 5 | Cümle | eklenecek |
+| [x] | **özne** | 4 | Yüklemin bildirdiği işi yapan öge | eklenecek |
+| [x] | **nesne** | 5 | Öznenin yaptığı işten etkilenen öge | havuzda |
+| [x] | **yüklem** | 6 | Cümlede yargıyı taşıyan öge | eklenecek |
+| [x] | **tamlama** | 7 | İki ya da daha çok sözcüğün anlamca birleşmesi | eklenecek |
+| [x] | **imla** | 4 | Yazım | havuzda |
+| [x] | **şekil** | 5 | Biçim | havuzda |
+| [x] | **biçim** | 5 | Dış yapı, şekil | havuzda |
+| [x] | **içerik** | 6 | Bir eserin anlattıkları | havuzda |
+| [x] | **beyan** | 5 | Açıklama, bildirme | havuzda |
+| [x] | **belagat** | 7 | Sözü yerinde ve etkili söyleme sanatı | eklenecek |
+| [x] | **fesahat** | 7 | Sözün kusursuz ve akıcı söylenmesi | eklenecek |
+| [x] | **terkip** | 6 | Tamlama, birleşim | eklenecek |
+| [x] | **ibare** | 5 | Bir düşünceyi anlatan söz öbeği | eklenecek |
+| [x] | **mazmun** | 6 | Divan şiirinde kalıplaşmış imge | eklenecek |
+| [x] | **mukabil** | 7 | Karşılık olan | eklenecek |
+| [x] | **manzume** | 7 | Ölçülü ve uyaklı yazılmış şiir | eklenecek |
+| [x] | **manzum** | 6 | Şiir biçiminde yazılmış | eklenecek |
+| [x] | **mensur** | 6 | Düzyazı biçiminde yazılmış | eklenecek |
+| [x] | **sembol** | 6 | Simge | havuzda |
+| [x] | **simge** | 5 | Bir kavramı temsil eden işaret | havuzda |
+
 ## 3. Tema — Dünden Bugüne
 
-*35 giriş*
+*71 giriş*
 
 ### Epik ve didaktik anlatılar
 
@@ -212,9 +293,50 @@ sözlüğünde zaten var; yani öğrenciler hepsini tahmin olarak yazabiliyor.
 | [x] | **yurt** | 4 | Vatan, ülke | havuzda |
 | [x] | **boy** | 3 | Soy birliğine dayanan topluluk | oyun dışı |
 
+### Anlatı ve kahramanlık (ek)
+
+| Tut | Kelime | Harf | Anlam | Durum |
+|:---:|---|:---:|---|---|
+| [x] | **anlatı** | 6 | Bir olayın aktarıldığı metin | eklenecek |
+| [x] | **kurgu** | 5 | Olayların düzenleniş biçimi | havuzda |
+| [x] | **çatışma** | 7 | Anlatıda karşıt güçlerin karşılaşması | havuzda |
+| [x] | **gerilim** | 7 | Okurda merak uyandıran gerginlik | havuzda |
+| [x] | **doruk** | 5 | Olayın en yoğun noktası | havuzda |
+| [x] | **sonuç** | 5 | Anlatının bitiş bölümü | havuzda |
+| [x] | **izlek** | 5 | Anlatıda yinelenen ana düşünce; tema | eklenecek |
+| [x] | **motif** | 5 | Anlatılarda yinelenen küçük öge | havuzda |
+| [x] | **başkişi** | 7 | Anlatının merkezindeki kişi | eklenecek |
+| [x] | **cesaret** | 7 | Korkusuzluk | havuzda |
+| [x] | **mertlik** | 7 | Yiğitlik, dürüstlük | eklenecek |
+| [x] | **şeref** | 5 | Onur | havuzda |
+| [x] | **onur** | 4 | İnsanın kendine duyduğu saygı | havuzda |
+| [x] | **sadakat** | 7 | Bağlılık | havuzda |
+| [x] | **hakan** | 5 | Türk devletlerinde hükümdar | havuzda |
+| [x] | **beylik** | 6 | Bir beyin yönettiği küçük devlet | eklenecek |
+| [x] | **göçebe** | 6 | Yerleşik olmayan, konup göçen | havuzda |
+| [x] | **savaşçı** | 7 | Savaşan kimse | havuzda |
+| [x] | **akıncı** | 6 | Sınır boylarında akın yapan asker | eklenecek |
+| [x] | **gazi** | 4 | Savaştan sağ dönen | havuzda |
+| [x] | **tarih** | 5 | Geçmişte olanların bilimi | havuzda |
+| [x] | **geçmiş** | 6 | Yaşanıp bitmiş zaman | havuzda |
+| [x] | **dönem** | 5 | Belli özellikleri olan zaman aralığı | havuzda |
+| [x] | **masalcı** | 7 | Masal anlatan kimse | eklenecek |
+| [x] | **ordu** | 4 | Bir devletin silahlı kuvvetleri | havuzda |
+| [x] | **atlı** | 4 | At üstünde olan | havuzda |
+| [x] | **övgü** | 4 | Birini yüceltmek için söylenen söz | havuzda |
+| [x] | **ölüm** | 4 | Yaşamın sona ermesi | havuzda |
+| [x] | **okçu** | 4 | Ok atan kimse | havuzda |
+| [x] | **yiğitçe** | 7 | Yiğide yakışır biçimde | eklenecek |
+| [x] | **mertçe** | 6 | Mert olana yakışır biçimde | eklenecek |
+| [x] | **onurlu** | 6 | Onuru olan | havuzda |
+| [x] | **direnç** | 6 | Karşı koyma gücü | havuzda |
+| [x] | **dirlik** | 6 | Düzen, geçim, huzur | eklenecek |
+| [x] | **yürekli** | 7 | Cesur | havuzda |
+| [x] | **destanı** | 7 | Destana ait | eklenecek |
+
 ## 4. Tema — Nesillerin Mirası
 
-*30 giriş*
+*71 giriş*
 
 ### Miras ve kültür
 
@@ -261,12 +383,48 @@ sözlüğünde zaten var; yani öğrenciler hepsini tahmin olarak yazabiliyor.
 | [x] | **anadolu** | 7 | Millî Edebiyat'ın yöneldiği coğrafya | eklenecek |
 | [x] | **öykü** | 4 | Hikâye | havuzda |
 
-## Onaylandıktan sonra
+### Kültür, dil ve yenileşme (ek)
 
-Listeyi elediğinizde `eklenecek` durumundaki kelimeler `kelimeler.txt`
-dosyasına eklenir. Oyun kelimeleri uzunluğa göre kendisi gruplar, elle
-sıraya koymak gerekmez.
-
-Temaya göre ayrı oyun açmak isterseniz (örneğin yalnızca 1. temanın
-kelimeleriyle bir tur) bunun için oyuna tema seçimi eklenmesi gerekir;
-şu an cevap havuzu tektir.
+| Tut | Kelime | Harf | Anlam | Durum |
+|:---:|---|:---:|---|---|
+| [x] | **birikim** | 7 | Zamanla toplanan deneyim | havuzda |
+| [x] | **değer** | 5 | Bir toplumun önemsediği ilke | havuzda |
+| [x] | **ahlak** | 5 | Toplumca benimsenen davranış kuralları | havuzda |
+| [x] | **terbiye** | 7 | Eğitim, görgü | havuzda |
+| [x] | **eğitim** | 6 | Bilgi ve beceri kazandırma | havuzda |
+| [x] | **öğreti** | 6 | Belli bir alanda benimsenen görüşler bütünü | eklenecek |
+| [x] | **kaynak** | 6 | Bilginin alındığı yer | havuzda |
+| [x] | **yazma** | 5 | El yazması eser | havuzda |
+| [x] | **basma** | 5 | Matbaada basılmış eser | havuzda |
+| [x] | **matbaa** | 6 | Baskı yapılan yer | havuzda |
+| [x] | **dergi** | 5 | Belli aralıklarla çıkan yayın | havuzda |
+| [x] | **yayın** | 5 | Yayımlanan eser | havuzda |
+| [x] | **okuyucu** | 7 | Okur | havuzda |
+| [x] | **okur** | 4 | Okuyan kimse | havuzda |
+| [x] | **yazar** | 5 | Yazan kimse | havuzda |
+| [x] | **batılı** | 6 | Batı uygarlığına ait | eklenecek |
+| [x] | **doğulu** | 6 | Doğu uygarlığına ait | eklenecek |
+| [x] | **yenilik** | 7 | Yeni olan şey | havuzda |
+| [x] | **anayasa** | 7 | Devletin temel yasası | havuzda |
+| [x] | **inkılap** | 7 | Köklü değişim; devrim | eklenecek |
+| [x] | **devrim** | 6 | Köklü değişim | havuzda |
+| [x] | **ulusal** | 6 | Millete ait | havuzda |
+| [x] | **yerel** | 5 | Belli bir yöreye ait | havuzda |
+| [x] | **yöresel** | 7 | Bir yöreye özgü | havuzda |
+| [x] | **halkçı** | 6 | Halkı önemseyen | eklenecek |
+| [x] | **sadelik** | 7 | Yalınlık | eklenecek |
+| [x] | **arınma** | 6 | Yabancı öğelerden temizlenme | havuzda |
+| [x] | **türetme** | 7 | Yeni sözcük yapma | eklenecek |
+| [x] | **yabancı** | 7 | Başka dilden gelen | havuzda |
+| [x] | **köken** | 5 | Bir sözcüğün geldiği kaynak | havuzda |
+| [x] | **mirasçı** | 7 | Mirası devralan | havuzda |
+| [x] | **asır** | 4 | Yüzyıl | havuzda |
+| [x] | **eski** | 4 | Geçmişe ait | havuzda |
+| [x] | **yeni** | 4 | Yakın zamanda ortaya çıkan | havuzda |
+| [x] | **öncü** | 4 | Bir alanda ilk adımı atan | havuzda |
+| [x] | **ülkü** | 4 | Ulaşılmak istenen yüksek amaç; ideal | havuzda |
+| [x] | **devir** | 5 | Dönem, çağ | havuzda |
+| [x] | **köklü** | 5 | Derin geçmişi olan | havuzda |
+| [x] | **çağdaş** | 6 | Aynı çağda yaşayan; modern | havuzda |
+| [x] | **soyut** | 5 | Somut olmayan | havuzda |
+| [x] | **ozanlık** | 7 | Ozan olma durumu | eklenecek |

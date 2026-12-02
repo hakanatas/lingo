@@ -266,3 +266,18 @@ test('sumTeamPoints: lig ve eleme puanlarını birlikte toplar', () => {
   assert.equal(L.sumTeamPoints(null, 0), 0);
   assert.equal(L.sumTeamPoints([{ team: 0, points: 'abc' }], 0), 0, 'sayı olmayan puan sıfır sayılır');
 });
+
+test('relativeTiers: kümeyi kendi içinde beş kademeye böler', () => {
+  // Hepsi genel ölçütte "çok zor" olsa bile göreli kademe 1'den 5'e yayılır.
+  const genel = { a: 5, b: 5, c: 5, d: 5, e: 5, f: 5, g: 5, h: 5, i: 5, j: 5 };
+  const göreli = L.relativeTiers(Object.keys(genel), genel);
+  assert.deepEqual([...new Set(Object.values(göreli))].sort(), [1, 2, 3, 4, 5]);
+
+  // Genel kademesi düşük olan kelime, göreli sıralamada da öne geçer.
+  const karma = { kolay: 1, orta: 3, zor: 5 };
+  const r = L.relativeTiers(['zor', 'kolay', 'orta'], karma);
+  assert.ok(r.kolay < r.orta && r.orta < r.zor, 'sıra korunmalı');
+
+  assert.deepEqual(L.relativeTiers([], {}), {}, 'boş küme');
+  assert.deepEqual(L.relativeTiers(['tek'], {}), { tek: 1 }, 'tek kelime ilk kademe');
+});
