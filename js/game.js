@@ -1412,7 +1412,9 @@
       '<div class="btn-row"><button class="btn" id="btn-tour-again">Yeni turnuva</button><button class="btn secondary" id="btn-menu">Ana menü</button></div>';
     showModal(html);
     // Turnuvayı yöneten kişi giriş yaptıysa şampiyonun puanı onun adına yazılır.
-    submitScore('tournament', champion.score, {
+    // Toplam günlükten alınır: eleme maçlarında kazanılan puan takımın lig
+    // puanına eklenmediği için champion.score eksik kalır.
+    submitScore('tournament', L.sumTeamPoints(st.log, state.teams.indexOf(champion)), {
       words: champion.played, solved: champion.solved, lingos: champion.lingos
     });
     $('btn-tour-again').addEventListener('click', function () { closeModal(); state = null; $('screen-game').classList.add('hidden'); showTourSetup(); });

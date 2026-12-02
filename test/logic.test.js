@@ -249,3 +249,20 @@ test('cevap havuzundaki her kelime sözlükte var', () => {
     assert.deepEqual(eksik, [], `${n} harfli cevaplar sözlükte`);
   }
 });
+
+test('sumTeamPoints: lig ve eleme puanlarını birlikte toplar', () => {
+  // Eleme maçı puanı takımın lig puanına eklenmez; toplam yalnızca günlükten çıkar.
+  const log = [
+    { stage: 'league', team: 0, points: 300 },
+    { stage: 'league', team: 1, points: 0 },
+    { stage: 'league', team: 0, points: 120 },
+    { stage: 'final', team: 1, points: 540 },   // bu puan teams[1].score'a yazılmaz
+    { stage: 'final', team: 0, points: 80 }
+  ];
+  assert.equal(L.sumTeamPoints(log, 0), 500);
+  assert.equal(L.sumTeamPoints(log, 1), 540, 'yalnızca finalde puan alan takım 0 görünmemeli');
+  assert.equal(L.sumTeamPoints(log, 2), 0, 'hiç oynamamış takım');
+  assert.equal(L.sumTeamPoints([], 0), 0);
+  assert.equal(L.sumTeamPoints(null, 0), 0);
+  assert.equal(L.sumTeamPoints([{ team: 0, points: 'abc' }], 0), 0, 'sayı olmayan puan sıfır sayılır');
+});

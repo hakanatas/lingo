@@ -220,6 +220,21 @@
     return pickWord(source, rng);
   }
 
+  /**
+   * Bir takımın turnuva boyunca topladığı puan. Turnuva günlüğündeki her
+   * kelime kaydı { team, points } taşır; lig turları ile eleme maçlarının
+   * puanı farklı yerlerde biriktiği için toplam yalnızca günlükten doğru
+   * çıkar (eleme maçı puanı takımın lig puanına eklenmez).
+   */
+  function sumTeamPoints(log, teamIndex) {
+    if (!log || !log.length) return 0;
+    var total = 0;
+    for (var i = 0; i < log.length; i++) {
+      if (log[i] && log[i].team === teamIndex) total += Number(log[i].points) || 0;
+    }
+    return total;
+  }
+
   /* ---------- Lingo kartı ve top havuzu ---------- */
 
   /**
@@ -557,6 +572,7 @@
     findLingo: findLingo,
     shuffle: shuffle,
     wordScore: wordScore,
+    sumTeamPoints: sumTeamPoints,
     LINGO_BONUS: LINGO_BONUS,
     WORD_LENGTHS: WORD_LENGTHS,
     WORD_ALPHABET: WORD_ALPHABET,
