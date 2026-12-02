@@ -12,7 +12,7 @@ liderlik tablosu: evet
 
 # Skorların toplandığı adres. Boş bırakılırsa skorlar yalnızca oynanan
 # cihazda kalır. Ortak bir tablo için docs/liderlik-kurulumu.md dosyasına bakın.
-skor adresi: 
+skor adresi: https://script.google.com/macros/s/AKfycby0x_42ll9g-8VT11w_PLfDiQCkSHCwzZWvG2ge1cv2CC84c-s013CtGbSU-cxfklJ5/exec
 
 # Okul hesabıyla (Google) giriş için istemci kimliği. Boşsa o düğme görünmez.
 google istemci kimliği: 
