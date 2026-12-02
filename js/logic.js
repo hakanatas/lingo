@@ -288,6 +288,87 @@
     return out;
   }
 
+  /**
+   * Katılım bağlantısındaki adres parametrelerini okur.
+   *
+   * Öğretmen her takıma/öğrenciye kendi bağlantısını verir; öğrenci tıklayıp
+   * doğrudan oynamaya başlar, giriş ekranında bir şey yazmaz.
+   *
+   *   index.html?ad=Elif+Yılmaz&no=142&kod=9A-2026&tema=3&harf=5
+   *
+   * Tanınan adlar (Türkçe ve İngilizce): ad/name, no/number, kod/code,
+   * tema/theme, harf/length, kelime/words.
+   * Bilinmeyen parametreler yok sayılır; sayı alanları aralık dışındaysa atılır.
+   */
+  function parseJoinParams(search) {
+    var out = {};
+    var raw = String(search == null ? '' : search).replace(/^[?#]/, '');
+    if (!raw) return out;
+    var al = {};
+    raw.split('&').forEach(function (parca) {
+      if (!parca) return;
+      var esit = parca.indexOf('=');
+      var ad = esit === -1 ? parca : parca.slice(0, esit);
+      var deger = esit === -1 ? '' : parca.slice(esit + 1);
+      try {
+        ad = decodeURIComponent(ad.replace(/\+/g, ' ')).trim().toLocaleLowerCase(TR_LOCALE);
+        deger = decodeURIComponent(deger.replace(/\+/g, ' ')).trim();
+      } catch (e) {
+        return;   // bozuk kodlama: bu parametreyi atla
+      }
+      if (ad && !(ad in al)) al[ad] = deger;
+    });
+
+    var metin = function (anahtarlar, enFazla) {
+      for (var i = 0; i < anahtarlar.length; i++) {
+        var v = al[anahtarlar[i]];
+        if (v) return v.replace(/\s+/g, ' ').slice(0, enFazla);
+      }
+      return '';
+    };
+    var sayi = function (anahtarlar, izin) {
+      for (var i = 0; i < anahtarlar.length; i++) {
+        var v = al[anahtarlar[i]];
+        if (v === undefined) continue;
+        var n = parseInt(v, 10);
+        if (izin.indexOf(n) !== -1) return n;
+      }
+      return 0;
+    };
+
+    var ad = metin(['ad', 'name', 'takım', 'takim', 'team'], 28);
+    if (ad) out.name = ad;
+    var no = metin(['no', 'numara', 'number'], 10).replace(/\s+/g, '');
+    if (no) out.number = no;
+    var kod = metin(['kod', 'code'], 24);
+    if (kod) out.code = kod;
+    var tema = metin(['tema', 'theme'], 8);
+    if (tema) out.theme = tema;
+    var harf = sayi(['harf', 'length', 'len'], WORD_LENGTHS);
+    if (harf) out.length = harf;
+    var kelime = sayi(['kelime', 'words'], [3, 5, 10]);
+    if (kelime) out.words = kelime;
+    return out;
+  }
+
+  /** Katılım bağlantısı üretir. taban: "https://.../index.html" */
+  function buildJoinUrl(taban, params) {
+    var p = params || {};
+    var ciftler = [];
+    var ekle = function (ad, deger) {
+      if (deger === undefined || deger === null || deger === '') return;
+      ciftler.push(encodeURIComponent(ad) + '=' + encodeURIComponent(String(deger)));
+    };
+    ekle('ad', p.name);
+    ekle('no', p.number);
+    ekle('kod', p.code);
+    ekle('tema', p.theme);
+    ekle('harf', p.length);
+    ekle('kelime', p.words);
+    var kok = String(taban || '').replace(/[?#].*$/, '');
+    return ciftler.length ? kok + '?' + ciftler.join('&') : kok;
+  }
+
   /* ---------- Lingo kartı ve top havuzu ---------- */
 
   /**
@@ -615,6 +696,8 @@
     pickWord: pickWord,
     parseDifficultyText: parseDifficultyText,
     parseThemesText: parseThemesText,
+    parseJoinParams: parseJoinParams,
+    buildJoinUrl: buildJoinUrl,
     themeByLength: themeByLength,
     wordTier: wordTier,
     tierForProgress: tierForProgress,

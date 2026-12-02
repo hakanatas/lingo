@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lingo – her takıma ya da öğrenciye özel katılım bağlantısı üretir. Öğrenci tıklayıp doğrudan oynar, skoru sınıf tablosuna düşer.">
+  <title>Takım Bağlantıları – Lingo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2efe6'/%3E%3Crect x='5' y='9' width='10' height='10' rx='1.5' fill='%233f7d6d'/%3E%3Ccircle cx='22' cy='14' r='5' fill='%23c2963a'/%3E%3Cpath d='M5 25h22' stroke='%2322334f' stroke-width='2' opacity='.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="yesil">
+  <header class="topbar">
+    <div class="brand">
+      <span class="kicker">Öğretmen aracı</span>
+      <h1>Takım <span>Bağlantıları</span></h1>
+    </div>
+    <nav class="actions" aria-label="Menü">
+      <a class="icon-btn" href="index.html">⌂ <span class="btn-lbl">Oyun</span></a>
+      <a class="icon-btn" href="pano.html">▲ <span class="btn-lbl">Pano</span></a>
+      <a class="icon-btn" href="admin.html">⚙ <span class="btn-lbl">Kelimeler</span></a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="screen">
+      <h1 class="start-title">Herkes <em>kendi bağlantısından</em> oynasın.</h1>
+      <p class="start-sub">Aşağıya takım ya da öğrenci adlarını yazın; her biri için ayrı bir bağlantı üretilir. Öğrenci bağlantıya tıklayınca giriş ekranı gelmez, doğrudan oynamaya başlar ve skoru sınıf tablosuna düşer.</p>
+
+      <div class="start-options">
+        <div class="opt">
+          <label for="in-names">Adlar <small class="kucuk-not">her satıra bir ad; "Ad, numara" da yazabilirsiniz</small></label>
+          <textarea id="in-names" rows="8" spellcheck="false" placeholder="Kırmızı Takım&#10;Mavi Takım&#10;Elif Yılmaz, 142&#10;Can Demir, 77"></textarea>
+        </div>
+        <div class="opt">
+          <label for="in-code">Sınıf / okul kodu</label>
+          <input id="in-code" type="text" maxlength="24" autocomplete="off" placeholder="örn. 9A-2026">
+          <p class="status">Apps Script içinde <code>OKUL_KODU</code> doluysa aynısını yazın.</p>
+
+          <label for="in-base">Oyunun adresi</label>
+          <input id="in-base" type="text" autocomplete="off">
+          <p class="status">Bağlantılar bu adresten üretilir.</p>
+        </div>
+        <div class="opt">
+          <label for="in-theme">Tema</label>
+          <select id="in-theme"><option value="">Tüm kelimeler</option></select>
+
+          <label>Harf sayısı</label>
+          <div class="segmented" id="in-length">
+            <button data-len="">Oyuncu seçsin</button>
+            <button data-len="4">4</button><button data-len="5">5</button>
+            <button data-len="6">6</button><button data-len="7">7</button>
+          </div>
+
+          <label>Kelime sayısı</label>
+          <div class="segmented" id="in-words">
+            <button data-words="">Oyuncu seçsin</button>
+            <button data-words="3">3</button><button data-words="5">5</button><button data-words="10">10</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="start-intro">
+        <button class="btn" id="btn-make">Bağlantıları üret</button>
+        <button class="btn secondary hidden" id="btn-copy-all">Tümünü kopyala</button>
+        <button class="btn ghost hidden" id="btn-print">Yazdır</button>
+      </p>
+
+      <div id="out"></div>
+    </section>
+  </main>
+
+  <footer class="credit">
+    <img class="credit-logo" src="assets/logo.jpeg" alt="AG Robotik logosu" onerror="this.onerror=null;this.src='assets/ag-robotik-logo.svg'">
+    <div class="credit-text">
+      <span class="kicker">Geliştiren</span>
+      <span>Bu proje <b>FTC #24230 AG Robotik</b> takımı tarafından yapılmıştır.</span>
+    </div>
+  </footer>
+
+  <script src="js/words.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/takimlar.js"></script>
+</body>
+</html>

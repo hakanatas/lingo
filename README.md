@@ -12,6 +12,7 @@ TRT 1'de yayınlanan **Lingo Türkiye** yarışmasının (ve Hollanda orijinalin
 - **Seviye seviye zorlaşır:** kelimeler Türkçedeki kullanım sıklığına göre 5 kademeye ayrılmıştır; oyun kolaydan başlar, her kelimede biraz zorlaşır.
 - İsteğe bağlı **arka plan müziği** (ses dosyası taşımadan, tarayıcıda üretilir).
 - **Tema modu:** 10. sınıf MEB Türk Dili ve Edebiyatı temalarına göre kelime havuzu ([liste](docs/tema-sozlugu-10.md)).
+- **Takım bağlantıları ve puan panosu:** her öğrenciye kendi bağlantısı, öğretmene canlı sıralama.
 
 ## Nasıl oynanır?
 
@@ -84,6 +85,38 @@ Google E-Tablolar ucu ya da `server.js`. Adım adım anlatım:
 [docs/liderlik-kurulumu.md](docs/liderlik-kurulumu.md).
 
 Tabloda her oyuncunun her moddaki **en iyi** skoru tek satır olarak görünür.
+
+## Takım bağlantıları ve puan panosu
+
+Öğretmen araçları iki sayfadır; ana menünün altından açılır.
+
+### `takimlar.html` – katılım bağlantısı üreteci
+
+Takım ya da öğrenci adlarını alt alta yazın (`Elif Yılmaz, 142` biçiminde
+numara da verebilirsiniz), **Bağlantıları üret** deyin. Her ad için şöyle bir
+adres çıkar:
+
+```
+index.html?ad=Elif%20Y%C4%B1lmaz&no=142&kod=9A-2026&tema=3&harf=5&kelime=3
+```
+
+Bu bağlantıyı açan öğrenci **giriş ekranını görmez**: adı, numarası ve sınıf
+kodu hazır gelir, doğrudan oynar, skoru sınıf tablosuna düşer. Bağlantıya tema,
+harf sayısı ve kelime sayısı da gömülebilir; böylece bütün sınıf aynı kurulumla
+oynar. Üretilen liste kopyalanabilir ve yazdırılabilir (yazdırmada yalnızca
+adlar ve adresler çıkar).
+
+Okul kodu `ayarlar.txt` dosyasında yazılıysa kutuya kendiliğinden gelir.
+
+### `pano.html` – canlı puan panosu
+
+Skorları büyük puntoyla gösterir, 30 saniyede bir kendiliğinden yeniler, tam
+ekrana geçer. Üstte oyuncu sayısı, en yüksek puan, çözülen kelime ve LINGO
+sayısı; altta sıralama. Moda göre süzülebilir.
+
+Pano, liderlik tablosuyla aynı uçtan okur ([kurulum](docs/liderlik-kurulumu.md)).
+Ortak tablo kurulu değilse yalnızca o cihazdaki skorları gösterir ve bunu
+durum satırında yazar.
 
 ## Zorluk kademeleri
 
@@ -243,6 +276,10 @@ js/identity.js      Giriş: misafir / okul kodu / Google okul hesabı
 js/leaderboard.js   Skor kaydı: cihazda + ortak tabloda
 js/music.js         Arka plan müziği (Web Audio ile üretilir)
 js/intro.js         Adım adım giriş tanıtımı (canlı mini örnekler)
+takimlar.html       Öğretmen aracı: takım/öğrenci katılım bağlantısı üreteci
+pano.html           Öğretmen aracı: canlı sınıf puan panosu
+js/takimlar.js      Bağlantı üreteci
+js/pano.js          Puan panosu
 js/admin.js         Yönetim paneli (ortamı algılar: GitHub / sunucu)
 js/github-store.js  GitHub Contents API istemcisi (dosyaları okur, commit atarak yazar; isteğe bağlı token yolu)
 js/words.js         Gömülü kelime listesi (yerel dosya kullanımı için yedek)
@@ -255,6 +292,8 @@ test/               Node yerleşik test çalıştırıcısı ile birim ve API te
 docs/arastirma.md   Lingo kuralları ve örnek uygulamalar araştırma notları
 docs/liderlik-kurulumu.md  Ortak liderlik tablosu kurulumu (Google E-Tablolar ya da kendi sunucunuz)
 docs/tema-sozlugu-10.md    10. sınıf tema sözlüğü (öğrenci onayı bekleyen liste)
+docs/entropi-analizi.md    Bilgi kuramı (entropi) analizi: yöntem ve bulgular
+tools/entropi.js           Entropi analizinin ölçüm motoru
 docs/on-test-son-test.html Araştırma için ön test ve son test
 docs/veli-onam-formu.html  Veli bilgilendirme ve onam formu
 ```

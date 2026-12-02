@@ -165,7 +165,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border-radius: 4px; border: 1px solid var(--line-strong);
   background: var(--paper-2); color: var(--ink); font: inherit; font-size: 1rem;
 }
-.start-footer { text-align: center; margin: 1.2rem 0 0; }
+.start-footer { text-align: center; margin: 1.2rem 0 0; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap; }
 .start-footer a { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .start-footer a:hover { color: var(--accent); }
 
@@ -587,3 +587,33 @@ select { padding: 0.5rem 0.7rem; border-radius: 4px; border: 1px solid var(--lin
 .opt-theme select { width: 100%; }
 .opt label .kucuk-not { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .opt-theme .status { margin: 0.4rem 0 0; font-size: 0.85rem; }
+
+/* ===== Öğretmen araçları: bağlantı üreteci ve puan panosu ===== */
+textarea#in-names {
+  width: 100%; min-height: 9rem; padding: 0.6rem 0.7rem; font-family: var(--mono); font-size: 1rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px; resize: vertical;
+}
+.opt input[type="text"], .opt select {
+  width: 100%; padding: 0.55rem 0.7rem; font-family: var(--sans); font-size: 1rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+.opt input[type="text"] + .status, .opt select + .status { margin: 0.3rem 0 0.8rem; }
+.link-url { word-break: break-all; font-size: 0.72rem !important; letter-spacing: 0 !important; }
+.standings.board-list .standing .pts { display: flex; gap: 0.3rem; align-items: center; }
+.standings.board-list .standing .pts .btn { font-size: 0.8rem; padding: 0.25rem 0.6rem; }
+
+.pano-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem 1.6rem;
+  padding: 1rem 1.2rem; margin-bottom: 1rem;
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--hard);
+}
+.pano-ozet { margin-bottom: 1rem; }
+.pano-liste .standing { padding: 0.55rem 0.7rem; }
+.pano-liste .standing .name { font-size: 1.3rem; }
+.pano-liste .standing .pts { font-size: 1.8rem; }
+.pano-liste .standing .rank { font-size: 1.1rem; }
+@media print {
+  .topbar, .credit, .start-options, .start-intro, .pano-bar { display: none !important; }
+  .link-url { font-size: 0.8rem !important; }
+  .standing { break-inside: avoid; }
+}

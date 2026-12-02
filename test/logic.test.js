@@ -281,3 +281,37 @@ test('relativeTiers: kümeyi kendi içinde beş kademeye böler', () => {
   assert.deepEqual(L.relativeTiers([], {}), {}, 'boş küme');
   assert.deepEqual(L.relativeTiers(['tek'], {}), { tek: 1 }, 'tek kelime ilk kademe');
 });
+
+test('parseJoinParams: katılım bağlantısındaki kimliği okur', () => {
+  const p = L.parseJoinParams('?ad=Elif+Y%C4%B1lmaz&no=142&kod=9A-2026&tema=3&harf=5&kelime=3');
+  assert.deepEqual(p, { name: 'Elif Yılmaz', number: '142', code: '9A-2026', theme: '3', length: 5, words: 3 });
+
+  // Türkçe ve İngilizce adlar birlikte tanınır
+  assert.equal(L.parseJoinParams('?name=Can&length=7').name, 'Can');
+  assert.equal(L.parseJoinParams('?takim=Mavi').name, 'Mavi');
+
+  // Geçersiz sayılar ve bilinmeyen parametreler atılır
+  assert.deepEqual(L.parseJoinParams('?harf=9&kelime=7&bilinmeyen=x'), {});
+  assert.equal(L.parseJoinParams('?ad=Can&harf=6').length, 6);
+
+  // Boş, bozuk ve tekrarlı girdiler
+  assert.deepEqual(L.parseJoinParams(''), {});
+  assert.deepEqual(L.parseJoinParams('?ad='), {});
+  assert.deepEqual(L.parseJoinParams(null), {});
+  assert.equal(L.parseJoinParams('?ad=%E0%A4%A&no=5').number, '5', 'bozuk kodlama diğerlerini bozmaz');
+  assert.equal(L.parseJoinParams('?ad=Bir&ad=İki').name, 'Bir', 'ilk değer geçerli');
+
+  // Uzun ad kırpılır, numara sayı değilse de alınır ama boşluksuz
+  assert.equal(L.parseJoinParams('?ad=' + 'A'.repeat(60)).name.length, 28);
+});
+
+test('buildJoinUrl: parametreleri kodlar, boşları atar', () => {
+  const taban = 'https://ornek.github.io/lingo/index.html';
+  assert.equal(L.buildJoinUrl(taban, {}), taban, 'parametresiz adres değişmez');
+  const u = L.buildJoinUrl(taban + '?eski=1#x', { name: 'Kırmızı Takım', code: '9A', length: 5 });
+  assert.ok(u.startsWith(taban + '?'), 'eski sorgu ve çapa atılır');
+  assert.ok(u.includes('kod=9A') && u.includes('harf=5'));
+  // Gidiş-dönüş: üretilen adres aynı kimliği geri vermeli
+  const geri = L.parseJoinParams(u.slice(u.indexOf('?')));
+  assert.deepEqual(geri, { name: 'Kırmızı Takım', code: '9A', length: 5 });
+});

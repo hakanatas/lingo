@@ -1510,7 +1510,8 @@
   loadDifficulty();
   loadThemes();
   initMusic();
-  if (!ident().isSignedIn()) showLogin();
+  if (!ident().isSignedIn() && !joinFromUrl()) showLogin();
+  renderIdentity();
 
   /** O anki kelime uzunluğu için yüklü sözlük (yoksa null). */
   function currentDictionary() {
@@ -1618,6 +1619,34 @@
       showLogin();
     });
     $('btn-acc-close').addEventListener('click', closeModal);
+  }
+
+  /**
+   * Katılım bağlantısıyla gelindiyse (?ad=...&kod=...) giriş ekranını atlar:
+   * kimliği kurar, varsa tema/harf/kelime ayarlarını uygular.
+   * Dönen değer: giriş yapıldıysa true.
+   */
+  function joinFromUrl() {
+    var p = L.parseJoinParams(location.search);
+    if (!p.name) return false;
+
+    // Bağlantıdaki oyun ayarları
+    if (p.length) { settings.length = p.length; }
+    if (p.words) { settings.wordsPerGame = p.words; }
+    if (p.theme) { settings.theme10 = p.theme; }
+    if (p.length || p.words || p.theme) save('lingo.settings', settings);
+
+    var res = ident().signInSchool(p.code || 'bağlantı', p.name, p.number || '',
+      serverConfig.schoolCode, serverConfig.schoolName);
+    if (res && res.error) {
+      // Kod tutmuyorsa öğrenciyi boşa düşürme: giriş ekranını kodu dolu göster.
+      $('in-name').value = p.name;
+      if (p.number) $('in-no').value = p.number;
+      if (p.code) $('in-code').value = p.code;
+      $('code-status').textContent = res.error;
+      return false;
+    }
+    return true;
   }
 
   function initAuth() {
@@ -1895,7 +1924,11 @@
       if (cfg) serverConfig = Object.assign({}, serverConfig, cfg);
       board().configure(serverConfig.scoreUrl);
       if ($('btn-board')) $('btn-board').classList.toggle('hidden', serverConfig.leaderboard === false);
-      if (!$('screen-login').classList.contains('hidden')) renderLoginOptions();
+      if (!$('screen-login').classList.contains('hidden')) {
+        // Okul kodu ayarı ancak şimdi bilindiği için bağlantıyı yeniden dene.
+        if (joinFromUrl()) { afterSignIn(); return; }
+        renderLoginOptions();
+      }
     });
   }
 
