@@ -81,7 +81,10 @@ function doPost(e) {
     return json_({ ok: false, error: 'gecersiz puan' });
   }
 
-  if (OKUL_KODU && metin_(s.code, 24) !== OKUL_KODU && s.kind === 'school') {
+  // Kod denetimi her giriş türü için geçerlidir. Eskiden yalnızca
+  // kind === 'school' iken bakılıyordu; o hâlde isteğe kind: 'guest'
+  // yazmak denetimi tamamen atlatmaya yetiyordu.
+  if (OKUL_KODU && metin_(s.code, 24) !== OKUL_KODU) {
     return json_({ ok: false, error: 'okul kodu uymuyor' });
   }
 

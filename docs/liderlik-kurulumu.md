@@ -127,7 +127,10 @@ function doPost(e) {
     return json_({ ok: false, error: 'gecersiz puan' });
   }
 
-  if (OKUL_KODU && metin_(s.code, 24) !== OKUL_KODU && s.kind === 'school') {
+  // Kod denetimi her giriş türü için geçerlidir. Eskiden yalnızca
+  // kind === 'school' iken bakılıyordu; o hâlde isteğe kind: 'guest'
+  // yazmak denetimi tamamen atlatmaya yetiyordu.
+  if (OKUL_KODU && metin_(s.code, 24) !== OKUL_KODU) {
     return json_({ ok: false, error: 'okul kodu uymuyor' });
   }
 
@@ -221,17 +224,47 @@ düğmesinde **Sınıf / okul** sekmesi belirir.
 
 ### 5. Sınıf kodunu verin
 
-Aynı dosyada okul kodunu ve okul adını da yazabilirsiniz:
+Okul adını `ayarlar.txt` dosyasına yazabilirsiniz; giriş ekranında ve
+tabloda görünür:
 
 ```
-okul kodu: 9A-2026
 okul adı: Örnek Anadolu Lisesi
 ```
 
-Kod yazarsanız öğrenciler giriş ekranında tam olarak bu kodu girmek zorunda
-kalır; boş bırakırsanız her kod kabul edilir. Kodu Apps Script içindeki
-`OKUL_KODU` değişkenine de yazarsanız, oyunu kurcalayan biri bile başka
-kodla skor gönderemez.
+**Sınıf kodunu `ayarlar.txt` dosyasına YAZMAYIN.** O dosya depoda herkese
+açıktır ve oyun onu tarayıcıya indirir; oraya yazılan kod gizli kalmaz.
+Kodu yalnızca Apps Script içindeki `OKUL_KODU` değişkenine yazın:
+
+```javascript
+var OKUL_KODU = '9A-2026';
+```
+
+Betik sizin Google hesabınızda durur, kimse içini göremez. Öğrenciler kodu
+sizden öğrenir, giriş ekranına yazar, betik de doğru olup olmadığına bakar.
+`ayarlar.txt` içindeki `okul kodu` satırı boş kalırsa oyun öğrencinin yazdığı
+kodu olduğu gibi betiğe iletir — zaten istediğimiz budur. (O satırı yine de
+doldurmak isterseniz tek faydası, yanlış kodu yazan öğrenciye hatayı
+sunucuya gitmeden göstermesidir; güvenlik sağlamaz.)
+
+Kodu değiştirdiğinizde betiği yeniden yayımlamanız gerekir:
+**Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt.**
+Adres değişmez, `ayarlar.txt` dosyasına dokunmanız gerekmez.
+
+### Kod ne işe yarar, ne işe yaramaz
+
+Sınıf kodu bir **zahmet filtresidir, güvenlik önlemi değildir.**
+
+- **İşe yarar:** Adresi sayfanın kaynağında bulan ama kodu bilmeyen birinin
+  tabloya çöp skor yazmasını engeller.
+- **İşe yaramaz:** Kodu bilen herkes (yani tüm sınıf) istediği adla ve
+  istediği puanla kayıt gönderebilir. Kod, tarayıcıdan isteğin içinde
+  gittiği için öğrencinin bilgisayarında görünür.
+
+Puanın gerçekten önem taşıdığı bir durumda (yarışma, ödül) tek gerçek çözüm
+**okul hesabıyla girişi** açmak ve `KIMLIGI_DOGRULA = true` bırakmaktır:
+betik kimlik belgesini Google'a doğrulatır, adı belgeden alır ve isterseniz
+yalnızca okulunuzun alan adını kabul eder. Bunu açmak için aşağıdaki
+"Okul hesabıyla (Google) giriş" bölümüne bakın.
 
 ---
 
