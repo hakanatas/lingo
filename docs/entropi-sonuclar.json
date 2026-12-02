@@ -1,0 +1,5485 @@
+{
+ "uretim": "2026-12-02T11:17:49.505Z",
+ "ozet": [
+  {
+   "uzunluk": 4,
+   "harf": "A",
+   "aday": 136,
+   "baslangicEntropisi": 7.087462841250339,
+   "gerekenBit": 7.087462841250339
+  },
+  {
+   "uzunluk": 4,
+   "harf": "K",
+   "aday": 99,
+   "baslangicEntropisi": 6.6293566200796095,
+   "gerekenBit": 6.6293566200796095
+  },
+  {
+   "uzunluk": 4,
+   "harf": "S",
+   "aday": 77,
+   "baslangicEntropisi": 6.266786540694901,
+   "gerekenBit": 6.266786540694901
+  },
+  {
+   "uzunluk": 4,
+   "harf": "E",
+   "aday": 72,
+   "baslangicEntropisi": 6.169925001442312,
+   "gerekenBit": 6.169925001442312
+  },
+  {
+   "uzunluk": 4,
+   "harf": "B",
+   "aday": 68,
+   "baslangicEntropisi": 6.087462841250339,
+   "gerekenBit": 6.087462841250339
+  },
+  {
+   "uzunluk": 4,
+   "harf": "İ",
+   "aday": 63,
+   "baslangicEntropisi": 5.977279923499917,
+   "gerekenBit": 5.977279923499917
+  },
+  {
+   "uzunluk": 4,
+   "harf": "D",
+   "aday": 52,
+   "baslangicEntropisi": 5.700439718141092,
+   "gerekenBit": 5.700439718141092
+  },
+  {
+   "uzunluk": 4,
+   "harf": "O",
+   "aday": 46,
+   "baslangicEntropisi": 5.523561956057013,
+   "gerekenBit": 5.523561956057013
+  },
+  {
+   "uzunluk": 4,
+   "harf": "M",
+   "aday": 43,
+   "baslangicEntropisi": 5.426264754702098,
+   "gerekenBit": 5.426264754702098
+  },
+  {
+   "uzunluk": 4,
+   "harf": "P",
+   "aday": 42,
+   "baslangicEntropisi": 5.392317422778761,
+   "gerekenBit": 5.392317422778761
+  },
+  {
+   "uzunluk": 4,
+   "harf": "G",
+   "aday": 41,
+   "baslangicEntropisi": 5.357552004618084,
+   "gerekenBit": 5.357552004618084
+  },
+  {
+   "uzunluk": 4,
+   "harf": "T",
+   "aday": 41,
+   "baslangicEntropisi": 5.357552004618084,
+   "gerekenBit": 5.357552004618084
+  },
+  {
+   "uzunluk": 4,
+   "harf": "F",
+   "aday": 35,
+   "baslangicEntropisi": 5.129283016944966,
+   "gerekenBit": 5.129283016944966
+  },
+  {
+   "uzunluk": 4,
+   "harf": "H",
+   "aday": 32,
+   "baslangicEntropisi": 5,
+   "gerekenBit": 5
+  },
+  {
+   "uzunluk": 4,
+   "harf": "U",
+   "aday": 31,
+   "baslangicEntropisi": 4.954196310386875,
+   "gerekenBit": 4.954196310386875
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ö",
+   "aday": 29,
+   "baslangicEntropisi": 4.857980995127572,
+   "gerekenBit": 4.857980995127572
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Y",
+   "aday": 29,
+   "baslangicEntropisi": 4.857980995127572,
+   "gerekenBit": 4.857980995127572
+  },
+  {
+   "uzunluk": 4,
+   "harf": "V",
+   "aday": 26,
+   "baslangicEntropisi": 4.700439718141092,
+   "gerekenBit": 4.700439718141092
+  },
+  {
+   "uzunluk": 4,
+   "harf": "C",
+   "aday": 20,
+   "baslangicEntropisi": 4.321928094887363,
+   "gerekenBit": 4.321928094887363
+  },
+  {
+   "uzunluk": 4,
+   "harf": "N",
+   "aday": 19,
+   "baslangicEntropisi": 4.247927513443585,
+   "gerekenBit": 4.247927513443585
+  },
+  {
+   "uzunluk": 4,
+   "harf": "R",
+   "aday": 19,
+   "baslangicEntropisi": 4.247927513443585,
+   "gerekenBit": 4.247927513443585
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ç",
+   "aday": 18,
+   "baslangicEntropisi": 4.169925001442312,
+   "gerekenBit": 4.169925001442312
+  },
+  {
+   "uzunluk": 4,
+   "harf": "L",
+   "aday": 18,
+   "baslangicEntropisi": 4.169925001442312,
+   "gerekenBit": 4.169925001442312
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ş",
+   "aday": 18,
+   "baslangicEntropisi": 4.169925001442312,
+   "gerekenBit": 4.169925001442312
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ü",
+   "aday": 12,
+   "baslangicEntropisi": 3.584962500721156,
+   "gerekenBit": 3.584962500721156
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Z",
+   "aday": 12,
+   "baslangicEntropisi": 3.584962500721156,
+   "gerekenBit": 3.584962500721156
+  },
+  {
+   "uzunluk": 4,
+   "harf": "I",
+   "aday": 6,
+   "baslangicEntropisi": 2.584962500721156,
+   "gerekenBit": 2.584962500721156
+  },
+  {
+   "uzunluk": 4,
+   "harf": "J",
+   "aday": 5,
+   "baslangicEntropisi": 2.321928094887362,
+   "gerekenBit": 2.321928094887362
+  },
+  {
+   "uzunluk": 5,
+   "harf": "K",
+   "aday": 274,
+   "baslangicEntropisi": 8.098032082960527,
+   "gerekenBit": 8.098032082960527
+  },
+  {
+   "uzunluk": 5,
+   "harf": "S",
+   "aday": 209,
+   "baslangicEntropisi": 7.7073591320808825,
+   "gerekenBit": 7.7073591320808825
+  },
+  {
+   "uzunluk": 5,
+   "harf": "B",
+   "aday": 163,
+   "baslangicEntropisi": 7.348728154231077,
+   "gerekenBit": 7.348728154231077
+  },
+  {
+   "uzunluk": 5,
+   "harf": "T",
+   "aday": 150,
+   "baslangicEntropisi": 7.22881869049588,
+   "gerekenBit": 7.22881869049588
+  },
+  {
+   "uzunluk": 5,
+   "harf": "D",
+   "aday": 147,
+   "baslangicEntropisi": 7.199672344836364,
+   "gerekenBit": 7.199672344836364
+  },
+  {
+   "uzunluk": 5,
+   "harf": "A",
+   "aday": 126,
+   "baslangicEntropisi": 6.977279923499917,
+   "gerekenBit": 6.977279923499917
+  },
+  {
+   "uzunluk": 5,
+   "harf": "M",
+   "aday": 118,
+   "baslangicEntropisi": 6.882643049361842,
+   "gerekenBit": 6.882643049361842
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Y",
+   "aday": 116,
+   "baslangicEntropisi": 6.857980995127572,
+   "gerekenBit": 6.857980995127572
+  },
+  {
+   "uzunluk": 5,
+   "harf": "H",
+   "aday": 105,
+   "baslangicEntropisi": 6.714245517666122,
+   "gerekenBit": 6.714245517666122
+  },
+  {
+   "uzunluk": 5,
+   "harf": "G",
+   "aday": 91,
+   "baslangicEntropisi": 6.507794640198696,
+   "gerekenBit": 6.507794640198696
+  },
+  {
+   "uzunluk": 5,
+   "harf": "İ",
+   "aday": 87,
+   "baslangicEntropisi": 6.442943495848728,
+   "gerekenBit": 6.442943495848728
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ç",
+   "aday": 84,
+   "baslangicEntropisi": 6.392317422778761,
+   "gerekenBit": 6.392317422778761
+  },
+  {
+   "uzunluk": 5,
+   "harf": "E",
+   "aday": 67,
+   "baslangicEntropisi": 6.066089190457772,
+   "gerekenBit": 6.066089190457772
+  },
+  {
+   "uzunluk": 5,
+   "harf": "P",
+   "aday": 67,
+   "baslangicEntropisi": 6.066089190457772,
+   "gerekenBit": 6.066089190457772
+  },
+  {
+   "uzunluk": 5,
+   "harf": "F",
+   "aday": 54,
+   "baslangicEntropisi": 5.754887502163468,
+   "gerekenBit": 5.754887502163468
+  },
+  {
+   "uzunluk": 5,
+   "harf": "N",
+   "aday": 50,
+   "baslangicEntropisi": 5.643856189774724,
+   "gerekenBit": 5.643856189774724
+  },
+  {
+   "uzunluk": 5,
+   "harf": "R",
+   "aday": 46,
+   "baslangicEntropisi": 5.523561956057013,
+   "gerekenBit": 5.523561956057013
+  },
+  {
+   "uzunluk": 5,
+   "harf": "V",
+   "aday": 46,
+   "baslangicEntropisi": 5.523561956057013,
+   "gerekenBit": 5.523561956057013
+  },
+  {
+   "uzunluk": 5,
+   "harf": "L",
+   "aday": 40,
+   "baslangicEntropisi": 5.321928094887363,
+   "gerekenBit": 5.321928094887363
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ş",
+   "aday": 39,
+   "baslangicEntropisi": 5.285402218862249,
+   "gerekenBit": 5.285402218862249
+  },
+  {
+   "uzunluk": 5,
+   "harf": "C",
+   "aday": 37,
+   "baslangicEntropisi": 5.20945336562895,
+   "gerekenBit": 5.20945336562895
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Z",
+   "aday": 32,
+   "baslangicEntropisi": 5,
+   "gerekenBit": 5
+  },
+  {
+   "uzunluk": 5,
+   "harf": "O",
+   "aday": 30,
+   "baslangicEntropisi": 4.906890595608519,
+   "gerekenBit": 4.906890595608519
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ö",
+   "aday": 28,
+   "baslangicEntropisi": 4.807354922057604,
+   "gerekenBit": 4.807354922057604
+  },
+  {
+   "uzunluk": 5,
+   "harf": "U",
+   "aday": 23,
+   "baslangicEntropisi": 4.523561956057013,
+   "gerekenBit": 4.523561956057013
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ü",
+   "aday": 16,
+   "baslangicEntropisi": 4,
+   "gerekenBit": 4
+  },
+  {
+   "uzunluk": 5,
+   "harf": "I",
+   "aday": 7,
+   "baslangicEntropisi": 2.807354922057604,
+   "gerekenBit": 2.807354922057604
+  },
+  {
+   "uzunluk": 5,
+   "harf": "J",
+   "aday": 4,
+   "baslangicEntropisi": 2,
+   "gerekenBit": 2
+  },
+  {
+   "uzunluk": 6,
+   "harf": "K",
+   "aday": 221,
+   "baslangicEntropisi": 7.787902559391432,
+   "gerekenBit": 7.787902559391432
+  },
+  {
+   "uzunluk": 6,
+   "harf": "S",
+   "aday": 149,
+   "baslangicEntropisi": 7.219168520462161,
+   "gerekenBit": 7.219168520462161
+  },
+  {
+   "uzunluk": 6,
+   "harf": "B",
+   "aday": 146,
+   "baslangicEntropisi": 7.189824558880018,
+   "gerekenBit": 7.189824558880018
+  },
+  {
+   "uzunluk": 6,
+   "harf": "M",
+   "aday": 134,
+   "baslangicEntropisi": 7.066089190457772,
+   "gerekenBit": 7.066089190457772
+  },
+  {
+   "uzunluk": 6,
+   "harf": "T",
+   "aday": 126,
+   "baslangicEntropisi": 6.977279923499917,
+   "gerekenBit": 6.977279923499917
+  },
+  {
+   "uzunluk": 6,
+   "harf": "A",
+   "aday": 122,
+   "baslangicEntropisi": 6.930737337562887,
+   "gerekenBit": 6.930737337562887
+  },
+  {
+   "uzunluk": 6,
+   "harf": "D",
+   "aday": 110,
+   "baslangicEntropisi": 6.78135971352466,
+   "gerekenBit": 6.78135971352466
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Y",
+   "aday": 81,
+   "baslangicEntropisi": 6.339850002884624,
+   "gerekenBit": 6.339850002884624
+  },
+  {
+   "uzunluk": 6,
+   "harf": "G",
+   "aday": 72,
+   "baslangicEntropisi": 6.169925001442312,
+   "gerekenBit": 6.169925001442312
+  },
+  {
+   "uzunluk": 6,
+   "harf": "H",
+   "aday": 72,
+   "baslangicEntropisi": 6.169925001442312,
+   "gerekenBit": 6.169925001442312
+  },
+  {
+   "uzunluk": 6,
+   "harf": "İ",
+   "aday": 66,
+   "baslangicEntropisi": 6.044394119358453,
+   "gerekenBit": 6.044394119358453
+  },
+  {
+   "uzunluk": 6,
+   "harf": "P",
+   "aday": 59,
+   "baslangicEntropisi": 5.882643049361842,
+   "gerekenBit": 5.882643049361842
+  },
+  {
+   "uzunluk": 6,
+   "harf": "E",
+   "aday": 55,
+   "baslangicEntropisi": 5.78135971352466,
+   "gerekenBit": 5.78135971352466
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ç",
+   "aday": 49,
+   "baslangicEntropisi": 5.614709844115208,
+   "gerekenBit": 5.614709844115208
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ş",
+   "aday": 45,
+   "baslangicEntropisi": 5.491853096329675,
+   "gerekenBit": 5.491853096329675
+  },
+  {
+   "uzunluk": 6,
+   "harf": "F",
+   "aday": 35,
+   "baslangicEntropisi": 5.129283016944966,
+   "gerekenBit": 5.129283016944966
+  },
+  {
+   "uzunluk": 6,
+   "harf": "O",
+   "aday": 35,
+   "baslangicEntropisi": 5.129283016944966,
+   "gerekenBit": 5.129283016944966
+  },
+  {
+   "uzunluk": 6,
+   "harf": "R",
+   "aday": 32,
+   "baslangicEntropisi": 5,
+   "gerekenBit": 5
+  },
+  {
+   "uzunluk": 6,
+   "harf": "U",
+   "aday": 31,
+   "baslangicEntropisi": 4.954196310386875,
+   "gerekenBit": 4.954196310386875
+  },
+  {
+   "uzunluk": 6,
+   "harf": "N",
+   "aday": 27,
+   "baslangicEntropisi": 4.754887502163468,
+   "gerekenBit": 4.754887502163468
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ö",
+   "aday": 27,
+   "baslangicEntropisi": 4.754887502163468,
+   "gerekenBit": 4.754887502163468
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Z",
+   "aday": 25,
+   "baslangicEntropisi": 4.643856189774724,
+   "gerekenBit": 4.643856189774724
+  },
+  {
+   "uzunluk": 6,
+   "harf": "C",
+   "aday": 24,
+   "baslangicEntropisi": 4.584962500721156,
+   "gerekenBit": 4.584962500721156
+  },
+  {
+   "uzunluk": 6,
+   "harf": "V",
+   "aday": 23,
+   "baslangicEntropisi": 4.523561956057013,
+   "gerekenBit": 4.523561956057013
+  },
+  {
+   "uzunluk": 6,
+   "harf": "L",
+   "aday": 22,
+   "baslangicEntropisi": 4.459431618637297,
+   "gerekenBit": 4.459431618637297
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ü",
+   "aday": 15,
+   "baslangicEntropisi": 3.9068905956085187,
+   "gerekenBit": 3.9068905956085187
+  },
+  {
+   "uzunluk": 6,
+   "harf": "I",
+   "aday": 8,
+   "baslangicEntropisi": 3,
+   "gerekenBit": 3
+  },
+  {
+   "uzunluk": 6,
+   "harf": "J",
+   "aday": 7,
+   "baslangicEntropisi": 2.807354922057604,
+   "gerekenBit": 2.807354922057604
+  },
+  {
+   "uzunluk": 7,
+   "harf": "K",
+   "aday": 205,
+   "baslangicEntropisi": 7.679480099505446,
+   "gerekenBit": 7.679480099505446
+  },
+  {
+   "uzunluk": 7,
+   "harf": "B",
+   "aday": 145,
+   "baslangicEntropisi": 7.1799090900149345,
+   "gerekenBit": 7.1799090900149345
+  },
+  {
+   "uzunluk": 7,
+   "harf": "S",
+   "aday": 144,
+   "baslangicEntropisi": 7.169925001442312,
+   "gerekenBit": 7.169925001442312
+  },
+  {
+   "uzunluk": 7,
+   "harf": "A",
+   "aday": 132,
+   "baslangicEntropisi": 7.044394119358453,
+   "gerekenBit": 7.044394119358453
+  },
+  {
+   "uzunluk": 7,
+   "harf": "T",
+   "aday": 117,
+   "baslangicEntropisi": 6.870364719583405,
+   "gerekenBit": 6.870364719583405
+  },
+  {
+   "uzunluk": 7,
+   "harf": "D",
+   "aday": 101,
+   "baslangicEntropisi": 6.658211482751795,
+   "gerekenBit": 6.658211482751795
+  },
+  {
+   "uzunluk": 7,
+   "harf": "M",
+   "aday": 94,
+   "baslangicEntropisi": 6.554588851677638,
+   "gerekenBit": 6.554588851677638
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Y",
+   "aday": 86,
+   "baslangicEntropisi": 6.426264754702098,
+   "gerekenBit": 6.426264754702098
+  },
+  {
+   "uzunluk": 7,
+   "harf": "İ",
+   "aday": 85,
+   "baslangicEntropisi": 6.409390936137702,
+   "gerekenBit": 6.409390936137702
+  },
+  {
+   "uzunluk": 7,
+   "harf": "G",
+   "aday": 80,
+   "baslangicEntropisi": 6.321928094887363,
+   "gerekenBit": 6.321928094887363
+  },
+  {
+   "uzunluk": 7,
+   "harf": "P",
+   "aday": 69,
+   "baslangicEntropisi": 6.108524456778169,
+   "gerekenBit": 6.108524456778169
+  },
+  {
+   "uzunluk": 7,
+   "harf": "E",
+   "aday": 61,
+   "baslangicEntropisi": 5.930737337562887,
+   "gerekenBit": 5.930737337562887
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ç",
+   "aday": 52,
+   "baslangicEntropisi": 5.700439718141092,
+   "gerekenBit": 5.700439718141092
+  },
+  {
+   "uzunluk": 7,
+   "harf": "H",
+   "aday": 47,
+   "baslangicEntropisi": 5.554588851677638,
+   "gerekenBit": 5.554588851677638
+  },
+  {
+   "uzunluk": 7,
+   "harf": "O",
+   "aday": 36,
+   "baslangicEntropisi": 5.169925001442312,
+   "gerekenBit": 5.169925001442312
+  },
+  {
+   "uzunluk": 7,
+   "harf": "F",
+   "aday": 35,
+   "baslangicEntropisi": 5.129283016944966,
+   "gerekenBit": 5.129283016944966
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ö",
+   "aday": 33,
+   "baslangicEntropisi": 5.044394119358453,
+   "gerekenBit": 5.044394119358453
+  },
+  {
+   "uzunluk": 7,
+   "harf": "U",
+   "aday": 33,
+   "baslangicEntropisi": 5.044394119358453,
+   "gerekenBit": 5.044394119358453
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ş",
+   "aday": 31,
+   "baslangicEntropisi": 4.954196310386875,
+   "gerekenBit": 4.954196310386875
+  },
+  {
+   "uzunluk": 7,
+   "harf": "N",
+   "aday": 29,
+   "baslangicEntropisi": 4.857980995127572,
+   "gerekenBit": 4.857980995127572
+  },
+  {
+   "uzunluk": 7,
+   "harf": "V",
+   "aday": 26,
+   "baslangicEntropisi": 4.700439718141092,
+   "gerekenBit": 4.700439718141092
+  },
+  {
+   "uzunluk": 7,
+   "harf": "C",
+   "aday": 20,
+   "baslangicEntropisi": 4.321928094887363,
+   "gerekenBit": 4.321928094887363
+  },
+  {
+   "uzunluk": 7,
+   "harf": "R",
+   "aday": 20,
+   "baslangicEntropisi": 4.321928094887363,
+   "gerekenBit": 4.321928094887363
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Z",
+   "aday": 18,
+   "baslangicEntropisi": 4.169925001442312,
+   "gerekenBit": 4.169925001442312
+  },
+  {
+   "uzunluk": 7,
+   "harf": "I",
+   "aday": 12,
+   "baslangicEntropisi": 3.584962500721156,
+   "gerekenBit": 3.584962500721156
+  },
+  {
+   "uzunluk": 7,
+   "harf": "L",
+   "aday": 10,
+   "baslangicEntropisi": 3.321928094887362,
+   "gerekenBit": 3.321928094887362
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ü",
+   "aday": 9,
+   "baslangicEntropisi": 3.169925001442312,
+   "gerekenBit": 3.169925001442312
+  },
+  {
+   "uzunluk": 7,
+   "harf": "J",
+   "aday": 2,
+   "baslangicEntropisi": 1,
+   "gerekenBit": 1
+  }
+ ],
+ "acilislar": [
+  {
+   "uzunluk": 4,
+   "harf": "A",
+   "aday": 136,
+   "tahminSecenegi": 506,
+   "baslangicEntropisi": 7.087462841250339,
+   "enIyi": [
+    {
+     "kelime": "ATLA",
+     "bit": 3.1396090914875847,
+     "cevapMi": false
+    },
+    {
+     "kelime": "AMAL",
+     "bit": 3.1204378025878015,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ALAM",
+     "bit": 3.0998736005133174,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ALTA",
+     "bit": 3.089825580562237,
+     "cevapMi": false
+    },
+    {
+     "kelime": "AKLA",
+     "bit": 3.074816739781497,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "K",
+   "aday": 99,
+   "tahminSecenegi": 257,
+   "baslangicEntropisi": 6.6293566200796095,
+   "enIyi": [
+    {
+     "kelime": "KORA",
+     "bit": 3.350563378648898,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARO",
+     "bit": 3.3078523941924716,
+     "cevapMi": true
+    },
+    {
+     "kelime": "KURA",
+     "bit": 3.2028643948345685,
+     "cevapMi": true
+    },
+    {
+     "kelime": "KARE",
+     "bit": 3.2019931676228364,
+     "cevapMi": true
+    },
+    {
+     "kelime": "KOLA",
+     "bit": 3.1296444119510594,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "S",
+   "aday": 77,
+   "tahminSecenegi": 232,
+   "baslangicEntropisi": 6.266786540694901,
+   "enIyi": [
+    {
+     "kelime": "SERA",
+     "bit": 3.4090198226038555,
+     "cevapMi": true
+    },
+    {
+     "kelime": "SARİ",
+     "bit": 3.2378835307023475,
+     "cevapMi": true
+    },
+    {
+     "kelime": "SAİR",
+     "bit": 3.2002653884654673,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SENA",
+     "bit": 3.0081385711565227,
+     "cevapMi": true
+    },
+    {
+     "kelime": "SERT",
+     "bit": 2.969019647371037,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "E",
+   "aday": 72,
+   "tahminSecenegi": 275,
+   "baslangicEntropisi": 6.169925001442312,
+   "enIyi": [
+    {
+     "kelime": "EMİK",
+     "bit": 3.1990026562717686,
+     "cevapMi": false
+    },
+    {
+     "kelime": "EKİM",
+     "bit": 3.160381558339458,
+     "cevapMi": true
+    },
+    {
+     "kelime": "EKİT",
+     "bit": 3.1462968487651346,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERİK",
+     "bit": 3.133661264302889,
+     "cevapMi": true
+    },
+    {
+     "kelime": "EMİL",
+     "bit": 3.122478003433894,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "B",
+   "aday": 68,
+   "tahminSecenegi": 188,
+   "baslangicEntropisi": 6.087462841250339,
+   "enIyi": [
+    {
+     "kelime": "BARİ",
+     "bit": 3.33110820480527,
+     "cevapMi": true
+    },
+    {
+     "kelime": "BİRA",
+     "bit": 3.3278314617681524,
+     "cevapMi": true
+    },
+    {
+     "kelime": "BORA",
+     "bit": 3.253287970312501,
+     "cevapMi": true
+    },
+    {
+     "kelime": "BARO",
+     "bit": 3.205185851977215,
+     "cevapMi": true
+    },
+    {
+     "kelime": "BELA",
+     "bit": 3.1487526365181733,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "İ",
+   "aday": 63,
+   "tahminSecenegi": 257,
+   "baslangicEntropisi": 5.977279923499917,
+   "enIyi": [
+    {
+     "kelime": "İNAM",
+     "bit": 3.49899307881182,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İMAN",
+     "bit": 3.421157013612765,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İLAN",
+     "bit": 3.3340667371362147,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İNAL",
+     "bit": 3.3120536903439475,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İMİN",
+     "bit": 3.2916034867796102,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "D",
+   "aday": 52,
+   "tahminSecenegi": 166,
+   "baslangicEntropisi": 5.700439718141092,
+   "enIyi": [
+    {
+     "kelime": "DİRE",
+     "bit": 3.1252617818175152,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DANE",
+     "bit": 3.084600437931204,
+     "cevapMi": true
+    },
+    {
+     "kelime": "DERİ",
+     "bit": 3.0726438758847983,
+     "cevapMi": true
+    },
+    {
+     "kelime": "DİNE",
+     "bit": 3.0513718179921265,
+     "cevapMi": true
+    },
+    {
+     "kelime": "DAİR",
+     "bit": 2.9506630726765746,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "O",
+   "aday": 46,
+   "tahminSecenegi": 159,
+   "baslangicEntropisi": 5.523561956057013,
+   "enIyi": [
+    {
+     "kelime": "OLAR",
+     "bit": 3.387935196110763,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ORAL",
+     "bit": 3.373695586718293,
+     "cevapMi": true
+    },
+    {
+     "kelime": "OLUR",
+     "bit": 3.3655842213925697,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OLAN",
+     "bit": 3.351123708407075,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OLUN",
+     "bit": 3.3387034024914066,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "M",
+   "aday": 43,
+   "tahminSecenegi": 120,
+   "baslangicEntropisi": 5.426264754702098,
+   "enIyi": [
+    {
+     "kelime": "MANİ",
+     "bit": 3.144364085705872,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MALİ",
+     "bit": 3.098224839915256,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MAİN",
+     "bit": 3.0978524577988953,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MAKİ",
+     "bit": 3.0153927341112436,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MAİL",
+     "bit": 3.014279712602772,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "P",
+   "aday": 42,
+   "tahminSecenegi": 118,
+   "baslangicEntropisi": 5.392317422778761,
+   "enIyi": [
+    {
+     "kelime": "PARE",
+     "bit": 3.1368637096073186,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PESİ",
+     "bit": 2.9813339510627346,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PARS",
+     "bit": 2.9687352813068353,
+     "cevapMi": false
+    },
+    {
+     "kelime": "POSA",
+     "bit": 2.9264214367002634,
+     "cevapMi": true
+    },
+    {
+     "kelime": "PİRE",
+     "bit": 2.911887291713871,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "G",
+   "aday": 41,
+   "tahminSecenegi": 128,
+   "baslangicEntropisi": 5.357552004618084,
+   "enIyi": [
+    {
+     "kelime": "GERİ",
+     "bit": 2.9461368475298357,
+     "cevapMi": true
+    },
+    {
+     "kelime": "GİRE",
+     "bit": 2.921269774148034,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÜRE",
+     "bit": 2.9161628234405796,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GALE",
+     "bit": 2.787838676903663,
+     "cevapMi": true
+    },
+    {
+     "kelime": "GEDA",
+     "bit": 2.762971603521861,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "T",
+   "aday": 41,
+   "tahminSecenegi": 180,
+   "baslangicEntropisi": 5.357552004618084,
+   "enIyi": [
+    {
+     "kelime": "TURA",
+     "bit": 2.9390516266651208,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TORA",
+     "bit": 2.9082255561407617,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TOPA",
+     "bit": 2.8182072744118716,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TART",
+     "bit": 2.816166104657412,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TANE",
+     "bit": 2.8066451406192856,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "F",
+   "aday": 35,
+   "tahminSecenegi": 124,
+   "baslangicEntropisi": 5.129283016944966,
+   "enIyi": [
+    {
+     "kelime": "FİLE",
+     "bit": 3.389458645814077,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FAİL",
+     "bit": 3.2331536461849577,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FİRE",
+     "bit": 3.218030074385506,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FARE",
+     "bit": 3.2011703467917076,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FAİR",
+     "bit": 3.1888216752051477,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "H",
+   "aday": 32,
+   "tahminSecenegi": 131,
+   "baslangicEntropisi": 5,
+   "enIyi": [
+    {
+     "kelime": "HELA",
+     "bit": 3.347788581147598,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HALİ",
+     "bit": 3.1119288818246704,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HELİ",
+     "bit": 3.0070488277869583,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HAİL",
+     "bit": 2.9869288818246704,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HİLE",
+     "bit": 2.9445488277869583,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "U",
+   "aday": 31,
+   "tahminSecenegi": 146,
+   "baslangicEntropisi": 4.954196310386875,
+   "enIyi": [
+    {
+     "kelime": "UYKU",
+     "bit": 3.0300433912983404,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UÇUK",
+     "bit": 3.007786748205024,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UYUZ",
+     "bit": 2.954196310386875,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UZLU",
+     "bit": 2.9009226183093517,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UYUR",
+     "bit": 2.861590974797299,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ö",
+   "aday": 29,
+   "tahminSecenegi": 139,
+   "baslangicEntropisi": 4.857980995127572,
+   "enIyi": [
+    {
+     "kelime": "ÖLÜN",
+     "bit": 3.3550910321801966,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖZLÜ",
+     "bit": 3.3155997553620358,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÖNLÜ",
+     "bit": 3.3121561184616954,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖLEN",
+     "bit": 3.203699324402155,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖNLE",
+     "bit": 3.1776687208792773,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Y",
+   "aday": 29,
+   "tahminSecenegi": 96,
+   "baslangicEntropisi": 4.857980995127572,
+   "enIyi": [
+    {
+     "kelime": "YUMA",
+     "bit": 2.734959222186301,
+     "cevapMi": true
+    },
+    {
+     "kelime": "YUNA",
+     "bit": 2.7278279775131806,
+     "cevapMi": true
+    },
+    {
+     "kelime": "YUTA",
+     "bit": 2.54207549655067,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YARİ",
+     "bit": 2.5282043465297375,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YONA",
+     "bit": 2.5238229098961593,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "V",
+   "aday": 26,
+   "tahminSecenegi": 65,
+   "baslangicEntropisi": 4.700439718141092,
+   "enIyi": [
+    {
+     "kelime": "VALİ",
+     "bit": 3.2232715659654496,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VEDA",
+     "bit": 3.088280219645183,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VADİ",
+     "bit": 3.056020968057882,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VİDA",
+     "bit": 3.0129665265669683,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VELİ",
+     "bit": 3.0113571427221055,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "C",
+   "aday": 20,
+   "tahminSecenegi": 73,
+   "baslangicEntropisi": 4.321928094887363,
+   "enIyi": [
+    {
+     "kelime": "CALİ",
+     "bit": 3.133206219346495,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CANİ",
+     "bit": 3.1086949695628423,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CARİ",
+     "bit": 2.970950594454669,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CAMİ",
+     "bit": 2.9464393446710155,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CİLA",
+     "bit": 2.8659573209491747,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "K",
+   "aday": 274,
+   "tahminSecenegi": 1362,
+   "baslangicEntropisi": 8.098032082960527,
+   "enIyi": [
+    {
+     "kelime": "KALIR",
+     "bit": 4.248618821373307,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KAREM",
+     "bit": 4.2385683245650165,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KAMER",
+     "bit": 4.233043201899736,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARİM",
+     "bit": 4.200864500452195,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARLI",
+     "bit": 4.197402152880814,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "S",
+   "aday": 209,
+   "tahminSecenegi": 1139,
+   "baslangicEntropisi": 7.7073591320808825,
+   "enIyi": [
+    {
+     "kelime": "SERAN",
+     "bit": 4.306252420129108,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SARİN",
+     "bit": 4.289060501734379,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SARİM",
+     "bit": 4.212490770689421,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SANEM",
+     "bit": 4.197338980437611,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SENAM",
+     "bit": 4.162248843219431,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "B",
+   "aday": 163,
+   "tahminSecenegi": 907,
+   "baslangicEntropisi": 7.348728154231077,
+   "enIyi": [
+    {
+     "kelime": "BALEN",
+     "bit": 4.211608311093055,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BEKAN",
+     "bit": 4.185457951400606,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BAKİN",
+     "bit": 4.173102411139097,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BELAN",
+     "bit": 4.172531346298395,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BULAK",
+     "bit": 4.120349326163226,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "T",
+   "aday": 150,
+   "tahminSecenegi": 847,
+   "baslangicEntropisi": 7.22881869049588,
+   "enIyi": [
+    {
+     "kelime": "TARİK",
+     "bit": 4.34854090699297,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TALİK",
+     "bit": 4.331865467917467,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TALİM",
+     "bit": 4.255761815499791,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TALİN",
+     "bit": 4.227774054144302,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TAKİM",
+     "bit": 4.211363057583959,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "D",
+   "aday": 147,
+   "tahminSecenegi": 790,
+   "baslangicEntropisi": 7.199672344836364,
+   "enIyi": [
+    {
+     "kelime": "DENİM",
+     "bit": 4.5703921222356305,
+     "cevapMi": true
+    },
+    {
+     "kelime": "DEMİN",
+     "bit": 4.54583674485851,
+     "cevapMi": true
+    },
+    {
+     "kelime": "DERİM",
+     "bit": 4.472593266442134,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DİNME",
+     "bit": 4.448972826241496,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DEMİR",
+     "bit": 4.4450873228881145,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "A",
+   "aday": 126,
+   "tahminSecenegi": 1293,
+   "baslangicEntropisi": 6.977279923499917,
+   "enIyi": [
+    {
+     "kelime": "ARLAN",
+     "bit": 4.310935348957297,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ALMAN",
+     "bit": 4.298281935223488,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ANLAK",
+     "bit": 4.282420206261662,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ANLAM",
+     "bit": 4.278906491886933,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ALARM",
+     "bit": 4.2652201915599175,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "M",
+   "aday": 118,
+   "tahminSecenegi": 631,
+   "baslangicEntropisi": 6.882643049361842,
+   "enIyi": [
+    {
+     "kelime": "MERAL",
+     "bit": 4.348078641883757,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MİRAT",
+     "bit": 4.346159056790656,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MERAN",
+     "bit": 4.280174999594225,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MİRAN",
+     "bit": 4.222180127307771,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MERAK",
+     "bit": 4.193427588013432,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Y",
+   "aday": 116,
+   "tahminSecenegi": 578,
+   "baslangicEntropisi": 6.857980995127572,
+   "enIyi": [
+    {
+     "kelime": "YAMIN",
+     "bit": 4.186484446134963,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YANIK",
+     "bit": 4.151117123438683,
+     "cevapMi": true
+    },
+    {
+     "kelime": "YAKIN",
+     "bit": 4.142826661389684,
+     "cevapMi": true
+    },
+    {
+     "kelime": "YANIM",
+     "bit": 4.133899398978844,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YUNAK",
+     "bit": 4.119836240332133,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "H",
+   "aday": 105,
+   "tahminSecenegi": 620,
+   "baslangicEntropisi": 6.714245517666122,
+   "enIyi": [
+    {
+     "kelime": "HARİM",
+     "bit": 4.0964877965720605,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HAREM",
+     "bit": 4.027116844787247,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HARAM",
+     "bit": 3.994172828336396,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HAKİR",
+     "bit": 3.958686737104552,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HİSAR",
+     "bit": 3.9538627321406503,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "G",
+   "aday": 91,
+   "tahminSecenegi": 557,
+   "baslangicEntropisi": 6.507794640198696,
+   "enIyi": [
+    {
+     "kelime": "GERİL",
+     "bit": 4.393446148978997,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GELİR",
+     "bit": 4.371468127000975,
+     "cevapMi": true
+    },
+    {
+     "kelime": "GÜRLE",
+     "bit": 4.34062691161538,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÜLER",
+     "bit": 4.292634912282864,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GİREN",
+     "bit": 4.288506211866812,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "İ",
+   "aday": 87,
+   "tahminSecenegi": 570,
+   "baslangicEntropisi": 6.442943495848728,
+   "enIyi": [
+    {
+     "kelime": "İSLAM",
+     "bit": 4.29805917269104,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İKMAL",
+     "bit": 4.230786240310611,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İRSAL",
+     "bit": 4.2078825689105965,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İLMEK",
+     "bit": 4.134814116678431,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İMLER",
+     "bit": 4.128744188570337,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ç",
+   "aday": 84,
+   "tahminSecenegi": 460,
+   "baslangicEntropisi": 6.392317422778761,
+   "enIyi": [
+    {
+     "kelime": "ÇAKER",
+     "bit": 4.499792982014516,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇARIK",
+     "bit": 4.411594550268798,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÇIRAK",
+     "bit": 4.379987145125304,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÇALIK",
+     "bit": 4.356677917306249,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇAKIR",
+     "bit": 4.346001990693477,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "E",
+   "aday": 67,
+   "tahminSecenegi": 682,
+   "baslangicEntropisi": 6.066089190457772,
+   "enIyi": [
+    {
+     "kelime": "ERMEK",
+     "bit": 4.522241044334421,
+     "cevapMi": true
+    },
+    {
+     "kelime": "EKMEN",
+     "bit": 4.470658548822233,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERMEN",
+     "bit": 4.4421624759152705,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERKEM",
+     "bit": 4.432688805528452,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERKEN",
+     "bit": 4.432688805528451,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "P",
+   "aday": 67,
+   "tahminSecenegi": 393,
+   "baslangicEntropisi": 6.066089190457772,
+   "enIyi": [
+    {
+     "kelime": "PATEN",
+     "bit": 4.24635030459044,
+     "cevapMi": true
+    },
+    {
+     "kelime": "PANEL",
+     "bit": 4.167743284267062,
+     "cevapMi": true
+    },
+    {
+     "kelime": "PALET",
+     "bit": 4.1621356463885455,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PARKE",
+     "bit": 4.119527393071031,
+     "cevapMi": true
+    },
+    {
+     "kelime": "PARTİ",
+     "bit": 4.113701131495462,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "F",
+   "aday": 54,
+   "tahminSecenegi": 360,
+   "baslangicEntropisi": 5.754887502163468,
+   "enIyi": [
+    {
+     "kelime": "FİLAR",
+     "bit": 4.734157585890065,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FARİL",
+     "bit": 4.567128882026107,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FİRAK",
+     "bit": 4.534993002516669,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FAKİR",
+     "bit": 4.348436818791725,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FERİK",
+     "bit": 4.338156141718694,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "N",
+   "aday": 50,
+   "tahminSecenegi": 322,
+   "baslangicEntropisi": 5.643856189774724,
+   "enIyi": [
+    {
+     "kelime": "NASİR",
+     "bit": 4.1761746300696405,
+     "cevapMi": true
+    },
+    {
+     "kelime": "NESİZ",
+     "bit": 4.126049881536109,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NESİR",
+     "bit": 4.060392924099243,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAZİR",
+     "bit": 4.018688570451096,
+     "cevapMi": true
+    },
+    {
+     "kelime": "NESİL",
+     "bit": 3.99748798354471,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "R",
+   "aday": 46,
+   "tahminSecenegi": 273,
+   "baslangicEntropisi": 5.523561956057013,
+   "enIyi": [
+    {
+     "kelime": "ROTAM",
+     "bit": 3.9845622273728556,
+     "cevapMi": false
+    },
+    {
+     "kelime": "RAKİT",
+     "bit": 3.9544139241573593,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ROMEN",
+     "bit": 3.8479661643260603,
+     "cevapMi": false
+    },
+    {
+     "kelime": "REMİN",
+     "bit": 3.835486207048247,
+     "cevapMi": false
+    },
+    {
+     "kelime": "REHAM",
+     "bit": 3.8018150109257536,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "V",
+   "aday": 46,
+   "tahminSecenegi": 224,
+   "baslangicEntropisi": 5.523561956057013,
+   "enIyi": [
+    {
+     "kelime": "VARİT",
+     "bit": 4.325313793475192,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VARİS",
+     "bit": 4.194879010866496,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VARİL",
+     "bit": 4.170543891762937,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VİRAL",
+     "bit": 4.097826979416276,
+     "cevapMi": true
+    },
+    {
+     "kelime": "VARDİ",
+     "bit": 4.023136955868885,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "L",
+   "aday": 40,
+   "tahminSecenegi": 281,
+   "baslangicEntropisi": 5.321928094887363,
+   "enIyi": [
+    {
+     "kelime": "LANET",
+     "bit": 3.9628148954723543,
+     "cevapMi": true
+    },
+    {
+     "kelime": "LAKEN",
+     "bit": 3.892896608419107,
+     "cevapMi": false
+    },
+    {
+     "kelime": "LAKİN",
+     "bit": 3.8812867722513538,
+     "cevapMi": true
+    },
+    {
+     "kelime": "LİMAN",
+     "bit": 3.8337834090041008,
+     "cevapMi": true
+    },
+    {
+     "kelime": "LİMEN",
+     "bit": 3.8316870830264413,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ş",
+   "aday": 39,
+   "tahminSecenegi": 335,
+   "baslangicEntropisi": 5.285402218862249,
+   "enIyi": [
+    {
+     "kelime": "ŞİRAN",
+     "bit": 4.192346052629154,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞERAN",
+     "bit": 4.179776180945229,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞİRKE",
+     "bit": 4.118484911058993,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞERİN",
+     "bit": 4.089781950065051,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞARKİ",
+     "bit": 4.088709027501809,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "C",
+   "aday": 37,
+   "tahminSecenegi": 296,
+   "baslangicEntropisi": 5.20945336562895,
+   "enIyi": [
+    {
+     "kelime": "CİMAN",
+     "bit": 3.9998618115164244,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CEMİN",
+     "bit": 3.992708770800467,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CELİN",
+     "bit": 3.979459446593087,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CARİM",
+     "bit": 3.9696073391174043,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CELİM",
+     "bit": 3.951904040953793,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Z",
+   "aday": 32,
+   "tahminSecenegi": 206,
+   "baslangicEntropisi": 5,
+   "enIyi": [
+    {
+     "kelime": "ZİRAN",
+     "bit": 4.452819531114783,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZARİN",
+     "bit": 4.265319531114783,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZERİN",
+     "bit": 4.2621987351738495,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZEMİN",
+     "bit": 4.11230087635729,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ZARİM",
+     "bit": 4.101409765557392,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "O",
+   "aday": 30,
+   "tahminSecenegi": 371,
+   "baslangicEntropisi": 4.906890595608519,
+   "enIyi": [
+    {
+     "kelime": "OLMAK",
+     "bit": 4.240223928941852,
+     "cevapMi": true
+    },
+    {
+     "kelime": "OLMAN",
+     "bit": 4.21506101220307,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OKLAR",
+     "bit": 4.148394345536404,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ONLAR",
+     "bit": 4.148394345536403,
+     "cevapMi": true
+    },
+    {
+     "kelime": "OTLAK",
+     "bit": 4.123231428797621,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ö",
+   "aday": 28,
+   "tahminSecenegi": 290,
+   "baslangicEntropisi": 4.807354922057604,
+   "enIyi": [
+    {
+     "kelime": "ÖNLÜK",
+     "bit": 4.110577243331643,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÖRMEN",
+     "bit": 4.06610893983748,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖLMEK",
+     "bit": 4.039148671903071,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÖRMEK",
+     "bit": 4.012188403968661,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖRMEZ",
+     "bit": 4.012188403968661,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "U",
+   "aday": 23,
+   "tahminSecenegi": 257,
+   "baslangicEntropisi": 4.523561956057013,
+   "enIyi": [
+    {
+     "kelime": "UYRUK",
+     "bit": 3.849223912390625,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UYMAN",
+     "bit": 3.7950885863977324,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UYMAK",
+     "bit": 3.7409532604048397,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UÇKUR",
+     "bit": 3.6753108689123644,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UNLAR",
+     "bit": 3.6539967386657093,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "K",
+   "aday": 221,
+   "tahminSecenegi": 2956,
+   "baslangicEntropisi": 7.787902559391432,
+   "enIyi": [
+    {
+     "kelime": "KARKEN",
+     "bit": 5.542075012351805,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARLAN",
+     "bit": 5.444869642361487,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KALKER",
+     "bit": 5.44366621360122,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARMAN",
+     "bit": 5.378467295549435,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARNEM",
+     "bit": 5.353581029361065,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "S",
+   "aday": 149,
+   "tahminSecenegi": 2376,
+   "baslangicEntropisi": 7.219168520462161,
+   "enIyi": [
+    {
+     "kelime": "SERKAN",
+     "bit": 5.3236456419839335,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SERİAN",
+     "bit": 5.258289390600255,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SARKAN",
+     "bit": 5.163697360629657,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SANKİM",
+     "bit": 5.137927634548832,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SİRKAT",
+     "bit": 5.126981421119459,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "B",
+   "aday": 146,
+   "tahminSecenegi": 1846,
+   "baslangicEntropisi": 7.189824558880018,
+   "enIyi": [
+    {
+     "kelime": "BURKAN",
+     "bit": 5.4976692042654545,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BUKRAN",
+     "bit": 5.458118262410538,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BANKER",
+     "bit": 5.4337318520936115,
+     "cevapMi": true
+    },
+    {
+     "kelime": "BARKAN",
+     "bit": 5.429650062151781,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BALKAN",
+     "bit": 5.4074351975074535,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "M",
+   "aday": 134,
+   "tahminSecenegi": 1393,
+   "baslangicEntropisi": 7.066089190457772,
+   "enIyi": [
+    {
+     "kelime": "MARKET",
+     "bit": 5.50147965487981,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MAİLER",
+     "bit": 5.381592105877789,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MASTER",
+     "bit": 5.378978241658674,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MARTİN",
+     "bit": 5.369245456596116,
+     "cevapMi": true
+    },
+    {
+     "kelime": "MERKAT",
+     "bit": 5.359854983023932,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "T",
+   "aday": 126,
+   "tahminSecenegi": 1779,
+   "baslangicEntropisi": 6.977279923499917,
+   "enIyi": [
+    {
+     "kelime": "TAKSİR",
+     "bit": 5.525614324923849,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TAKTİR",
+     "bit": 5.475102198125434,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TERLİK",
+     "bit": 5.4600217653485315,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TAKSİT",
+     "bit": 5.406411547077391,
+     "cevapMi": true
+    },
+    {
+     "kelime": "TAKSİM",
+     "bit": 5.389950960401621,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "A",
+   "aday": 122,
+   "tahminSecenegi": 2977,
+   "baslangicEntropisi": 6.930737337562887,
+   "enIyi": [
+    {
+     "kelime": "ANIKLA",
+     "bit": 5.609634649636048,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ALIKTA",
+     "bit": 5.585834058590634,
+     "cevapMi": false
+    },
+    {
+     "kelime": "AKINLA",
+     "bit": 5.573859830155717,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ARINLA",
+     "bit": 5.547260547386566,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ATIKLA",
+     "bit": 5.525498071713995,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "D",
+   "aday": 110,
+   "tahminSecenegi": 1623,
+   "baslangicEntropisi": 6.78135971352466,
+   "enIyi": [
+    {
+     "kelime": "DELKİN",
+     "bit": 5.303464940522037,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DİKLEN",
+     "bit": 5.272910482349764,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DİLKEN",
+     "bit": 5.264695281372124,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DİNKLE",
+     "bit": 5.26047352276567,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DİLMEN",
+     "bit": 5.258657786945489,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Y",
+   "aday": 81,
+   "tahminSecenegi": 1192,
+   "baslangicEntropisi": 6.339850002884624,
+   "enIyi": [
+    {
+     "kelime": "YARLIK",
+     "bit": 5.029009688011468,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YANLIK",
+     "bit": 5.028975811929264,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YOKLAN",
+     "bit": 5.013637928778919,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YAZLIK",
+     "bit": 4.988249141523747,
+     "cevapMi": true
+    },
+    {
+     "kelime": "YIKMAN",
+     "bit": 4.975290434823131,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "G",
+   "aday": 72,
+   "tahminSecenegi": 1115,
+   "baslangicEntropisi": 6.169925001442312,
+   "enIyi": [
+    {
+     "kelime": "GİRMEZ",
+     "bit": 4.9770039540543864,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GELMİÇ",
+     "bit": 4.938964022510497,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GERMEZ",
+     "bit": 4.922029564887254,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÖRMEZ",
+     "bit": 4.914677828595854,
+     "cevapMi": true
+    },
+    {
+     "kelime": "GİRMEK",
+     "bit": 4.909576829439479,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "H",
+   "aday": 72,
+   "tahminSecenegi": 1016,
+   "baslangicEntropisi": 6.169925001442312,
+   "enIyi": [
+    {
+     "kelime": "HİSLER",
+     "bit": 5.018040321309709,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HANELİ",
+     "bit": 4.952581383501417,
+     "cevapMi": true
+    },
+    {
+     "kelime": "HİNLER",
+     "bit": 4.947480384345041,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HERLİN",
+     "bit": 4.9432233498109195,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HARELİ",
+     "bit": 4.927898307480914,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "İ",
+   "aday": 66,
+   "tahminSecenegi": 1322,
+   "baslangicEntropisi": 6.044394119358453,
+   "enIyi": [
+    {
+     "kelime": "İRİNLE",
+     "bit": 5.10226064257991,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İLİNEK",
+     "bit": 5.096980104010263,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İLİNSE",
+     "bit": 5.01135155167082,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İNİKAT",
+     "bit": 4.981682521064251,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İNİLSE",
+     "bit": 4.972107756734716,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "P",
+   "aday": 59,
+   "tahminSecenegi": 888,
+   "baslangicEntropisi": 5.882643049361842,
+   "enIyi": [
+    {
+     "kelime": "PARTİN",
+     "bit": 5.117907193789572,
+     "cevapMi": false
+    },
+    {
+     "kelime": "POSTAN",
+     "bit": 5.11719797379014,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PARTAL",
+     "bit": 5.070504965278897,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PORTAL",
+     "bit": 5.064597922133188,
+     "cevapMi": true
+    },
+    {
+     "kelime": "POTLAR",
+     "bit": 5.064597922133187,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "E",
+   "aday": 55,
+   "tahminSecenegi": 1557,
+   "baslangicEntropisi": 5.78135971352466,
+   "enIyi": [
+    {
+     "kelime": "EMİRLE",
+     "bit": 5.217367895185496,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ETİMLE",
+     "bit": 5.135727440718713,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ESİRLE",
+     "bit": 5.12200221340665,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ETİNLE",
+     "bit": 5.12200221340665,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERİMLE",
+     "bit": 5.108276986094587,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ç",
+   "aday": 49,
+   "tahminSecenegi": 869,
+   "baslangicEntropisi": 5.614709844115208,
+   "enIyi": [
+    {
+     "kelime": "ÇELMİK",
+     "bit": 4.675607549604933,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇERMİK",
+     "bit": 4.663093711807235,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇAMLIK",
+     "bit": 4.604306272598333,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÇARLIK",
+     "bit": 4.558088670425058,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇEKLİK",
+     "bit": 4.548084078676629,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ş",
+   "aday": 45,
+   "tahminSecenegi": 641,
+   "baslangicEntropisi": 5.491853096329675,
+   "enIyi": [
+    {
+     "kelime": "ŞAKRAN",
+     "bit": 4.758085318359587,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞARKIN",
+     "bit": 4.713640873915144,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞAKTAN",
+     "bit": 4.677871085594326,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞARTIN",
+     "bit": 4.677871085594325,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞARKLA",
+     "bit": 4.658302540677964,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "F",
+   "aday": 35,
+   "tahminSecenegi": 658,
+   "baslangicEntropisi": 5.129283016944966,
+   "enIyi": [
+    {
+     "kelime": "FİSTAN",
+     "bit": 4.879143374026008,
+     "cevapMi": true
+    },
+    {
+     "kelime": "FİRMAN",
+     "bit": 4.764857659740294,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FERTİK",
+     "bit": 4.729283016944964,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FİRKAT",
+     "bit": 4.729283016944964,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FORİNT",
+     "bit": 4.729283016944964,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "O",
+   "aday": 35,
+   "tahminSecenegi": 820,
+   "baslangicEntropisi": 5.129283016944966,
+   "enIyi": [
+    {
+     "kelime": "ONULAR",
+     "bit": 4.672140159802106,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ONARAK",
+     "bit": 4.6261504319610545,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ONURLA",
+     "bit": 4.61499730265925,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OLANAK",
+     "bit": 4.593429088311722,
+     "cevapMi": true
+    },
+    {
+     "kelime": "OKUNLA",
+     "bit": 4.571860873964195,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "R",
+   "aday": 32,
+   "tahminSecenegi": 503,
+   "baslangicEntropisi": 5,
+   "enIyi": [
+    {
+     "kelime": "RETİNA",
+     "bit": 4.538909765557392,
+     "cevapMi": true
+    },
+    {
+     "kelime": "RAHMİN",
+     "bit": 4.4375,
+     "cevapMi": false
+    },
+    {
+     "kelime": "RAHMET",
+     "bit": 4.413909765557392,
+     "cevapMi": true
+    },
+    {
+     "kelime": "RAPTEN",
+     "bit": 4.413909765557392,
+     "cevapMi": false
+    },
+    {
+     "kelime": "RAHİME",
+     "bit": 4.366729296672175,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "U",
+   "aday": 31,
+   "tahminSecenegi": 705,
+   "baslangicEntropisi": 4.954196310386875,
+   "enIyi": [
+    {
+     "kelime": "UYARLA",
+     "bit": 4.567099536193328,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ULAMAN",
+     "bit": 4.542748326446119,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UMURLA",
+     "bit": 4.51839711669891,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UYULMA",
+     "bit": 4.51839711669891,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UYUMLA",
+     "bit": 4.51839711669891,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "N",
+   "aday": 27,
+   "tahminSecenegi": 532,
+   "baslangicEntropisi": 4.754887502163468,
+   "enIyi": [
+    {
+     "kelime": "NEMLER",
+     "bit": 4.356558335416675,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAMELİ",
+     "bit": 4.282484261342601,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NİMLER",
+     "bit": 4.282484261342601,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NANELİ",
+     "bit": 4.2824842613426,
+     "cevapMi": true
+    },
+    {
+     "kelime": "NETLER",
+     "bit": 4.2824842613426,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ö",
+   "aday": 27,
+   "tahminSecenegi": 771,
+   "baslangicEntropisi": 4.754887502163468,
+   "enIyi": [
+    {
+     "kelime": "ÖRMELİ",
+     "bit": 4.43063240949075,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖLMESE",
+     "bit": 4.430632409490749,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖLMEZE",
+     "bit": 4.430632409490749,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖZEMLE",
+     "bit": 4.402673613114325,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖLÜNDE",
+     "bit": 4.3845171317931,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Z",
+   "aday": 25,
+   "tahminSecenegi": 337,
+   "baslangicEntropisi": 4.643856189774724,
+   "enIyi": [
+    {
+     "kelime": "ZİNALI",
+     "bit": 4.483856189774723,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZEKATI",
+     "bit": 4.403856189774723,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZEKANI",
+     "bit": 4.373660689688184,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZEKAYI",
+     "bit": 4.323856189774723,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ZİNACI",
+     "bit": 4.323856189774723,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "C",
+   "aday": 24,
+   "tahminSecenegi": 514,
+   "baslangicEntropisi": 4.584962500721156,
+   "enIyi": [
+    {
+     "kelime": "CENABI",
+     "bit": 4.418295834054489,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CENAHI",
+     "bit": 4.418295834054489,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CENAHA",
+     "bit": 4.303508854797679,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CEZANI",
+     "bit": 4.251629167387823,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CENAZE",
+     "bit": 4.220175521464345,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "V",
+   "aday": 23,
+   "tahminSecenegi": 463,
+   "baslangicEntropisi": 4.523561956057013,
+   "enIyi": [
+    {
+     "kelime": "VAKİLİ",
+     "bit": 4.349648912578752,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VARGEL",
+     "bit": 4.262692390839622,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VARİLE",
+     "bit": 4.262692390839622,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VİRANE",
+     "bit": 4.229871195093384,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VAİZLE",
+     "bit": 4.175735869100492,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "L",
+   "aday": 22,
+   "tahminSecenegi": 430,
+   "baslangicEntropisi": 4.459431618637297,
+   "enIyi": [
+    {
+     "kelime": "LALDEN",
+     "bit": 4.095795255000932,
+     "cevapMi": false
+    },
+    {
+     "kelime": "LOKALİ",
+     "bit": 4.061482186720775,
+     "cevapMi": false
+    },
+    {
+     "kelime": "LİRKEN",
+     "bit": 4.061482186720774,
+     "cevapMi": false
+    },
+    {
+     "kelime": "LERZAN",
+     "bit": 4.004886164091842,
+     "cevapMi": false
+    },
+    {
+     "kelime": "LEYİNE",
+     "bit": 4.004886164091842,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "K",
+   "aday": 205,
+   "tahminSecenegi": 6364,
+   "baslangicEntropisi": 7.679480099505446,
+   "enIyi": [
+    {
+     "kelime": "KARANLI",
+     "bit": 6.47075958253392,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARALTI",
+     "bit": 6.428390400822895,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARALIN",
+     "bit": 6.40066017354697,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARINLA",
+     "bit": 6.385346045927447,
+     "cevapMi": false
+    },
+    {
+     "kelime": "KARTALI",
+     "bit": 6.374207417146215,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "B",
+   "aday": 145,
+   "tahminSecenegi": 3863,
+   "baslangicEntropisi": 7.1799090900149345,
+   "enIyi": [
+    {
+     "kelime": "BİRAMLA",
+     "bit": 6.03287615929217,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BİRALIK",
+     "bit": 6.006445407561407,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BEKARLA",
+     "bit": 5.955771463212404,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BANİMLE",
+     "bit": 5.933588449514374,
+     "cevapMi": false
+    },
+    {
+     "kelime": "BİLARIN",
+     "bit": 5.858371786961274,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "S",
+   "aday": 144,
+   "tahminSecenegi": 4860,
+   "baslangicEntropisi": 7.169925001442312,
+   "enIyi": [
+    {
+     "kelime": "SARİNLE",
+     "bit": 6.2381328798817295,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SAKARİN",
+     "bit": 6.2096615918948554,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SAKİNLE",
+     "bit": 6.193934768933116,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SELANİK",
+     "bit": 6.159508641120325,
+     "cevapMi": false
+    },
+    {
+     "kelime": "SENALAR",
+     "bit": 6.1452800360143005,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "A",
+   "aday": 132,
+   "tahminSecenegi": 4910,
+   "baslangicEntropisi": 7.044394119358453,
+   "enIyi": [
+    {
+     "kelime": "AKLARIN",
+     "bit": 6.295198263376777,
+     "cevapMi": false
+    },
+    {
+     "kelime": "AKTARIN",
+     "bit": 6.259176388360386,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ALINMAK",
+     "bit": 6.241067604075815,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ANILMAK",
+     "bit": 6.228873358057353,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ALARMIN",
+     "bit": 6.223646419149076,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "T",
+   "aday": 117,
+   "tahminSecenegi": 3671,
+   "baslangicEntropisi": 6.870364719583405,
+   "enIyi": [
+    {
+     "kelime": "TAMİRLE",
+     "bit": 5.954122330899313,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TAKATLE",
+     "bit": 5.943837984592735,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TERASLA",
+     "bit": 5.935458070136785,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TİRANLA",
+     "bit": 5.9087963993781205,
+     "cevapMi": false
+    },
+    {
+     "kelime": "TEMALAR",
+     "bit": 5.895038788485496,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "D",
+   "aday": 101,
+   "tahminSecenegi": 3635,
+   "baslangicEntropisi": 6.658211482751795,
+   "enIyi": [
+    {
+     "kelime": "DEMONLA",
+     "bit": 5.924162319510028,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DANELİK",
+     "bit": 5.825152418519933,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DONELİM",
+     "bit": 5.8166895178043525,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DENİLME",
+     "bit": 5.790216464084395,
+     "cevapMi": false
+    },
+    {
+     "kelime": "DONEMLE",
+     "bit": 5.786765815118089,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "M",
+   "aday": 94,
+   "tahminSecenegi": 2591,
+   "baslangicEntropisi": 6.554588851677638,
+   "enIyi": [
+    {
+     "kelime": "MERALİN",
+     "bit": 6.010765282754612,
+     "cevapMi": false
+    },
+    {
+     "kelime": "METALİN",
+     "bit": 5.974489649411877,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MELANİT",
+     "bit": 5.96124377177532,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MANİLER",
+     "bit": 5.910659862177839,
+     "cevapMi": false
+    },
+    {
+     "kelime": "MARKETİ",
+     "bit": 5.875074990178407,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Y",
+   "aday": 86,
+   "tahminSecenegi": 2841,
+   "baslangicEntropisi": 6.426264754702098,
+   "enIyi": [
+    {
+     "kelime": "YARINLA",
+     "bit": 5.699179580132554,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YARANLI",
+     "bit": 5.606156324318601,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YARILAN",
+     "bit": 5.6061563243186,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YAKINLA",
+     "bit": 5.6007564005196455,
+     "cevapMi": false
+    },
+    {
+     "kelime": "YARIMLA",
+     "bit": 5.590517045621549,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "İ",
+   "aday": 85,
+   "tahminSecenegi": 2402,
+   "baslangicEntropisi": 6.409390936137702,
+   "enIyi": [
+    {
+     "kelime": "İMSELİN",
+     "bit": 5.700394906649582,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İLKESİN",
+     "bit": 5.642787883682056,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İNFİLAK",
+     "bit": 5.635574024245735,
+     "cevapMi": true
+    },
+    {
+     "kelime": "İSTELİM",
+     "bit": 5.6266929948085185,
+     "cevapMi": false
+    },
+    {
+     "kelime": "İNKİSAR",
+     "bit": 5.5973962301535405,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "G",
+   "aday": 80,
+   "tahminSecenegi": 2293,
+   "baslangicEntropisi": 6.321928094887363,
+   "enIyi": [
+    {
+     "kelime": "GİRENLE",
+     "bit": 5.893619813556229,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÜLERİM",
+     "bit": 5.784183719779186,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÖRENLE",
+     "bit": 5.784183719779185,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GÖRENLİ",
+     "bit": 5.778055907333272,
+     "cevapMi": false
+    },
+    {
+     "kelime": "GERİLME",
+     "bit": 5.753055907333272,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "P",
+   "aday": 69,
+   "tahminSecenegi": 1528,
+   "baslangicEntropisi": 6.108524456778169,
+   "enIyi": [
+    {
+     "kelime": "POTALAR",
+     "bit": 5.552516804943379,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PARALAN",
+     "bit": 5.5525168049433775,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PINARLA",
+     "bit": 5.550128442097284,
+     "cevapMi": false
+    },
+    {
+     "kelime": "POSALAR",
+     "bit": 5.5235312976970015,
+     "cevapMi": false
+    },
+    {
+     "kelime": "PANOLAR",
+     "bit": 5.514038224768689,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "E",
+   "aday": 61,
+   "tahminSecenegi": 2591,
+   "baslangicEntropisi": 5.930737337562887,
+   "enIyi": [
+    {
+     "kelime": "ETLERİN",
+     "bit": 5.676478730934573,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERTELİN",
+     "bit": 5.6232801653962685,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ELTİMİN",
+     "bit": 5.61090496044277,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ERTEMİN",
+     "bit": 5.570081599857964,
+     "cevapMi": false
+    },
+    {
+     "kelime": "EMLAKİN",
+     "bit": 5.565742870243368,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ç",
+   "aday": 52,
+   "tahminSecenegi": 1867,
+   "baslangicEntropisi": 5.700439718141092,
+   "enIyi": [
+    {
+     "kelime": "ÇAKILMA",
+     "bit": 5.070538035407181,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇIKILMA",
+     "bit": 5.070538035407181,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇAKIMLA",
+     "bit": 5.0654483718208265,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÇEKİLME",
+     "bit": 5.032076496945642,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÇEKLİME",
+     "bit": 5.017559429596345,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "H",
+   "aday": 47,
+   "tahminSecenegi": 1864,
+   "baslangicEntropisi": 5.554588851677638,
+   "enIyi": [
+    {
+     "kelime": "HİSARLA",
+     "bit": 5.341822894230831,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HASETLİ",
+     "bit": 5.240655075035864,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HARELİN",
+     "bit": 5.22459363881962,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HİZALAR",
+     "bit": 5.214163319762745,
+     "cevapMi": false
+    },
+    {
+     "kelime": "HARİSLE",
+     "bit": 5.2141633197627435,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "O",
+   "aday": 36,
+   "tahminSecenegi": 1320,
+   "baslangicEntropisi": 5.169925001442312,
+   "enIyi": [
+    {
+     "kelime": "OTURMAK",
+     "bit": 4.947702779220088,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ONATMAK",
+     "bit": 4.926733681937769,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OLUKTAN",
+     "bit": 4.892147223664533,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OLURSAK",
+     "bit": 4.892147223664533,
+     "cevapMi": false
+    },
+    {
+     "kelime": "OYMAKTA",
+     "bit": 4.892147223664533,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "F",
+   "aday": 35,
+   "tahminSecenegi": 1219,
+   "baslangicEntropisi": 5.129283016944966,
+   "enIyi": [
+    {
+     "kelime": "FİRAKLI",
+     "bit": 5.01499730265925,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FİRKATE",
+     "bit": 5.01499730265925,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FEZALAR",
+     "bit": 5.014997302659249,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FİDANLI",
+     "bit": 4.993429088311722,
+     "cevapMi": false
+    },
+    {
+     "kelime": "FİLANDI",
+     "bit": 4.993429088311722,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ö",
+   "aday": 33,
+   "tahminSecenegi": 1293,
+   "baslangicEntropisi": 5.044394119358453,
+   "enIyi": [
+    {
+     "kelime": "ÖLMESEN",
+     "bit": 4.923181998146335,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖNERSEM",
+     "bit": 4.923181998146335,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖNLEMSE",
+     "bit": 4.923181998146335,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ÖNLEMEK",
+     "bit": 4.8625759375402735,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ÖNCELER",
+     "bit": 4.8625759375402735,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "U",
+   "aday": 33,
+   "tahminSecenegi": 1090,
+   "baslangicEntropisi": 5.044394119358453,
+   "enIyi": [
+    {
+     "kelime": "UYANMAZ",
+     "bit": 4.9837880587523955,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UTANMAZ",
+     "bit": 4.862575937540274,
+     "cevapMi": true
+    },
+    {
+     "kelime": "UYUNMAZ",
+     "bit": 4.8625759375402735,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UYUTMAZ",
+     "bit": 4.8625759375402735,
+     "cevapMi": false
+    },
+    {
+     "kelime": "UZATMAK",
+     "bit": 4.839700558686835,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ş",
+   "aday": 31,
+   "tahminSecenegi": 1067,
+   "baslangicEntropisi": 4.954196310386875,
+   "enIyi": [
+    {
+     "kelime": "ŞEKERLİ",
+     "bit": 4.760647923290102,
+     "cevapMi": true
+    },
+    {
+     "kelime": "ŞAKİLER",
+     "bit": 4.631615665225586,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞARKILI",
+     "bit": 4.631615665225586,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞEKERLE",
+     "bit": 4.631615665225586,
+     "cevapMi": false
+    },
+    {
+     "kelime": "ŞERİKİN",
+     "bit": 4.631615665225585,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "N",
+   "aday": 29,
+   "tahminSecenegi": 969,
+   "baslangicEntropisi": 4.857980995127572,
+   "enIyi": [
+    {
+     "kelime": "NAKİLSE",
+     "bit": 4.789015477886192,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAKİLİN",
+     "bit": 4.720049960644814,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAKİLLE",
+     "bit": 4.720049960644814,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAKİTLE",
+     "bit": 4.720049960644814,
+     "cevapMi": false
+    },
+    {
+     "kelime": "NAKİLDE",
+     "bit": 4.651084443403435,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "V",
+   "aday": 26,
+   "tahminSecenegi": 933,
+   "baslangicEntropisi": 4.700439718141092,
+   "enIyi": [
+    {
+     "kelime": "VARİSLİ",
+     "bit": 4.70043971814109,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VALSLER",
+     "bit": 4.623516641218013,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VARİSLE",
+     "bit": 4.623516641218013,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VASİLER",
+     "bit": 4.623516641218013,
+     "cevapMi": false
+    },
+    {
+     "kelime": "VASİYLE",
+     "bit": 4.623516641218013,
+     "cevapMi": false
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "C",
+   "aday": 20,
+   "tahminSecenegi": 951,
+   "baslangicEntropisi": 4.321928094887363,
+   "enIyi": [
+    {
+     "kelime": "CESARET",
+     "bit": 4.321928094887363,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CEZİRLE",
+     "bit": 4.321928094887363,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CİHATLA",
+     "bit": 4.321928094887363,
+     "cevapMi": false
+    },
+    {
+     "kelime": "CEHALET",
+     "bit": 4.221928094887362,
+     "cevapMi": true
+    },
+    {
+     "kelime": "CEKETLİ",
+     "bit": 4.221928094887362,
+     "cevapMi": true
+    }
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "R",
+   "aday": 20,
+   "tahminSecenegi": 863,
+   "baslangicEntropisi": 4.321928094887363,
+   "enIyi": [
+    {
+     "kelime": "REKABET",
+     "bit": 4.321928094887363,
+     "cevapMi": true
+    },
+    {
+     "kelime": "REZALET",
+     "bit": 4.321928094887363,
+     "cevapMi": true
+    },
+    {
+     "kelime": "REKAKET",
+     "bit": 4.321928094887363,
+     "cevapMi": false
+    },
+    {
+     "kelime": "RENKSEL",
+     "bit": 4.321928094887363,
+     "cevapMi": false
+    },
+    {
+     "kelime": "REALİTE",
+     "bit": 4.221928094887362,
+     "cevapMi": true
+    }
+   ]
+  }
+ ],
+ "cozucu": [
+  {
+   "uzunluk": 4,
+   "harf": "A",
+   "aday": 136,
+   "ortalamaHak": 3.661764705882353,
+   "besteCozulenYuzde": 93.38235294117646,
+   "dagilim": [
+    1,
+    16,
+    51,
+    39,
+    20,
+    7,
+    2,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "K",
+   "aday": 99,
+   "ortalamaHak": 3.9393939393939394,
+   "besteCozulenYuzde": 85.85858585858585,
+   "dagilim": [
+    1,
+    16,
+    29,
+    26,
+    13,
+    7,
+    3,
+    1
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "S",
+   "aday": 77,
+   "ortalamaHak": 3.4025974025974026,
+   "besteCozulenYuzde": 94.8051948051948,
+   "dagilim": [
+    1,
+    14,
+    33,
+    18,
+    7,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "E",
+   "aday": 72,
+   "ortalamaHak": 3.4722222222222223,
+   "besteCozulenYuzde": 91.66666666666667,
+   "dagilim": [
+    1,
+    13,
+    29,
+    16,
+    7,
+    5,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "B",
+   "aday": 68,
+   "ortalamaHak": 3.3529411764705883,
+   "besteCozulenYuzde": 97.05882352941177,
+   "dagilim": [
+    1,
+    14,
+    24,
+    20,
+    7,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "İ",
+   "aday": 63,
+   "ortalamaHak": 3.0317460317460316,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    14,
+    32,
+    14,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "D",
+   "aday": 52,
+   "ortalamaHak": 3.326923076923077,
+   "besteCozulenYuzde": 96.15384615384616,
+   "dagilim": [
+    1,
+    10,
+    21,
+    13,
+    5,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "O",
+   "aday": 46,
+   "ortalamaHak": 2.9130434782608696,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    13,
+    22,
+    9,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "M",
+   "aday": 43,
+   "ortalamaHak": 3.13953488372093,
+   "besteCozulenYuzde": 95.34883720930233,
+   "dagilim": [
+    1,
+    12,
+    18,
+    7,
+    3,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "P",
+   "aday": 42,
+   "ortalamaHak": 3.0952380952380953,
+   "besteCozulenYuzde": 95.23809523809524,
+   "dagilim": [
+    1,
+    11,
+    19,
+    8,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "G",
+   "aday": 41,
+   "ortalamaHak": 3.048780487804878,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    11,
+    17,
+    9,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "T",
+   "aday": 41,
+   "ortalamaHak": 3.1951219512195124,
+   "besteCozulenYuzde": 95.1219512195122,
+   "dagilim": [
+    1,
+    10,
+    17,
+    8,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "F",
+   "aday": 35,
+   "ortalamaHak": 2.657142857142857,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    13,
+    18,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "H",
+   "aday": 32,
+   "ortalamaHak": 2.875,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    13,
+    10,
+    5,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "U",
+   "aday": 31,
+   "ortalamaHak": 2.967741935483871,
+   "besteCozulenYuzde": 96.7741935483871,
+   "dagilim": [
+    1,
+    10,
+    13,
+    4,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Ö",
+   "aday": 29,
+   "ortalamaHak": 2.586206896551724,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    12,
+    14,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "Y",
+   "aday": 29,
+   "ortalamaHak": 3.310344827586207,
+   "besteCozulenYuzde": 89.65517241379311,
+   "dagilim": [
+    1,
+    8,
+    10,
+    5,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "V",
+   "aday": 26,
+   "ortalamaHak": 2.730769230769231,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    11,
+    10,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 4,
+   "harf": "C",
+   "aday": 20,
+   "ortalamaHak": 2.55,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    9,
+    8,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "K",
+   "aday": 274,
+   "ortalamaHak": 3.394160583941606,
+   "besteCozulenYuzde": 97.81021897810218,
+   "dagilim": [
+    1,
+    35,
+    128,
+    82,
+    22,
+    5,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "S",
+   "aday": 209,
+   "ortalamaHak": 3.277511961722488,
+   "besteCozulenYuzde": 98.56459330143541,
+   "dagilim": [
+    1,
+    33,
+    103,
+    57,
+    12,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "B",
+   "aday": 163,
+   "ortalamaHak": 3.1411042944785277,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    28,
+    84,
+    47,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "T",
+   "aday": 150,
+   "ortalamaHak": 3.08,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    32,
+    77,
+    34,
+    6,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "D",
+   "aday": 147,
+   "ortalamaHak": 2.8843537414965987,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    39,
+    83,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "A",
+   "aday": 126,
+   "ortalamaHak": 2.9523809523809526,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    30,
+    73,
+    18,
+    4,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "M",
+   "aday": 118,
+   "ortalamaHak": 3.0084745762711864,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    27,
+    62,
+    26,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Y",
+   "aday": 116,
+   "ortalamaHak": 3.1293103448275863,
+   "besteCozulenYuzde": 97.41379310344827,
+   "dagilim": [
+    1,
+    31,
+    50,
+    24,
+    7,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "H",
+   "aday": 105,
+   "ortalamaHak": 3.057142857142857,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    30,
+    44,
+    22,
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "G",
+   "aday": 91,
+   "ortalamaHak": 2.8131868131868134,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    29,
+    48,
+    12,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "İ",
+   "aday": 87,
+   "ortalamaHak": 2.7471264367816093,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    27,
+    52,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ç",
+   "aday": 84,
+   "ortalamaHak": 2.6666666666666665,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    32,
+    45,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "E",
+   "aday": 67,
+   "ortalamaHak": 2.611940298507463,
+   "besteCozulenYuzde": 98.50746268656717,
+   "dagilim": [
+    1,
+    31,
+    31,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "P",
+   "aday": 67,
+   "ortalamaHak": 2.671641791044776,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    26,
+    34,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "F",
+   "aday": 54,
+   "ortalamaHak": 2.537037037037037,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    24,
+    28,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "N",
+   "aday": 50,
+   "ortalamaHak": 2.52,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    23,
+    25,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "R",
+   "aday": 46,
+   "ortalamaHak": 2.608695652173913,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    17,
+    27,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "V",
+   "aday": 46,
+   "ortalamaHak": 2.5869565217391304,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    21,
+    20,
+    4,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "L",
+   "aday": 40,
+   "ortalamaHak": 2.525,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    19,
+    18,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ş",
+   "aday": 39,
+   "ortalamaHak": 2.4615384615384617,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    20,
+    17,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "C",
+   "aday": 37,
+   "ortalamaHak": 2.5135135135135136,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    18,
+    16,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Z",
+   "aday": 32,
+   "ortalamaHak": 2.28125,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    21,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "O",
+   "aday": 30,
+   "ortalamaHak": 2.2666666666666666,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    20,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "Ö",
+   "aday": 28,
+   "ortalamaHak": 2.2857142857142856,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    18,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 5,
+   "harf": "U",
+   "aday": 23,
+   "ortalamaHak": 2.260869565217391,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    15,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "K",
+   "aday": 221,
+   "ortalamaHak": 2.81447963800905,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    68,
+    125,
+    25,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "S",
+   "aday": 149,
+   "ortalamaHak": 2.771812080536913,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    49,
+    84,
+    13,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "B",
+   "aday": 146,
+   "ortalamaHak": 2.636986301369863,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    57,
+    82,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "M",
+   "aday": 134,
+   "ortalamaHak": 2.529850746268657,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    65,
+    64,
+    4,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "T",
+   "aday": 126,
+   "ortalamaHak": 2.5634920634920637,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    56,
+    66,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "A",
+   "aday": 122,
+   "ortalamaHak": 2.5737704918032787,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    58,
+    56,
+    6,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "D",
+   "aday": 110,
+   "ortalamaHak": 2.609090909090909,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    47,
+    56,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Y",
+   "aday": 81,
+   "ortalamaHak": 2.5308641975308643,
+   "besteCozulenYuzde": 98.76543209876543,
+   "dagilim": [
+    1,
+    43,
+    33,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "G",
+   "aday": 72,
+   "ortalamaHak": 2.4722222222222223,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    39,
+    29,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "H",
+   "aday": 72,
+   "ortalamaHak": 2.486111111111111,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    37,
+    32,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "İ",
+   "aday": 66,
+   "ortalamaHak": 2.4545454545454546,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    34,
+    31,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "P",
+   "aday": 59,
+   "ortalamaHak": 2.3389830508474576,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    38,
+    19,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "E",
+   "aday": 55,
+   "ortalamaHak": 2.381818181818182,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    33,
+    20,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ç",
+   "aday": 49,
+   "ortalamaHak": 2.36734693877551,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    29,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ş",
+   "aday": 45,
+   "ortalamaHak": 2.3333333333333335,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    28,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "F",
+   "aday": 35,
+   "ortalamaHak": 2.085714285714286,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    30,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "O",
+   "aday": 35,
+   "ortalamaHak": 2.2285714285714286,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    26,
+    7,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "R",
+   "aday": 32,
+   "ortalamaHak": 2.1875,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    24,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "U",
+   "aday": 31,
+   "ortalamaHak": 2.225806451612903,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    22,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "N",
+   "aday": 27,
+   "ortalamaHak": 2.185185185185185,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    20,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Ö",
+   "aday": 27,
+   "ortalamaHak": 2.1481481481481484,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    21,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "Z",
+   "aday": 25,
+   "ortalamaHak": 2.24,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    18,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "C",
+   "aday": 24,
+   "ortalamaHak": 2.125,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    19,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "V",
+   "aday": 23,
+   "ortalamaHak": 2.1739130434782608,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    17,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 6,
+   "harf": "L",
+   "aday": 22,
+   "ortalamaHak": 2.1818181818181817,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    16,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "K",
+   "aday": 205,
+   "ortalamaHak": 2.5121951219512195,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    100,
+    102,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "B",
+   "aday": 145,
+   "ortalamaHak": 2.4827586206896552,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    74,
+    69,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "S",
+   "aday": 144,
+   "ortalamaHak": 2.4583333333333335,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    78,
+    63,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "A",
+   "aday": 132,
+   "ortalamaHak": 2.378787878787879,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    85,
+    42,
+    3,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "T",
+   "aday": 117,
+   "ortalamaHak": 2.452991452991453,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    64,
+    50,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "D",
+   "aday": 101,
+   "ortalamaHak": 2.376237623762376,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    62,
+    37,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "M",
+   "aday": 94,
+   "ortalamaHak": 2.2872340425531914,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    65,
+    28,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Y",
+   "aday": 86,
+   "ortalamaHak": 2.36046511627907,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    54,
+    30,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "İ",
+   "aday": 85,
+   "ortalamaHak": 2.2941176470588234,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    60,
+    22,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "G",
+   "aday": 80,
+   "ortalamaHak": 2.2375,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    59,
+    20,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "P",
+   "aday": 69,
+   "ortalamaHak": 2.260869565217391,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    49,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "E",
+   "aday": 61,
+   "ortalamaHak": 2.180327868852459,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    48,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ç",
+   "aday": 52,
+   "ortalamaHak": 2.269230769230769,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    36,
+    15,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "H",
+   "aday": 47,
+   "ortalamaHak": 2.1702127659574466,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    37,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "O",
+   "aday": 36,
+   "ortalamaHak": 2.0833333333333335,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    31,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "F",
+   "aday": 35,
+   "ortalamaHak": 2.085714285714286,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    30,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ö",
+   "aday": 33,
+   "ortalamaHak": 2.0606060606060606,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    29,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "U",
+   "aday": 33,
+   "ortalamaHak": 2.0606060606060606,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    29,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "Ş",
+   "aday": 31,
+   "ortalamaHak": 2.064516129032258,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    27,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "N",
+   "aday": 29,
+   "ortalamaHak": 2.0689655172413794,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    25,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "V",
+   "aday": 26,
+   "ortalamaHak": 2.0384615384615383,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    23,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "C",
+   "aday": 20,
+   "ortalamaHak": 1.95,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "uzunluk": 7,
+   "harf": "R",
+   "aday": 20,
+   "ortalamaHak": 1.95,
+   "besteCozulenYuzde": 100,
+   "dagilim": [
+    1,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
