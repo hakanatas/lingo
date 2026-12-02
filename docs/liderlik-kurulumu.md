@@ -21,15 +21,26 @@ için skorların ortak bir yere yazılması gerekir.
 Skorlar sizin Drive'ınızdaki bir e-tabloya düşer. Sınıfta tabloyu yansıya
 açıp canlı izleyebilirsiniz.
 
-### 1. E-tabloyu açın
+> **E-tablo hazır:** [Lingo Skorlar](https://docs.google.com/spreadsheets/d/1zuTLbjM4uMOFhKlYlKfRB1XQzAy5laE-YbMZiDgxAnk/edit)
+> — iki sekmesi var. **Tablo** sekmesi yansıya açılacak canlı liderlik
+> tablosudur (her oyuncunun her moddaki en iyi skoru, formüllerle sıralanır).
+> **skorlar** sekmesi ham kayıtların düştüğü yerdir; betik oraya yazar.
+> İçindeki dört örnek satır tablonun çalıştığını göstermek için konmuştur,
+> ilk gerçek oyundan sonra silebilirsiniz.
+>
+> Aşağıdaki 1. adım bu e-tablo için atlanabilir; doğrudan 2. adımdan başlayın.
+
+### 1. E-tabloyu açın (hazırsa atlayın)
 
 1. [sheets.new](https://sheets.new) adresine gidin, yeni bir e-tablo açın.
 2. Adını `Lingo Skorlar` yapın.
+3. Alt kısımdaki sekme adını `skorlar` yapın.
 
 ### 2. Betiği yapıştırın
 
-1. Üst menüden **Uzantılar → Apps Script**.
-2. Açılan düzenleyicideki her şeyi silin, aşağıdaki kodu yapıştırın.
+1. E-tabloyu açıp üst menüden **Uzantılar → Apps Script**.
+2. Açılan düzenleyicideki her şeyi silin, aşağıdaki kodu yapıştırın
+   (aynısı depoda `tools/apps-script-liderlik.gs` dosyasındadır).
 3. Diskete basıp kaydedin.
 
 ```javascript
@@ -53,6 +64,12 @@ var EN_YUKSEK_PUAN = 100000;
 
 var BASLIKLAR = ['tarih', 'ad', 'numara', 'okul', 'giris_turu', 'puan',
                  'mod', 'harf', 'kelime', 'cozulen', 'lingo', 'oyuncu_kimligi', 'dogrulandi'];
+
+// Tanınan oyun modları. Bunun dışında bir değer gelirse boş yazılır.
+var MODLAR = ['solo', 'duo', 'daily', 'tournament'];
+
+// Tanınan giriş türleri.
+var TURLER = ['guest', 'school', 'google'];
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -131,9 +148,9 @@ function doPost(e) {
     ad,
     metin_(s.number, 10),
     metin_(s.school, 60),
-    metin_(s.kind, 10),
+    TURLER.indexOf(s.kind) === -1 ? 'guest' : s.kind,
     Math.round(puan),
-    metin_(s.mode, 20),
+    MODLAR.indexOf(s.mode) === -1 ? '' : s.mode,
     sayi_(s.length, 7),
     sayi_(s.words, 100),
     sayi_(s.solved, 100),
@@ -193,7 +210,7 @@ function doGet(e) {
 ### 4. Adresi oyuna tanıtın
 
 Depodaki `ayarlar.txt` dosyasını açın (GitHub'da dosyaya girip kalem
-simgesine basmanız yeterli) ve adresi yapıştırın:
+simgesine basmanız yeterli) ve adresi `skor adresi:` satırına yapıştırın:
 
 ```
 skor adresi: https://script.google.com/macros/s/BURAYA_KENDI_ADRESINIZ/exec
