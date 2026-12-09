@@ -196,3 +196,36 @@ test('/api/scores başka kökenden çağrılabilir (CORS)', async () => {
   const g = await fetch(base + '/api/scores');
   assert.equal(g.headers.get('access-control-allow-origin'), '*');
 });
+
+test('GET /api/scores?toplam=1: oyuncunun bütün oyunlarını toplar', async () => {
+  await fetch(base + '/api/scores', { method: 'DELETE', headers: admin });
+  const post = (score) => fetch(base + '/api/scores', {
+    method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ score })
+  });
+  // Aynı oyuncu üç turnuva oynuyor
+  await post({ name: 'Elif', playerId: 'p1', kind: 'school', score: 1000, mode: 'tournament', solved: 3, lingos: 1 });
+  await post({ name: 'Elif', playerId: 'p1', kind: 'school', score: 400, mode: 'tournament', solved: 2, lingos: 0 });
+  await post({ name: 'Elif', playerId: 'p1', kind: 'school', score: 600, mode: 'tournament', solved: 1, lingos: 1 });
+  await post({ name: 'Can', playerId: 'p2', kind: 'school', score: 1500, mode: 'tournament', solved: 4, lingos: 0 });
+
+  // En iyi kip: Can önde (1500 > 1000)
+  let rows = (await (await fetch(base + '/api/scores?limit=10')).json()).scores;
+  assert.equal(rows[0].name, 'Can');
+  assert.equal(rows[0].score, 1500);
+  assert.equal(rows[1].score, 1000, 'Elif en iyi tek oyunu');
+
+  // Toplam kip: Elif önde (1000+400+600 = 2000)
+  rows = (await (await fetch(base + '/api/scores?limit=10&toplam=1')).json()).scores;
+  assert.equal(rows[0].name, 'Elif');
+  assert.equal(rows[0].score, 2000, 'puanlar toplanmalı');
+  assert.equal(rows[0].oyun, 3, 'oyun sayısı');
+  assert.equal(rows[0].solved, 6, 'çözülen kelime de toplanır');
+  assert.equal(rows[0].lingos, 2);
+  assert.equal(rows[1].name, 'Can');
+  assert.equal(rows[1].oyun, 1);
+
+  // Mod süzgeci toplamla birlikte çalışır
+  rows = (await (await fetch(base + '/api/scores?limit=10&toplam=1&mode=solo')).json()).scores;
+  assert.deepEqual(rows, [], 'solo modda kayıt yok');
+  await fetch(base + '/api/scores', { method: 'DELETE', headers: admin });
+});

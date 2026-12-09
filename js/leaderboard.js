@@ -53,14 +53,33 @@
     });
   }
 
-  /** Aynı kişinin aynı moddaki en iyi skoru tabloda bir kez görünür. */
-  function bestPerPlayer(rows) {
-    var best = {};
+  /**
+   * Aynı kişinin aynı moddaki kayıtlarını tek satıra indirir.
+   * kip 'toplam' ise puanlar (ve kelime/LINGO sayıları) toplanır,
+   * aksi hâlde en iyi skor alınır.
+   */
+  function perPlayer(rows, kip) {
+    var out = {};
     rows.forEach(function (r) {
       var k = (r.playerId || r.name) + '|' + (r.mode || '');
-      if (!best[k] || r.score > best[k].score) best[k] = r;
+      var puan = Number(r.score) || 0;
+      if (!out[k]) {
+        // Sunucu satırları zaten birleştirmişse oyun sayısını koru.
+        out[k] = Object.assign({}, r, { score: puan, oyun: Number(r.oyun) || 1 });
+        return;
+      }
+      var o = out[k];
+      o.oyun += Number(r.oyun) || 1;
+      if (kip === 'toplam') {
+        o.score += puan;
+        o.solved = (Number(o.solved) || 0) + (Number(r.solved) || 0);
+        o.lingos = (Number(o.lingos) || 0) + (Number(r.lingos) || 0);
+        if (String(r.at || '') > String(o.at || '')) o.at = r.at;
+      } else if (puan > o.score) {
+        out[k] = Object.assign({}, r, { score: puan, oyun: o.oyun });
+      }
     });
-    return Object.keys(best).map(function (k) { return best[k]; });
+    return Object.keys(out).map(function (k) { return out[k]; });
   }
 
   function sortRows(rows) {
@@ -147,25 +166,28 @@
     },
 
     /** Bu cihazdaki en iyi skorlar. */
-    localTop: function (limit, mode) {
+    localTop: function (limit, mode, kip) {
       var rows = readLocal();
       if (mode) rows = rows.filter(function (r) { return r.mode === mode; });
-      return sortRows(bestPerPlayer(rows)).slice(0, limit || 20);
+      return sortRows(perPlayer(rows, kip)).slice(0, limit || 20);
     },
 
     /** Ortak tablo. Kurulu değilse ya da ulaşılamazsa null döner. */
-    remoteTop: function (limit, mode) {
+    remoteTop: function (limit, mode, kip) {
       if (!scoreUrl) return Promise.resolve(null);
       var url = scoreUrl + (scoreUrl.indexOf('?') === -1 ? '?' : '&') +
         'action=top&limit=' + encodeURIComponent(limit || 20) +
-        (mode ? '&mode=' + encodeURIComponent(mode) : '');
+        (mode ? '&mode=' + encodeURIComponent(mode) : '') +
+        (kip === 'toplam' ? '&toplam=1' : '');
       return fetchWithTimeout(url, { method: 'GET' }).then(function (r) {
         if (!r.ok) throw new Error('sunucu ' + r.status);
         return r.text();
       }).then(function (text) {
         var data = JSON.parse(text);
         var rows = Array.isArray(data) ? data : (data && data.scores) || [];
-        return sortRows(bestPerPlayer(rows)).slice(0, limit || 20);
+        // Sunucu zaten birleştirmiş olabilir; yine de aynı kipten geçir ki
+        // eski sürüm bir uç ham satır döndürse de tablo doğru çıksın.
+        return sortRows(perPlayer(rows, kip)).slice(0, limit || 20);
       }).catch(function () { return null; });
     },
 

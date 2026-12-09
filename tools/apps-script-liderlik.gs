@@ -122,6 +122,9 @@ function doPost(e) {
 function doGet(e) {
   var limit = Math.min(Number((e.parameter || {}).limit) || 20, 200);
   var mod = metin_((e.parameter || {}).mode, 20);
+  // toplam=1 ise oyuncunun bütün oyunları toplanır (sınıf birden çok
+  // turnuva oynadığında istenen budur); yoksa en iyi skoru alınır.
+  var toplam = String((e.parameter || {}).toplam || '') === '1';
 
   var sh = sheet_();
   var son = sh.getLastRow();
@@ -140,7 +143,18 @@ function doGet(e) {
     };
     if (mod && kayit.mode !== mod) return;
     var anahtar = kayit.playerId + '|' + kayit.mode;
-    if (!enIyi[anahtar] || kayit.score > enIyi[anahtar].score) enIyi[anahtar] = kayit;
+    var var_ = enIyi[anahtar];
+    if (!var_) { kayit.oyun = 1; enIyi[anahtar] = kayit; return; }
+    var_.oyun = (var_.oyun || 1) + 1;
+    if (toplam) {
+      var_.score += kayit.score;
+      var_.solved = (Number(var_.solved) || 0) + (Number(kayit.solved) || 0);
+      var_.lingos = (Number(var_.lingos) || 0) + (Number(kayit.lingos) || 0);
+      if (kayit.at > var_.at) var_.at = kayit.at;
+    } else if (kayit.score > var_.score) {
+      kayit.oyun = var_.oyun;
+      enIyi[anahtar] = kayit;
+    }
   });
 
   var liste = Object.keys(enIyi).map(function (k) { return enIyi[k]; });

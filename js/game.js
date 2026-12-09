@@ -1204,6 +1204,19 @@
   }
 
   /* ---------- Akış ---------- */
+  /**
+   * Takımın turnuvadaki TOPLAM puanı: lig turları + eleme maçları.
+   *
+   * Eleme maçlarında kazanılan puan match.scoreA/scoreB içinde birikir,
+   * takımın lig puanına (team.score) eklenmez — maçın kazananı maç içi
+   * puana göre belirlendiği için. Ama ekranda gösterilmesi gereken sayı
+   * toplamdır; yoksa yarı final ve finalde tablo donmuş görünür.
+   */
+  function tourTotal(teamIndex) {
+    if (!state || !state.tour) return 0;
+    return L.sumTeamPoints(state.tour.log, teamIndex);
+  }
+
   function tourStandings(teams) {
     return (teams || state.teams).slice().sort(function (a, b) { return b.score - a.score || b.solved - a.solved || a.rank - b.rank; });
   }
@@ -1343,10 +1356,18 @@
 
   function tourStandingsTable(highlightTop) {
     var rows = tourStandings();
-    return '<table class="tour-table"><thead><tr><th>#</th><th>Takım</th><th style="text-align:right">Kelime</th><th style="text-align:right">Puan</th></tr></thead><tbody>' +
+    // Eleme başladıysa lig puanı ile toplam ayrışır; ikisini de göster.
+    var elemede = state.tour && state.tour.stage !== 'league';
+    return '<table class="tour-table"><thead><tr><th>#</th><th>Takım</th><th style="text-align:right">Kelime</th>' +
+      (elemede ? '<th style="text-align:right">Lig</th>' : '') +
+      '<th style="text-align:right">' + (elemede ? 'Toplam' : 'Puan') + '</th></tr></thead><tbody>' +
       rows.map(function (t, i) {
         var idx = state.teams.indexOf(t);
-        return '<tr class="' + (highlightTop && i < highlightTop ? 'qualify' : '') + '"><td>' + (i + 1) + '</td><td><span class="team-dot" style="background:' + TEAM_COLORS[idx % TEAM_COLORS.length] + '"></span>' + escapeHtml(t.name) + '</td><td class="num">' + t.solved + '/' + t.played + '</td><td class="num">' + t.score + '</td></tr>';
+        return '<tr class="' + (highlightTop && i < highlightTop ? 'qualify' : '') + '"><td>' + (i + 1) + '</td>' +
+          '<td><span class="team-dot" style="background:' + TEAM_COLORS[idx % TEAM_COLORS.length] + '"></span>' + escapeHtml(t.name) + '</td>' +
+          '<td class="num">' + t.solved + '/' + t.played + '</td>' +
+          (elemede ? '<td class="num">' + t.score + '</td>' : '') +
+          '<td class="num">' + tourTotal(idx) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
 
@@ -1465,7 +1486,7 @@
       return '<div class="standing' + (active ? ' active' : '') + (out ? ' out' : '') + '" style="--team-color:' + TEAM_COLORS[idx % TEAM_COLORS.length] + '">' +
         '<span class="rank">' + (i + 1) + '</span><span class="team-dot" style="background:' + TEAM_COLORS[idx % TEAM_COLORS.length] + '"></span>' +
         '<span class="name">' + escapeHtml(t.name) + (active ? '<span class="team-turn-tag">Sırada</span>' : '') + '<span class="meta">' + t.solved + '/' + t.played + ' kelime</span></span>' +
-        '<span class="pts">' + t.score + '</span></div>';
+        '<span class="pts">' + tourTotal(idx) + '</span></div>';
     }).join('');
     html += '</div>';
     sb.innerHTML = html;
@@ -1714,7 +1735,7 @@
       });
   }
 
-  function boardRowsHtml(rows, myId) {
+  function boardRowsHtml(rows, myId, kip) {
     if (!rows || !rows.length) return '<p class="status">Henüz skor yok. İlk sırayı sen al.</p>';
     return '<div class="standings board-list">' + rows.map(function (r, i) {
       var mine = myId && r.playerId === myId;
@@ -1723,6 +1744,7 @@
         '<span class="name"><span>' + escapeHtml(r.name || '—') +
         (r.number ? ' <span class="team-turn-tag">' + escapeHtml(r.number) + '</span>' : '') + '</span>' +
         '<span class="meta">' + (MODE_LABELS[r.mode] || r.mode || '') +
+        (kip === 'toplam' && r.oyun > 1 ? ' · ' + r.oyun + ' oyun' : '') +
         (r.solved ? ' · ' + r.solved + ' kelime' : '') + (r.lingos ? ' · ' + r.lingos + ' LINGO' : '') + '</span></span>' +
         '<span class="pts">' + (Number(r.score) || 0) + '</span></div>';
     }).join('') + '</div>';
@@ -1732,40 +1754,47 @@
     var me = ident().current();
     var myId = me ? me.id : '';
     var shared = board().isShared();
+    var kapsam = shared ? 'shared' : 'local';
+    var kip = 'toplam';   // sınıfta beklenen varsayılan: puanlar birikir
+
     showModal(
       '<h2>Liderlik tablosu</h2>' +
       (shared ? '<div class="segmented board-tabs" id="board-tabs"><button data-scope="shared" class="active">Sınıf / okul</button><button data-scope="local">Bu cihaz</button></div>' : '') +
+      '<div class="segmented board-tabs" id="board-kip"><button data-kip="toplam" class="active">Toplam puan</button><button data-kip="eniyi">En iyi oyun</button></div>' +
       '<div id="board-body"><p class="status">Yükleniyor…</p></div>' +
       (shared ? '' : '<p class="status">Ortak tablo kurulmadığı için yalnızca bu cihazdaki skorlar görünüyor. Kurulum: docs/liderlik-kurulumu.md</p>')
     );
 
-    function renderScope(scope) {
+    function ciz() {
       var body = $('board-body');
-      if (scope === 'local' || !shared) {
-        body.innerHTML = boardRowsHtml(board().localTop(20), myId);
+      if (kapsam === 'local' || !shared) {
+        body.innerHTML = boardRowsHtml(board().localTop(20, '', kip), myId, kip);
         return;
       }
       body.innerHTML = '<p class="status">Sınıf tablosu yükleniyor…</p>';
-      board().remoteTop(20).then(function (rows) {
+      board().remoteTop(20, '', kip).then(function (rows) {
         if (rows === null) {
           body.innerHTML = '<p class="status">Ortak tabloya ulaşılamadı. Bu cihazdaki skorlar:</p>' +
-            boardRowsHtml(board().localTop(20), myId);
+            boardRowsHtml(board().localTop(20, '', kip), myId, kip);
           return;
         }
-        body.innerHTML = boardRowsHtml(rows, myId);
+        body.innerHTML = boardRowsHtml(rows, myId, kip);
       });
     }
 
-    if (shared) {
-      var tabs = $('board-tabs');
-      tabs.addEventListener('click', function (e) {
+    function sekme(kap, uygula) {
+      if (!kap) return;
+      kap.addEventListener('click', function (e) {
         var btn = e.target.closest('button');
         if (!btn) return;
-        Array.prototype.forEach.call(tabs.children, function (b) { b.classList.toggle('active', b === btn); });
-        renderScope(btn.dataset.scope);
+        Array.prototype.forEach.call(kap.children, function (b) { b.classList.toggle('active', b === btn); });
+        uygula(btn);
+        ciz();
       });
     }
-    renderScope(shared ? 'shared' : 'local');
+    sekme($('board-tabs'), function (btn) { kapsam = btn.dataset.scope; });
+    sekme($('board-kip'), function (btn) { kip = btn.dataset.kip; });
+    ciz();
   }
 
   /* ---------- Arka plan müziği ---------- */

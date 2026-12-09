@@ -45,6 +45,8 @@
       '</div>';
   }
 
+  function kipi() { return $('in-kip') ? $('in-kip').value : 'toplam'; }
+
   function liste(satirlar) {
     if (!satirlar.length) {
       return '<p class="status">Henüz skor yok. Öğrenciler oynadıkça burada görünecek.</p>';
@@ -55,6 +57,7 @@
         '<span class="name"><span>' + escapeHtml(r.name || '—') +
         (r.number ? ' <span class="team-turn-tag">' + escapeHtml(r.number) + '</span>' : '') + '</span>' +
         '<span class="meta">' + escapeHtml(MOD_ADI[r.mode] || r.mode || '') +
+        (kipi() === 'toplam' && r.oyun > 1 ? ' · ' + r.oyun + ' oyun' : '') +
         (r.solved ? ' · ' + r.solved + ' kelime' : '') +
         (r.lingos ? ' · ' + r.lingos + ' LINGO' : '') + '</span></span>' +
         '<span class="pts">' + (Number(r.score) || 0) + '</span></div>';
@@ -73,13 +76,14 @@
     var limit = Number($('in-limit').value) || 20;
     $('pano-durum').textContent = 'Yenileniyor…';
 
+    var kip = kipi();
     if (!B.isShared()) {
-      ciz(B.localTop(limit, mod), 'bu cihaz');
+      ciz(B.localTop(limit, mod, kip), 'bu cihaz');
       return;
     }
-    B.remoteTop(limit, mod).then(function (satirlar) {
+    B.remoteTop(limit, mod, kip).then(function (satirlar) {
       if (satirlar === null) {
-        ciz(B.localTop(limit, mod), 'ortak tabloya ulaşılamadı, bu cihaz');
+        ciz(B.localTop(limit, mod, kip), 'ortak tabloya ulaşılamadı, bu cihaz');
         return;
       }
       ciz(satirlar, 'sınıf tablosu');
@@ -109,6 +113,7 @@
 
   $('btn-refresh').addEventListener('click', yenile);
   $('in-mode').addEventListener('change', yenile);
+  $('in-kip').addEventListener('change', yenile);
   $('in-limit').addEventListener('change', yenile);
   $('in-auto').addEventListener('change', otomatik);
   $('btn-full').addEventListener('click', function () {

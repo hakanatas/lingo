@@ -154,16 +154,32 @@ function sanitizeScore(input) {
   };
 }
 
-/** Her oyuncunun her moddaki en iyi skorunu, puana göre sıralı döndürür. */
-function topScores(rows, limit, mode) {
+/**
+ * Her oyuncunun her moddaki skorunu tek satıra indirip sıralar.
+ * toplam=true ise puanlar toplanır (sınıf birden çok turnuva oynadığında
+ * istenen budur), aksi hâlde en iyi skor alınır.
+ */
+function topScores(rows, limit, mode, toplam) {
   const pool = mode ? rows.filter((r) => r.mode === mode) : rows;
-  const best = new Map();
+  const out = new Map();
   for (const r of pool) {
     const key = r.playerId + '|' + r.mode;
-    const cur = best.get(key);
-    if (!cur || r.score > cur.score) best.set(key, r);
+    const cur = out.get(key);
+    if (!cur) {
+      out.set(key, { ...r, oyun: 1 });
+      continue;
+    }
+    cur.oyun += 1;
+    if (toplam) {
+      cur.score += Number(r.score) || 0;
+      cur.solved += Number(r.solved) || 0;
+      cur.lingos += Number(r.lingos) || 0;
+      if (String(r.at) > String(cur.at)) cur.at = r.at;
+    } else if (r.score > cur.score) {
+      out.set(key, { ...r, oyun: cur.oyun });
+    }
   }
-  return [...best.values()]
+  return [...out.values()]
     .sort((a, b) => (b.score - a.score) || String(a.at).localeCompare(String(b.at)))
     .slice(0, limit);
 }
@@ -326,7 +342,8 @@ function createServer() {
         const limitRaw = Number(url.searchParams.get('limit'));
         const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 200) : 20;
         const mode = url.searchParams.get('mode') || '';
-        return send(res, 200, { scores: topScores(scores, limit, MODES.includes(mode) ? mode : '') }, cors);
+        const toplam = ['1', 'evet', 'true'].includes(String(url.searchParams.get('toplam') || '').toLowerCase());
+        return send(res, 200, { scores: topScores(scores, limit, MODES.includes(mode) ? mode : '', toplam) }, cors);
       }
 
       if (p === '/api/scores' && req.method === 'POST') {

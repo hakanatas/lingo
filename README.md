@@ -84,7 +84,15 @@ Kurulum yapılmazsa oyun yine çalışır; skorlar oynanan cihazda tutulur ve
 Google E-Tablolar ucu ya da `server.js`. Adım adım anlatım:
 [docs/liderlik-kurulumu.md](docs/liderlik-kurulumu.md).
 
-Tabloda her oyuncunun her moddaki **en iyi** skoru tek satır olarak görünür.
+Tabloda her oyuncunun her moddaki skoru tek satır olarak görünür. İki
+puanlama vardır, tablonun üstündeki düğmelerle değişir:
+
+- **Toplam puan** (varsayılan) — oyuncunun bütün oyunları toplanır. Sınıf
+  birden çok turnuva oynadığında istenen budur; satırda kaç oyun oynandığı
+  da yazar.
+- **En iyi oyun** — yalnızca en yüksek tek oyun puanı.
+
+Aynı seçim `pano.html` sayfasında da vardır.
 
 ## Takım bağlantıları ve puan panosu
 
@@ -243,7 +251,7 @@ Panel hangi ortamda olduğunu kendisi anlar: Node sunucusu varsa şifreyle çal�
 | POST | `/api/auth` | – | `{ "password": "…" }` ile şifre doğrulama |
 | POST | `/api/words` | şifre | `{ "text": "kalem, defter" }` veya `{ "words": ["kalem"] }` ile ekleme; `added / skipped / rejected` döner |
 | DELETE | `/api/words/:kelime` | şifre | Kelime silme |
-| GET | `/api/scores` | – | Liderlik tablosu (`?limit=20&mode=solo`) |
+| GET | `/api/scores` | – | Liderlik tablosu (`?limit=20&mode=solo`; `&toplam=1` puanları toplar) |
 | POST | `/api/scores` | – | Skor ekleme (`{ "score": { … } }`) |
 | DELETE | `/api/scores` | şifre | Tabloyu temizleme |
 
