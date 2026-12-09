@@ -190,13 +190,19 @@ kelime kolaylaşır.
 
 ## 4. Yorum ve oyuna etkisi
 
-### 4.1 Oyunun zorluk sıralaması gözden geçirilmeli
+### 4.1 Oyunun zorluk sıralaması gözden geçirilmeli → **uygulandı**
 
-Oyun şu an harf sayısını oyuncuya bir "zorluk" ayarı gibi sunuyor ve Sınıf
-Turnuvası turları 4 → 5 → 6 → 7 diye ilerliyor, yani kolaydan zora gittiği
-varsayılıyor. Ölçüm bunun tersini söylüyor. Turnuva turlarının
-**7 → 6 → 5 → 4** sırasına çevrilmesi, gerçekten zorlaşan bir yarışma
-yaratır. Bu, araştırmanın yazılıma doğrudan dönen çıktısıdır.
+Oyun, Sınıf Turnuvası turlarını 4 → 5 → 6 → 7 diye ilerletiyordu, yani
+kolaydan zora gittiği varsayılıyordu. Ölçüm bunun tersini söyledi.
+
+Bu bulgu üzerine tur sırası **7 → 6 → 5 → 4** olarak değiştirildi. Eleme
+maçları listenin son bandında oynandığı için kendiliğinden en kısa, yani
+ölçüme göre en zor banda denk geliyor. Eskiden kaydedilmiş artan sıralı
+turnuva ayarları da açılışta çevriliyor.
+
+Bu, araştırmanın yazılıma doğrudan dönen ilk çıktısıdır. Sıradaki adım, yeni
+sıranın sınıfta denenmesi ve turnuvanın gerçekten zorlaşıp zorlaşmadığının
+takım puanlarından ölçülmesidir.
 
 ### 4.2 5 tahmin hakkı 4 harfli kelimeler için yetersiz
 
@@ -270,7 +276,7 @@ dosyasındadır: 112 harf sınıfı, 92 sınıf için açılış ve çözücü �
 |---|---|---|
 | 1 | Sözlüğün tamamından tahmin seçen çözücüyü yaz, açgözlü ile karşılaştır | §5.1 |
 | 2 | Sıklık ağırlıklı önsel dağılımla entropiyi yeniden hesapla | §5.2 |
-| 3 | Turnuva tur sırasını 7 → 4 olarak değiştir ve sınıfta dene | §4.1 |
+| 3 | ~~Turnuva tur sırasını 7 → 4 olarak değiştir~~ **yapıldı** — sınıfta dene, puanlardan doğrula | §4.1 |
 | 4 | Oyun kayıtlarından öğrenci tahminlerinin bilgi kazancını hesapla | §4.3 |
 | 5 | Grafikleri üret (entropi–uzunluk, tahmin dağılımı, aile büyüklüğü) | Rapor |
 | 6 | Kalabalık ailelerin havuzdaki payını ölç, seyreltme etkisini benzet | §4.2 |
