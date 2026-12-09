@@ -1032,7 +1032,23 @@
 
   /* ==================== Sınıf Turnuvası ==================== */
 
-  var tourConfig = load('lingo.tourConfig', { count: 4, names: [], time: 90, lengths: [4, 5, 6, 7], rounds: 2, playoff: true });
+  /**
+   * Tur sırası uzundan kısaya (7 → 6 → 5 → 4) gider.
+   *
+   * Sezgi kısa kelimenin kolay olduğunu söyler ama ölçüm tersini gösterdi:
+   * 4 harfli kelimeler ortalama 3,28 tahmin ve %95,2 çözülme, 7 harfliler
+   * 2,33 tahmin ve %100. Sebep "tek harf farklı" kelime ailelerinin
+   * dağılımı: 4 harfte 5+ üyeli 50 aile var (KA·A ailesinde 11 kelime),
+   * 7 harfte yalnızca 1. Ayrıntı: docs/entropi-analizi.md
+   *
+   * Bu yüzden turnuva uzun kelimeyle başlar, kısa kelimeyle biter; eleme
+   * maçları da listenin son (en kısa, en zor) bandında oynanır.
+   */
+  function tourLengthSort(a, b) { return b - a; }
+
+  var tourConfig = load('lingo.tourConfig', { count: 4, names: [], time: 90, lengths: [7, 6, 5, 4], rounds: 2, playoff: true });
+  // Eskiden kaydedilmiş artan sıralı ayarları da çevir.
+  if (Array.isArray(tourConfig.lengths)) tourConfig.lengths.sort(tourLengthSort);
 
   function tourStageLabel() {
     var st = state.tour;
@@ -1067,7 +1083,7 @@
           var n = Number(b.dataset.len);
           var idx = tourConfig.lengths.indexOf(n);
           if (idx === -1) tourConfig.lengths.push(n); else if (tourConfig.lengths.length > 1) tourConfig.lengths.splice(idx, 1);
-          tourConfig.lengths.sort();
+          tourConfig.lengths.sort(tourLengthSort);
           renderTourLengths(); tourEstimate();
         });
       });
@@ -1352,6 +1368,8 @@
     order.forEach(function (t, i) { t.rank = i + 1; });
     if (!st.playoff) { st.stage = 'done'; tourSave(); tourEnd(); return; }
     var idx = function (t) { return state.teams.indexOf(t); };
+    // Liste zordan kolaya değil, uzundan kısaya sıralı; sonuncu en kısa,
+    // yani ölçüme göre en zor band. Eleme maçları orada oynanır.
     var len = st.lengths[st.lengths.length - 1];
     if (state.teams.length >= 4) {
       st.stage = 'semi';
