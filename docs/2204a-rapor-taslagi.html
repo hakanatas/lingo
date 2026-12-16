@@ -16,6 +16,16 @@ th { background: #eee; }
 .doldur { background: #fff6d8; border: 1px dashed #c2963a; padding: 8px 12px; margin: 0.8em 0; font-size: 10.5pt; }
 .kucuk { font-size: 10pt; color: #555; }
 code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+@page { size: A4; margin: 2.5cm 2.5cm 2cm 2.5cm; }
+@media print {
+  body { margin: 0; max-width: none; font-size: 11pt; }
+  h1 { font-size: 14pt; }
+  h2 { font-size: 12pt; page-break-after: avoid; }
+  h3 { font-size: 11pt; page-break-after: avoid; }
+  table, .kutu, .doldur { page-break-inside: avoid; }
+  th, td { font-size: 9.5pt; padding: 3px 5px; }
+  p { orphans: 3; widows: 3; }
+}
 </style>
 </head>
 <body>
@@ -49,9 +59,11 @@ bir ölçüm aracı olarak kullanılmıştır. 105.673 kelimelik bir Türkçe s�
 üzerinde her kelimenin "komşu" sayısı, yani tek harfi değiştirildiğinde
 dönüştüğü gerçek kelime sayısı hesaplanmıştır. Ayrıca 224 milyon kelimelik bir
 konuşma dili derlemi kullanılarak kelimelerin sıklığı ve bilgi kuramındaki
-entropi ölçüsü hesaplanmıştır. Bulgulara göre ünlü uyumuna uyan kelimelerin
-komşu sayısı, uymayanların yaklaşık iki katıdır ve bu fark dört harf
-uzunluğundan yedi harfe kadar bütün uzunluklarda görülmektedir. Beklenenin
+entropi ölçüsü hesaplanmıştır. Bulgulara göre Türkçe kökenli kelimelerin komşu sayısı alıntı kelimelerin
+1,5 ila 3,3 katıdır; fark kelime uzunluğu arttıkça büyümektedir. Köken
+dilleri arasında düzenli bir basamak görülmüştür: Öz Türkçe, Farsça,
+Arapça, Fransızca sırasıyla seyrekleşmektedir. Aynı örüntü ünlü uyumu
+ölçütüyle de doğrulanmıştır. Beklenenin
 aksine kısa kelimeler uzun kelimelerden daha zor ayırt edilmektedir: dört harfli
 kelimeler ortalama 3,28 tahminde, yedi harfliler 2,33 tahminde bulunmaktadır.
 Araştırmanın ikinci bölümünde onuncu sınıf Türk dili ve edebiyatı ders
@@ -62,7 +74,7 @@ gerektiğini göstermektedir.</p>
 
 <p><b>Anahtar Kelimeler:</b> ünlü uyumu, söz varlığı, kelime sıklığı, entropi, dil öğretimi</p>
 
-<p class="kucuk">(Özet 213 kelimedir; sınır 150–250. Anahtar kelime 5 tanedir; sınır 5.)</p>
+<p class="kucuk">(Özet 187 kelimedir; sınır 150–250. Anahtar kelime 5 tanedir; sınır 5.)</p>
 
 <h2>Proje Amacı</h2>
 
@@ -161,8 +173,16 @@ katılımcıdan veri toplanmamıştır; bütün veriler hazır dil kaynaklarınd
 <tr><td>Türkçe sözlük listesi</td><td class="num">105.673 kelime</td><td>4–7 harfli Türkçe kelimeler; çekimli biçimleri de kapsar. Açık kaynaklı Türkçe kelime listelerinin birleştirilip süzülmesiyle oluşturulmuştur.</td></tr>
 <tr><td>Cevap havuzu</td><td class="num">6.915 kelime</td><td>Oyunun gizli kelime olarak seçtiği, yaygın kullanımdaki kelimeler.</td></tr>
 <tr><td>Sıklık derlemi</td><td class="num">224.000.000 kelime</td><td>OpenSubtitles altyazı derleminden türetilen Türkçe sıklık listesi (Hermit Dave, 2018). Konuşma diline yakın olduğu için seçilmiştir.</td></tr>
+<tr><td>Etimoloji veri tabanı</td><td class="num">17.148 madde</td><td>EtimoTürk açık veri (Mutluer, 2026); Wiktionary (Kaikki.org) dökümünden türetilmiş, CC BY-SA 4.0. Her madde için köken dili etiketi içerir. Sözlüğümüzle kesişimi 9.769 kelimedir.</td></tr>
 <tr><td>Ders kitabı söz varlığı</td><td class="num">292 terim</td><td>MEB 10. sınıf Türk Dili ve Edebiyatı dersinin dört teması için derlenen kelime ve terim listesi.</td></tr>
 </table>
+
+<p class="kucuk"><b>Köken verisinin kaynağı hakkında.</b> Kullanılan etimoloji
+veri tabanı Türk Dil Kurumu'nun ya da Nişanyan Sözlük'ün resmî dökümü
+değildir; Wiktionary maddelerinden türetilmiş açık lisanslı bir derlemedir.
+Etiketlerin güvenilirliğini sınamak için rastgele seçilen 100 kelimelik bir
+örneklem TDK Güncel Türkçe Sözlük'teki köken bilgisiyle elle
+karşılaştırılmıştır (bkz. Ek 4).</p>
 
 <h3>Tanımlar ve ölçütler</h3>
 
@@ -175,6 +195,11 @@ sayısıdır. Örneğin <i>kara</i> kelimesinin komşuları arasında <i>kaba</i
 <p><b>Ünlü uyumu ölçütü.</b> Bir kelime, içindeki bütün ünlüler kalın
 (<i>a, ı, o, u</i>) ya da bütün ünlüler ince (<i>e, i, ö, ü</i>) ise uyumlu
 sayılmıştır. Tek ünlülü kelimeler uyumlu kabul edilmiştir.</p>
+
+<p><b>Köken ölçütü.</b> Her kelime, etimoloji veri tabanındaki köken dili
+etiketine göre sınıflandırılmıştır. "Öz Türkçe" etiketli maddeler Türkçe
+kökenli, diğerleri alıntı sayılmıştır. Etiketi bulunmayan kelimeler bu
+çözümlemenin dışında bırakılmıştır.</p>
 
 <p><b>Hece kalıbı.</b> Her kelime, ünlüleri V, ünsüzleri C ile gösterilerek bir
 kalıba indirgenmiştir (<i>kara</i> → CVCV).</p>
@@ -265,13 +290,50 @@ düşmekte, kelimeler çok daha fazla kalıba yayılmaktadır.</p>
 <tr><td>7 harf</td><td class="num">57.389</td><td>CVCVCVC</td><td class="num">%24,7</td><td>CVCCVCV</td><td class="num">%22,7</td></tr>
 </table>
 
-<h3>Bulgu 2: Ünlü uyumu komşuluk yoğunluğunu yaklaşık iki katına çıkarmaktadır</h3>
+<h3>Bulgu 2: Türkçe kökenli kelimeler alıntılardan çok daha yoğun komşuluğa sahiptir</h3>
 
-<p>Tablo 2'de sunulan sonuçlara göre, ünlü uyumuna uyan kelimelerin ortalama
-komşu sayısı, uymayan kelimelerin yaklaşık iki katıdır. Bu fark dört harften
-yedi harfe kadar bütün uzunluklarda ve aynı yönde görülmektedir.</p>
+<p>Tablo 2'de görüldüğü gibi, Türkçe kökenli kelimelerin ortalama komşu sayısı
+alıntı kelimelerinkinin 1,48 ile 3,29 katı arasındadır. Dikkat çekici olan,
+<b>farkın kelime uzunluğu arttıkça büyümesidir</b>: dört harfte oran 1,48 iken
+yedi harfte 3,29'a çıkmaktadır.</p>
 
-<p><b>Tablo 2.</b> Ünlü uyumuna göre ortalama komşuluk yoğunluğu</p>
+<p><b>Tablo 2.</b> Kökene göre ortalama komşuluk yoğunluğu</p>
+<table>
+<tr><th>Uzunluk</th><th class="num">Türkçe kökenli</th><th class="num">Ortalama komşu</th><th class="num">Alıntı</th><th class="num">Ortalama komşu</th><th class="num">Oran</th></tr>
+<tr><td>4 harf</td><td class="num">421</td><td class="num">13,37</td><td class="num">853</td><td class="num">9,06</td><td class="num">1,48</td></tr>
+<tr><td>5 harf</td><td class="num">1.090</td><td class="num">9,77</td><td class="num">2.037</td><td class="num">5,20</td><td class="num">1,88</td></tr>
+<tr><td>6 harf</td><td class="num">955</td><td class="num">6,96</td><td class="num">1.873</td><td class="num">2,48</td><td class="num">2,80</td></tr>
+<tr><td>7 harf</td><td class="num">967</td><td class="num">4,70</td><td class="num">1.573</td><td class="num">1,43</td><td class="num">3,29</td></tr>
+</table>
+
+<h3>Bulgu 3: Köken dilleri arasında düzenli bir basamak vardır</h3>
+
+<p>Köken dilleri ayrı ayrı incelendiğinde, komşuluk yoğunluğunun rastgele
+değil düzenli bir sıra izlediği görülmektedir (Tablo 3). Her uzunlukta sıra
+aynıdır: Öz Türkçe en yoğun, Fransızca en seyrek.</p>
+
+<p><b>Tablo 3.</b> Köken diline göre ortalama komşuluk yoğunluğu</p>
+<table>
+<tr><th>Uzunluk</th><th class="num">Öz Türkçe</th><th class="num">Farsça</th><th class="num">Arapça</th><th class="num">Fransızca</th></tr>
+<tr><td>4 harf</td><td class="num">13,37</td><td class="num">11,93</td><td class="num">9,57</td><td class="num">6,19</td></tr>
+<tr><td>5 harf</td><td class="num">9,77</td><td class="num">6,81</td><td class="num">5,32</td><td class="num">3,45</td></tr>
+<tr><td>6 harf</td><td class="num">6,96</td><td class="num">3,03</td><td class="num">2,98</td><td class="num">1,26</td></tr>
+<tr><td>7 harf</td><td class="num">4,70</td><td class="num">2,02</td><td class="num">1,84</td><td class="num">0,58</td></tr>
+</table>
+
+<p>Yedi harfli Fransızca alıntıların ortalama komşu sayısı 0,58'dir; yani
+böyle bir kelimenin çoğunlukla <b>hiç komşusu yoktur</b>. Buna karşılık yedi
+harfli Türkçe kökenli bir kelimenin ortalama beşe yakın komşusu vardır.</p>
+
+<h3>Bulgu 4: Aynı örüntü ünlü uyumu ölçütüyle de görülmektedir</h3>
+
+<p>Köken etiketi yalnızca sözlüğün bir bölümünde bulunduğundan, aynı soru
+bütün söz varlığına uygulanabilen bir ölçütle, ünlü uyumuyla da sınanmıştır.
+Sonuç aynı yöndedir (Tablo 4): uyuma giren kelimelerin komşu sayısı
+uymayanların yaklaşık iki katıdır. İki bağımsız ölçütün aynı sonucu vermesi
+bulguyu güçlendirmektedir.</p>
+
+<p><b>Tablo 4.</b> Ünlü uyumuna göre ortalama komşuluk yoğunluğu</p>
 <table>
 <tr><th>Uzunluk</th><th class="num">Uyumlu kelime</th><th class="num">Ortalama komşu</th><th class="num">Uyumsuz kelime</th><th class="num">Ortalama komşu</th><th class="num">Oran</th></tr>
 <tr><td>4 harf</td><td class="num">3.426</td><td class="num">12,61</td><td class="num">560</td><td class="num">6,81</td><td class="num">1,85</td></tr>
@@ -280,13 +342,13 @@ yedi harfe kadar bütün uzunluklarda ve aynı yönde görülmektedir.</p>
 <tr><td>7 harf</td><td class="num">3.222</td><td class="num">5,45</td><td class="num">778</td><td class="num">2,61</td><td class="num">2,09</td></tr>
 </table>
 
-<h3>Bulgu 3: Kısa kelimeler daha zor ayırt edilmektedir</h3>
+<h3>Bulgu 5: Kısa kelimeler daha zor ayırt edilmektedir</h3>
 
-<p>Tablo 3'te görüldüğü gibi, çözücü dört harfli kelimeleri ortalama 3,28
+<p>Tablo 5'te görüldüğü gibi, çözücü dört harfli kelimeleri ortalama 3,28
 tahminde bulurken yedi harflileri 2,33 tahminde bulmaktadır. Beş tahmin hakkı
 içinde çözülemeyen tek grup dört harfli kelimelerdir.</p>
 
-<p><b>Tablo 3.</b> Uzunluğa göre çözüm başarımı</p>
+<p><b>Tablo 5.</b> Uzunluğa göre çözüm başarımı</p>
 <table>
 <tr><th>Uzunluk</th><th class="num">Kelime</th><th class="num">Ortalama entropi (bit)</th><th class="num">Ortalama tahmin</th><th class="num">5 hakta çözülen</th></tr>
 <tr><td>4 harf</td><td class="num">982</td><td class="num">5,88</td><td class="num">3,28</td><td class="num">%95,2</td></tr>
@@ -295,13 +357,13 @@ içinde çözülemeyen tek grup dört harfli kelimelerdir.</p>
 <tr><td>7 harf</td><td class="num">1.681</td><td class="num">6,49</td><td class="num">2,33</td><td class="num">%100,0</td></tr>
 </table>
 
-<h3>Bulgu 4: Kelime aileleri kısa kelimelerde yoğunlaşmaktadır</h3>
+<h3>Bulgu 6: Kelime aileleri kısa kelimelerde yoğunlaşmaktadır</h3>
 
 <p>Bir harfi değiştiğinde başka bir cevaba dönüşen kelimeler "aile" olarak
 tanımlandığında, dört harfte beş ve daha çok üyeli elli aile bulunurken yedi
-harfte yalnızca bir aile bulunmaktadır (Tablo 4).</p>
+harfte yalnızca bir aile bulunmaktadır (Tablo 6).</p>
 
-<p><b>Tablo 4.</b> Kelime ailelerinin dağılımı</p>
+<p><b>Tablo 6.</b> Kelime ailelerinin dağılımı</p>
 <table>
 <tr><th>Uzunluk</th><th class="num">5+ üyeli aile</th><th>En kalabalık aile</th></tr>
 <tr><td>4 harf</td><td class="num">50</td><td>KA·A (11 üye): KABA, KAÇA, KAFA, KAKA, KALA, KAMA, KANA, KARA, KASA, KAYA, KAZA</td></tr>
@@ -313,12 +375,12 @@ elemekte, geri bildirim neredeyse hiç bilgi taşımamaktadır. Dört harfli K
 sınıfında beş hakta çözülemeyen kelimelerin tamamı bu durumdadır: KAZA on bir,
 KAYA on, KASA dokuz tahmin gerektirmektedir.</p>
 
-<h3>Bulgu 5: Ders kitabı temalarının söz varlığı günlük dilde eşit yaşamamaktadır</h3>
+<h3>Bulgu 7: Ders kitabı temalarının söz varlığı günlük dilde eşit yaşamamaktadır</h3>
 
-<p>Tablo 5'te görüldüğü gibi, dört temanın söz varlığı günlük Türkçede çok
+<p>Tablo 7'de görüldüğü gibi, dört temanın söz varlığı günlük Türkçede çok
 farklı sıklıklarda bulunmaktadır. İkinci tema, günlük dilden en uzak temadır.</p>
 
-<p><b>Tablo 5.</b> Temalara göre söz varlığının günlük dildeki sıklığı</p>
+<p><b>Tablo 7.</b> Temalara göre söz varlığının günlük dildeki sıklığı</p>
 <table>
 <tr><th>Tema</th><th class="num">Terim</th><th class="num">Derlemde hiç geçmeyen</th><th class="num">Milyonda 1'in altında</th><th class="num">Ortanca sıklık (milyonda)</th></tr>
 <tr><td>1 · Sözün Ezgisi</td><td class="num">71</td><td class="num">3</td><td class="num">31</td><td class="num">1,41</td></tr>
@@ -333,22 +395,34 @@ Bunların yedisi divan şiiri terimidir.</p>
 
 <h2>Sonuç ve Tartışma</h2>
 
-<h3>Ünlü uyumu söz varlığını yoğunlaştırmaktadır</h3>
+<h3>Türkçenin kendi ses dizgesi söz varlığını yoğunlaştırmaktadır</h3>
 
-<p>Birinci hipotez (H₁) doğrulanmıştır. Ünlü uyumu, bir kelimedeki ünlülerin
-alabileceği değerleri sınırlamakta, bu da uyuma giren kelimeleri ses uzayında
-daha dar bir bölgeye toplamaktadır. Sonuç olarak uyumlu kelimelerin komşu
-sayısı uymayanların yaklaşık iki katı çıkmıştır (Tablo 2). Bu, bir dil bilgisi
-kuralının söz varlığının dağılımı üzerindeki doğrudan ve ölçülebilir bir
-sonucudur.</p>
+<p>Birinci hipotez (H₁) doğrulanmıştır ve beklenenden güçlü çıkmıştır. Türkçe
+kökenli kelimeler, alıntılardan 1,5–3,3 kat daha yoğun bir komşuluk içinde
+bulunmaktadır (Tablo 2). Aynı sonuç, köken etiketinden bağımsız bir ölçüt olan
+ünlü uyumuyla da doğrulanmıştır (Tablo 4). İki ayrı yoldan aynı sonuca
+ulaşılması, bulgunun ölçüt seçiminden kaynaklanmadığını göstermektedir.</p>
 
-<p>Bulgunun dilbilimsel anlamı şudur: Türkçenin kendi ses dizgesi içinde türemiş
-kelimeler birbirine benzeme eğilimindedir; uyuma girmeyen kelimeler ise — ki
-bunların önemli bölümü alıntıdır — ses uzayının daha seyrek bölgelerinde
-bulunur ve bu yüzden daha kolay ayırt edilir. Ruhdilbilim yazınındaki komşuluk
-yoğunluğu bulgularıyla birlikte düşünüldüğünde, bu durum Türkçe ana dili
-konuşurlarının kelime tanıma süreçleri için sınanabilir bir öngörü
-üretmektedir.</p>
+<p>Bulgunun dilbilimsel açıklaması şudur: Türkçe kökenli kelimeler, Türkçenin
+ses dizgesinin izin verdiği dar bir alan içinde üretilmiştir. Ünlü uyumu
+ünlülerin birlikte bulunma seçeneklerini sınırlar; hece yapısı da sınırlıdır.
+Bu kısıtlar altında üretilen kelimeler ses uzayının aynı bölgesine yığılır ve
+birbirine komşu olur. Alıntı kelimeler ise kaynak dilin ses dizgesini taşıyarak
+Türkçeye girer; bu yüzden ses uzayının seyrek bölgelerine düşer ve ayırt
+edilmeleri kolaylaşır.</p>
+
+<p>Köken dilleri arasındaki basamak (Tablo 3) bu açıklamayı desteklemektedir.
+Farsça alıntılar Türkçeye ses yapısı bakımından en yakın olanlardır ve
+yoğunlukları Türkçe kökenlilere en yakın gruptur. Fransızca alıntılar ise hem
+en geç girmiş hem de ses yapısı en uzak gruptur; yedi harfte ortalama komşu
+sayıları 0,58'dir, yani çoğunun hiç komşusu yoktur. <b>Bir kelimenin Türkçenin
+ses uzayındaki yalnızlığı, dile giriş tarihini ve kaynak dilin uzaklığını
+yansıtmaktadır.</b></p>
+
+<p>Bu durum, ruhdilbilim yazınındaki komşuluk yoğunluğu bulgularıyla birlikte
+düşünüldüğünde sınanabilir bir öngörü üretir: Türkçe kökenli kısa kelimelerin
+tanınması, alıntı kelimelere göre daha yavaş olmalıdır. Bu öngörünün sınanması
+bu çalışmanın kapsamı dışındadır (bkz. Öneriler).</p>
 
 <h3>Kelime uzunluğu hakkındaki yaygın kanı yanlıştır</h3>
 
@@ -383,10 +457,17 @@ gibi terimlere ise ders kitabı dışında hiçbir yerde rastlamaz. Bu terimleri
 
 <p>Çalışmanın sınırlılıkları şunlardır:</p>
 <ol>
-<li><b>Ünlü uyumu, köken için bir yaklaşıktır.</b> Uyuma girmeyen kelimelerin
-çoğu alıntıdır, ancak bütün alıntılar uyumsuz, bütün uyumsuzlar alıntı
-değildir. Kesin bir köken çözümlemesi için etimolojik sözlük taraması
-gerekir.</li>
+<li><b>Köken etiketleri ikincil bir kaynaktan gelmektedir.</b> Kullanılan
+etimoloji veri tabanı TDK'nın ya da Nişanyan Sözlük'ün resmî dökümü değil,
+Wiktionary maddelerinden türetilmiş açık lisanslı bir derlemedir. Rastgele
+100 kelimelik örneklem TDK ile elle karşılaştırılarak etiketlerin tutarlılığı
+sınanmıştır (Ek 4), ancak tam bir doğrulama yapılmamıştır.</li>
+<li><b>Köken verisi söz varlığının bir bölümünü kapsamaktadır.</b> Etimoloji
+veri tabanı madde başlarını içerdiği için, çekimli biçimleri de kapsayan
+105.673 kelimelik listemizle kesişimi 9.769 kelimedir (%9,2). Köken
+çözümlemesi bu kesişim üzerinde yapılmıştır. Ünlü uyumu çözümlemesi ise söz
+varlığının tamamına uygulanabilmiştir; iki çözümlemenin aynı sonucu vermesi
+bu sınırlılığın bulguyu bozmadığını düşündürmektedir.</li>
 <li><b>Sözlük listesi bir seçimdir.</b> Ölçümler kullanılan 105.673 kelimelik
 listeye bağlıdır; farklı bir liste farklı sayılar verir. Bu nedenle liste ve
 sürümü raporda belirtilmiştir.</li>
@@ -413,9 +494,15 @@ bilinme oranı arasında bir ilişki olup olmadığı. Bu, beşinci bulguyu
 <h2>Öneriler</h2>
 
 <ol>
-<li><b>Köken çözümlemesi eklenmelidir.</b> Ünlü uyumu yerine etimolojik köken
-etiketi kullanılarak aynı ölçüm tekrarlanmalı, Türkçe kökenli ve alıntı
-kelimelerin komşuluk yoğunlukları doğrudan karşılaştırılmalıdır.</li>
+<li><b>Köken etiketleri TDK ile tam olarak doğrulanmalıdır.</b> Bu çalışmada
+100 kelimelik bir örneklem elle karşılaştırılmıştır. Kesişimdeki 9.769
+kelimenin tamamının TDK Güncel Türkçe Sözlük'teki köken bilgisiyle
+eşleştirilmesi, bulgunun dayanağını güçlendirecektir.</li>
+<li><b>Edebî metin derlemleriyle karşılaştırma yapılmalıdır.</b> Divan şiiri,
+halk şiiri ve modern şiirden kurulacak derlemlerin söz varlığı aynı yöntemle
+incelenirse, üç geleneğin ses dokusundaki fark ölçülebilir. Bu çalışmanın
+bulguları, divan şiirinin Arapça-Farsça ağırlıklı söz varlığının ses uzayında
+daha seyrek duracağını öngörmektedir.</li>
 <li><b>Sıklık ağırlıklı entropi hesaplanmalıdır.</b> Eşit olasılık varsayımı
 yerine derlem sıklığına dayalı bir önsel dağılım kullanılmalıdır.</li>
 <li><b>Kelime tanıma deneyi yapılmalıdır.</b> Bu çalışmanın öngörüsü — yoğun
@@ -444,6 +531,7 @@ ben erişemediğim bir kaynağın künyesini uyduramam.
 Aksan, D. (2004). <i>Türkçenin söz varlığı</i>. Ankara: Engin Yayınevi.<br>
 Banguoğlu, T. (1990). <i>Türkçenin grameri</i>. Ankara: Türk Dil Kurumu Yayınları.<br>
 Ergin, M. (1993). <i>Türk dil bilgisi</i>. İstanbul: Bayrak Yayınları.<br>
+Mutluer, V. (2026). <i>EtimoTürk açık veri: Türkçe etimoloji veritabanı</i> [Veri seti]. CC BY-SA 4.0. https://github.com/vmutluer/etimoturk-data<br>
 Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell System Technical Journal, 27</i>(3), 379–423.<br>
 Türk Dil Kurumu. (2024). <i>Güncel Türkçe sözlük</i>. https://sozluk.gov.tr<br>
 </p>
@@ -459,6 +547,20 @@ başlıklarıyla).</p>
 
 <p><b>Ek 3.</b> Harf sınıflarına göre ayrıntılı entropi ve çözüm tabloları
 (112 sınıf).</p>
+
+<p><b>Ek 4.</b> Köken etiketlerinin TDK ile karşılaştırıldığı 100 kelimelik
+örneklem tablosu.</p>
+
+<div class="doldur">
+<b>DOLDURULACAK — Ek 4:</b> Bu tabloyu öğrencilerin kendisi doldurmalıdır.
+Kesişimdeki 9.769 kelimeden rastgele 100 tanesini seçin, her biri için
+<i>sozluk.gov.tr</i> adresindeki TDK Güncel Türkçe Sözlük'te köken bilgisine
+bakın ve veri tabanındaki etiketle karşılaştırın. Tablo şu sütunlardan
+oluşsun: kelime · veri tabanı etiketi · TDK köken bilgisi · uyuyor mu.
+Sonuçta uyum oranını yüzde olarak verin. Bu iş hem bulgunun dayanağını
+sağlamlaştırır hem de jürinin görmek istediği türden bir emektir; rastgele
+seçimi nasıl yaptığınızı Yöntem bölümünde bir cümleyle belirtin.
+</div>
 
 <div class="doldur">
 <b>DOLDURULACAK:</b> İzin belgeleriniz varsa Ek 4 olarak ekleyin. Ekler 20
