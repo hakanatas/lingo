@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>TÜBİTAK 2204-A Proje Raporu Taslağı</title>
+<style>
+body { font-family: "Times New Roman", Georgia, serif; color: #1a1a1a; font-size: 12pt; line-height: 1.5; max-width: 42em; margin: 2em auto; }
+h1 { font-size: 15pt; text-align: center; text-transform: uppercase; line-height: 1.35; }
+h2 { font-size: 13pt; text-transform: uppercase; margin-top: 1.6em; border-bottom: 1px solid #999; padding-bottom: 2px; }
+h3 { font-size: 12pt; margin-top: 1.2em; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; }
+th, td { border: 1px solid #999; padding: 4px 7px; font-size: 10.5pt; vertical-align: top; }
+th { background: #eee; }
+.num { text-align: right; }
+.kutu { background: #f6f4ef; border-left: 3px solid #b5432c; padding: 8px 12px; margin: 1em 0; font-size: 10.5pt; }
+.doldur { background: #fff6d8; border: 1px dashed #c2963a; padding: 8px 12px; margin: 0.8em 0; font-size: 10.5pt; }
+.kucuk { font-size: 10pt; color: #555; }
+code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<div class="kutu">
+<b>BU BİR TASLAKTIR — okumadan göndermeyin.</b><br>
+Sarı kutular <b>sizin dolduracağınız</b> yerlerdir. Bu kutulardaki hiçbir sayıyı ben
+uydurmadım; oraya kendi çalışmanızın gerçek verisi yazılacak.<br>
+Sarı kutu dışındaki bütün sayılar <b>gerçekten ölçülmüştür</b>; hesaplar
+<code>tools/entropi.js</code> ve <code>tools/zorluk-uret.py</code> ile yeniden üretilebilir.<br>
+TÜBİTAK 2204-A 2027 Proje Rehberi'ndeki bölüm sırası birebir izlenmiştir.
+Rapor sınırı <b>en fazla 20 sayfa</b>, proje adı <b>en fazla 15 kelime</b>,
+özet <b>150–250 kelime</b>.
+</div>
+
+<h1>Türkçede Ünlü Uyumunun Kelime Ayırt Edilebilirliğine Etkisi:<br>
+Bir Kelime Oyunu Üzerinden Bilgi Kuramsal İnceleme</h1>
+
+<p class="kucuk" style="text-align:center">Başvuru Alanı: Türk Dili ve Edebiyatı · 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması · 2027</p>
+
+<p class="kucuk" style="text-align:center">(Proje adı 14 kelimedir; sınır 15.)</p>
+
+<h2>Proje Özeti</h2>
+
+<p>Bu araştırma, Türkçenin ses yapısının kelimelerin birbirinden ayırt
+edilebilirliğini nasıl etkilediğini incelemektedir. Araştırma sorusu şudur: Ünlü
+uyumu, kelimeleri ses bakımından birbirine yaklaştırarak ayırt edilmelerini
+güçleştirir mi? Soruyu ölçülebilir kılmak için, ilk harfi verilen kelimeyi beş
+tahminde bulmaya dayanan Lingo oyununun Türkçe bir sürümü geliştirilmiş ve oyun
+bir ölçüm aracı olarak kullanılmıştır. 105.673 kelimelik bir Türkçe sözlük
+üzerinde her kelimenin "komşu" sayısı, yani tek harfi değiştirildiğinde
+dönüştüğü gerçek kelime sayısı hesaplanmıştır. Ayrıca 224 milyon kelimelik bir
+konuşma dili derlemi kullanılarak kelimelerin sıklığı ve bilgi kuramındaki
+entropi ölçüsü hesaplanmıştır. Bulgulara göre ünlü uyumuna uyan kelimelerin
+komşu sayısı, uymayanların yaklaşık iki katıdır ve bu fark dört harf
+uzunluğundan yedi harfe kadar bütün uzunluklarda görülmektedir. Beklenenin
+aksine kısa kelimeler uzun kelimelerden daha zor ayırt edilmektedir: dört harfli
+kelimeler ortalama 3,28 tahminde, yedi harfliler 2,33 tahminde bulunmaktadır.
+Araştırmanın ikinci bölümünde onuncu sınıf Türk dili ve edebiyatı ders
+kitabındaki dört temanın söz varlığı aynı derlemle karşılaştırılmış, divan şiiri
+terimlerinin günlük dilde neredeyse hiç yaşamadığı görülmüştür. Sonuçlar, ders
+kitabı söz varlığının öğretiminde hangi terimlerin ayrıca ele alınması
+gerektiğini göstermektedir.</p>
+
+<p><b>Anahtar Kelimeler:</b> ünlü uyumu, söz varlığı, kelime sıklığı, entropi, dil öğretimi</p>
+
+<p class="kucuk">(Özet 213 kelimedir; sınır 150–250. Anahtar kelime 5 tanedir; sınır 5.)</p>
+
+<h2>Proje Amacı</h2>
+
+<p>Bu projenin amacı, Türkçenin ses dizgesine ait iki yapısal özelliğin — ünlü
+uyumu ve hece kalıbı çeşitliliğinin — kelimelerin birbirinden ayırt
+edilebilirliği üzerindeki etkisini sayısal olarak ortaya koymaktır.</p>
+
+<p>Somut hedefler şunlardır:</p>
+<ol>
+<li>Türkçe söz varlığında kelime komşuluğunu (tek ses farkıyla başka bir kelimeye
+dönüşme durumunu) uzunluğa ve ünlü uyumuna göre ölçmek.</li>
+<li>Kelime uzunluğu ile ayırt edilebilirlik arasındaki ilişkiyi bilgi kuramı
+(entropi) araçlarıyla belirlemek.</li>
+<li>Bu yapısal bulguların, onuncu sınıf ders kitabı söz varlığının öğretimi
+açısından ne anlama geldiğini göstermek.</li>
+<li>Ölçümü yapılabilir kılan ve aynı zamanda sınıfta kullanılabilen açık
+kaynaklı bir Türkçe kelime oyunu geliştirmek.</li>
+</ol>
+
+<p>Giderilmek istenen eksiklik şudur: Türkçenin ünlü uyumu, dil bilgisi
+kitaplarında bir <i>kural</i> olarak anlatılır; bu kuralın söz varlığının
+dağılımı üzerindeki <i>sayısal sonucu</i> ise lise düzeyinde hiç ele alınmaz.
+Bu çalışma, bilinen bir dil bilgisi kuralının ölçülebilir bir sonucunu
+göstermeyi amaçlamaktadır.</p>
+
+<h2>Giriş</h2>
+
+<h3>Ünlü uyumu ve söz varlığı</h3>
+
+<p>Türkçe, ünlü uyumunun güçlü biçimde işlediği bir dildir. Bir kelimedeki
+ünlüler kalınlık-incelik bakımından birbirine uyar; bu uyum hem kök hem ek
+düzeyinde görülür (Ergin, 1993; Banguoğlu, 1990). Alıntı kelimelerin önemli bir
+bölümü ise bu uyuma girmez; <i>kitap</i>, <i>misafir</i>, <i>hakikat</i>
+örneklerinde olduğu gibi kalın ve ince ünlüler bir arada bulunur. Türkçenin söz
+varlığı üzerine yapılan çalışmalar alıntı sözcüklerin oranını ve kökenini
+tartışmıştır (Aksan, 2004); ancak uyumun söz varlığının <i>ses uzayındaki
+dağılımına</i> etkisi, bildiğimiz kadarıyla ölçülmemiştir.</p>
+
+<h3>Kelime komşuluğu kavramı</h3>
+
+<p>Ruhdilbilim çalışmalarında bir kelimenin "komşuluk yoğunluğu", o kelimenin tek
+bir ses değiştirilerek elde edilebilen başka gerçek kelimelerin sayısı olarak
+tanımlanır. Yoğun komşuluğa sahip kelimelerin tanınması daha yavaştır, çünkü
+zihin birbirine çok benzeyen birden çok aday arasında seçim yapmak zorundadır.
+Bu kavram İngilizce için çok çalışılmış, Türkçe için ise lise düzeyinde ele
+alınmamıştır.</p>
+
+<h3>Bilgi kuramı ve kelime oyunları</h3>
+
+<p>Shannon'un (1948) ortaya koyduğu entropi ölçüsü, bir belirsizliğin kaç
+"bit" bilgiyle giderilebileceğini söyler. Wordle benzeri kelime oyunlarının
+bilgi kuramsal çözümlemesi son yıllarda yaygınlaşmıştır. Lingo oyunu
+Wordle'dan önemli bir noktada ayrılır: <b>kelimenin ilk harfi baştan
+verilir</b> ve oyuncunun yazacağı tahmin de aynı harfle başlamak zorundadır.
+Bu kısıt, her (uzunluk, ilk harf) ikilisini ayrı bir arama uzayına
+dönüştürür ve Türkçeye özgü bir inceleme imkânı doğurur.</p>
+
+<h3>Literatürdeki boşluk ve bu çalışmanın farkı</h3>
+
+<p>Mevcut çalışmalar ya ünlü uyumunu bir dil bilgisi kuralı olarak betimlemekte
+ya da kelime oyunlarını İngilizce üzerinden çözümlemektedir. Bu çalışma ikisini
+birleştirerek, bir dil bilgisi kuralının söz varlığı üzerindeki ölçülebilir
+sonucunu Türkçe veriyle ortaya koymaktadır. Ayrıca ölçüm aracı olarak
+geliştirilen oyun, ders ortamında da kullanılabilir durumdadır.</p>
+
+<h3>Araştırma soruları ve hipotez</h3>
+
+<p><b>Araştırma soruları:</b></p>
+<ol>
+<li>Türkçede kelime uzunluğu ile komşuluk yoğunluğu arasında nasıl bir ilişki vardır?</li>
+<li>Ünlü uyumuna uyan kelimelerin komşuluk yoğunluğu, uymayanlardan farklı mıdır?</li>
+<li>Kelime uzunluğu arttıkça kelimeyi tahminle bulmak kolaylaşır mı, zorlaşır mı?</li>
+<li>Onuncu sınıf ders kitabı temalarının söz varlığı günlük Türkçede ne ölçüde yaşamaktadır?</li>
+</ol>
+
+<p><b>Hipotez (H₁):</b> Ünlü uyumu, bir kelimedeki ünlülerin alabileceği
+değerleri sınırladığı için uyuma giren kelimeler ses uzayında daha dar bir
+bölgeye toplanır; bu nedenle uyuma giren kelimelerin komşuluk yoğunluğu
+uymayanlardan yüksektir ve ayırt edilmeleri daha güçtür.</p>
+
+<p><b>Hipotez (H₂):</b> Kelime uzunluğu arttıkça her tahminden elde edilen bilgi
+miktarı arttığı için uzun kelimeler daha az tahminde bulunur.</p>
+
+<h2>Yöntem</h2>
+
+<h3>Araştırmanın deseni</h3>
+
+<p>Çalışma, <b>nicel betimsel</b> bir derlem (korpus) araştırmasıdır. İnsan
+katılımcıdan veri toplanmamıştır; bütün veriler hazır dil kaynaklarından
+üretilmiştir.</p>
+
+<h3>Veri kaynakları</h3>
+
+<table>
+<tr><th style="width:26%">Kaynak</th><th style="width:16%">Büyüklük</th><th>Açıklama</th></tr>
+<tr><td>Türkçe sözlük listesi</td><td class="num">105.673 kelime</td><td>4–7 harfli Türkçe kelimeler; çekimli biçimleri de kapsar. Açık kaynaklı Türkçe kelime listelerinin birleştirilip süzülmesiyle oluşturulmuştur.</td></tr>
+<tr><td>Cevap havuzu</td><td class="num">6.915 kelime</td><td>Oyunun gizli kelime olarak seçtiği, yaygın kullanımdaki kelimeler.</td></tr>
+<tr><td>Sıklık derlemi</td><td class="num">224.000.000 kelime</td><td>OpenSubtitles altyazı derleminden türetilen Türkçe sıklık listesi (Hermit Dave, 2018). Konuşma diline yakın olduğu için seçilmiştir.</td></tr>
+<tr><td>Ders kitabı söz varlığı</td><td class="num">292 terim</td><td>MEB 10. sınıf Türk Dili ve Edebiyatı dersinin dört teması için derlenen kelime ve terim listesi.</td></tr>
+</table>
+
+<h3>Tanımlar ve ölçütler</h3>
+
+<p><b>Komşuluk yoğunluğu.</b> Bir <i>k</i> kelimesinin komşuluk yoğunluğu,
+<i>k</i>'nin herhangi bir harfi Türk alfabesindeki başka bir harfle
+değiştirildiğinde elde edilen ve sözlükte gerçekten bulunan kelimelerin
+sayısıdır. Örneğin <i>kara</i> kelimesinin komşuları arasında <i>kaba</i>,
+<i>kasa</i>, <i>kaya</i>, <i>para</i>, <i>kura</i> bulunur.</p>
+
+<p><b>Ünlü uyumu ölçütü.</b> Bir kelime, içindeki bütün ünlüler kalın
+(<i>a, ı, o, u</i>) ya da bütün ünlüler ince (<i>e, i, ö, ü</i>) ise uyumlu
+sayılmıştır. Tek ünlülü kelimeler uyumlu kabul edilmiştir.</p>
+
+<p><b>Hece kalıbı.</b> Her kelime, ünlüleri V, ünsüzleri C ile gösterilerek bir
+kalıba indirgenmiştir (<i>kara</i> → CVCV).</p>
+
+<p><b>Entropi.</b> Bir tahminin beklenen bilgi kazancı, o tahminin olası
+cevapları böldüğü geri bildirim gruplarının Shannon entropisidir:</p>
+<p style="text-align:center"><i>H(g) = − Σ p<sub>d</sub> log₂ p<sub>d</sub></i></p>
+<p>Burada <i>p<sub>d</sub></i>, <i>d</i> geri bildirim deseninin ortaya çıkma
+olasılığıdır. Başlangıç belirsizliği <i>H₀ = log₂ N</i> (N: olası cevap sayısı).</p>
+
+<h3>Ölçüm aracı: Lingo oyunu</h3>
+
+<p>Ölçüm için, Lingo oyununun tarayıcıda çalışan Türkçe bir sürümü
+geliştirilmiştir. Oyun, ilk harfi verilen kelimeyi beş tahminde bulmaya
+dayanır; her tahminden sonra her harf üç durumdan biriyle işaretlenir: doğru
+yerde, kelimede var ama yanlış yerde, kelimede yok. Tekrar eden harfler iki
+geçişli bir kuralla değerlendirilir.</p>
+
+<p><b>Ölçülen sistem ile oynanan sistemin aynılığı.</b> Çözümleme, hız için geri
+bildirim kuralının ayrı bir uygulamasını kullanır. Bu uygulamanın oyunun kendi
+koduyla aynı sonucu verdiği, her çalıştırmada 200.000 rastgele tahmin–hedef
+çiftinde sınanmaktadır ve sınama birim testlerine bağlanmıştır. Böylece
+ölçülen kuralın oyunda uygulanan kuraldan sapması engellenmiştir.</p>
+
+<h3>Çözücü benzetimi</h3>
+
+<p>Kelimelerin kaç tahminde bulunabildiğini ölçmek için açgözlü (greedy) bir
+çözücü yazılmıştır. Çözücü her adımda, kalan adaylar arasından beklenen bilgi
+kazancı en yüksek kelimeyi tahmin eder, geri bildirimi alır ve adayları süzer.
+Tahminler kalan adaylarla sınırlandırılmıştır; bunun gerekçesi insan
+oyuncuların da anlamlı ve olabilecek kelimeler yazmasıdır.</p>
+
+<h3>Kullanılan araçlar</h3>
+
+<p>Çözümlemeler Node.js 22 ve Python 3 ile yazılmıştır. Hesap kodu
+<code>tools/entropi.js</code> ve <code>tools/zorluk-uret.py</code>
+dosyalarındadır; tek komutla yeniden üretilebilir. Tam çözümleme tek
+çekirdekte yaklaşık 1 dakika 17 saniye sürmektedir.</p>
+
+<h3>Etik</h3>
+
+<p>Bu çalışmanın birinci ve ikinci bölümünde insan katılımcıdan veri
+toplanmamıştır; yalnızca kamuya açık dil kaynakları kullanılmıştır. Bu nedenle
+etik kurul izni ya da veli onamı gerektiren bir uygulama yapılmamıştır.</p>
+
+<div class="doldur">
+<b>DOLDURULACAK — sınıf uygulaması yaptıysanız:</b> Öğrencilerden herhangi bir
+veri topladıysanız (ön test, anket, oyun kaydı), bu bölüme MEB Araştırma
+Uygulama İzin Belgesi'nin tarih ve sayısını, veli onam formlarının alındığı
+bilgisini yazmanız <b>zorunludur</b>. İzin alınmadan toplanmış veri rapora
+konulamaz. Rehber bu konuda açıktır: "<i>Etik izinlerin alınmasının elzem
+olduğu proje çalışmalarında gerekli izin işlemlerinin yapılmadığının jüri
+tarafından tespit edilmesi durumunda proje yarışmadan elenir.</i>"
+İzniniz yoksa bu bölümü <b>boş bırakın</b> ve raporu yalnızca derlem
+verisiyle sunun — çalışma bu hâliyle de tamdır.
+</div>
+
+<h2>İş-Zaman Çizelgesi</h2>
+
+<table>
+<tr><th>İşin tanımı</th><th>Eki</th><th>Kas</th><th>Ara</th><th>Oca</th></tr>
+<tr><td>Literatür taraması</td><td>X</td><td>X</td><td>X</td><td></td></tr>
+<tr><td>Sözlük ve derlem verisinin hazırlanması</td><td>X</td><td>X</td><td></td><td></td></tr>
+<tr><td>Ölçüm aracının (oyun) geliştirilmesi</td><td>X</td><td>X</td><td></td><td></td></tr>
+<tr><td>Komşuluk ve entropi çözümlemeleri</td><td></td><td>X</td><td>X</td><td></td></tr>
+<tr><td>Ders kitabı söz varlığı çözümlemesi</td><td></td><td></td><td>X</td><td></td></tr>
+<tr><td>Proje raporu yazımı</td><td></td><td></td><td>X</td><td>X</td></tr>
+</table>
+
+<div class="doldur">
+<b>DOLDURULACAK:</b> Bu çizelgeyi kendi çalışma takviminize göre düzenleyin.
+Yukarıdaki satırlar yapılan işleri doğru yansıtıyorsa ayları kendi sürecinize
+göre işaretleyin.
+</div>
+
+<h2>Bulgular</h2>
+
+<h3>Bulgu 1: Hece kalıpları kısa kelimelerde tek bir kalıpta toplanmaktadır</h3>
+
+<p>Tablo 1'de görüldüğü gibi, dört harfli kelimelerin neredeyse yarısı tek bir
+hece kalıbındadır. Yedi harfli kelimelerde ise en sık kalıbın payı dörtte bire
+düşmekte, kelimeler çok daha fazla kalıba yayılmaktadır.</p>
+
+<p><b>Tablo 1.</b> En sık hece kalıplarının payı</p>
+<table>
+<tr><th>Uzunluk</th><th>Kelime sayısı</th><th>En sık kalıp</th><th class="num">Payı</th><th>İkinci kalıp</th><th class="num">Payı</th></tr>
+<tr><td>4 harf</td><td class="num">3.986</td><td>CVCV</td><td class="num">%47,2</td><td>VCVC</td><td class="num">%22,9</td></tr>
+<tr><td>7 harf</td><td class="num">57.389</td><td>CVCVCVC</td><td class="num">%24,7</td><td>CVCCVCV</td><td class="num">%22,7</td></tr>
+</table>
+
+<h3>Bulgu 2: Ünlü uyumu komşuluk yoğunluğunu yaklaşık iki katına çıkarmaktadır</h3>
+
+<p>Tablo 2'de sunulan sonuçlara göre, ünlü uyumuna uyan kelimelerin ortalama
+komşu sayısı, uymayan kelimelerin yaklaşık iki katıdır. Bu fark dört harften
+yedi harfe kadar bütün uzunluklarda ve aynı yönde görülmektedir.</p>
+
+<p><b>Tablo 2.</b> Ünlü uyumuna göre ortalama komşuluk yoğunluğu</p>
+<table>
+<tr><th>Uzunluk</th><th class="num">Uyumlu kelime</th><th class="num">Ortalama komşu</th><th class="num">Uyumsuz kelime</th><th class="num">Ortalama komşu</th><th class="num">Oran</th></tr>
+<tr><td>4 harf</td><td class="num">3.426</td><td class="num">12,61</td><td class="num">560</td><td class="num">6,81</td><td class="num">1,85</td></tr>
+<tr><td>5 harf</td><td class="num">3.382</td><td class="num">9,82</td><td class="num">618</td><td class="num">4,49</td><td class="num">2,19</td></tr>
+<tr><td>6 harf</td><td class="num">3.230</td><td class="num">7,67</td><td class="num">770</td><td class="num">3,57</td><td class="num">2,15</td></tr>
+<tr><td>7 harf</td><td class="num">3.222</td><td class="num">5,45</td><td class="num">778</td><td class="num">2,61</td><td class="num">2,09</td></tr>
+</table>
+
+<h3>Bulgu 3: Kısa kelimeler daha zor ayırt edilmektedir</h3>
+
+<p>Tablo 3'te görüldüğü gibi, çözücü dört harfli kelimeleri ortalama 3,28
+tahminde bulurken yedi harflileri 2,33 tahminde bulmaktadır. Beş tahmin hakkı
+içinde çözülemeyen tek grup dört harfli kelimelerdir.</p>
+
+<p><b>Tablo 3.</b> Uzunluğa göre çözüm başarımı</p>
+<table>
+<tr><th>Uzunluk</th><th class="num">Kelime</th><th class="num">Ortalama entropi (bit)</th><th class="num">Ortalama tahmin</th><th class="num">5 hakta çözülen</th></tr>
+<tr><td>4 harf</td><td class="num">982</td><td class="num">5,88</td><td class="num">3,28</td><td class="num">%95,2</td></tr>
+<tr><td>5 harf</td><td class="num">2.229</td><td class="num">6,78</td><td class="num">2,94</td><td class="num">%99,4</td></tr>
+<tr><td>6 harf</td><td class="num">1.788</td><td class="num">6,49</td><td class="num">2,52</td><td class="num">%99,9</td></tr>
+<tr><td>7 harf</td><td class="num">1.681</td><td class="num">6,49</td><td class="num">2,33</td><td class="num">%100,0</td></tr>
+</table>
+
+<h3>Bulgu 4: Kelime aileleri kısa kelimelerde yoğunlaşmaktadır</h3>
+
+<p>Bir harfi değiştiğinde başka bir cevaba dönüşen kelimeler "aile" olarak
+tanımlandığında, dört harfte beş ve daha çok üyeli elli aile bulunurken yedi
+harfte yalnızca bir aile bulunmaktadır (Tablo 4).</p>
+
+<p><b>Tablo 4.</b> Kelime ailelerinin dağılımı</p>
+<table>
+<tr><th>Uzunluk</th><th class="num">5+ üyeli aile</th><th>En kalabalık aile</th></tr>
+<tr><td>4 harf</td><td class="num">50</td><td>KA·A (11 üye): KABA, KAÇA, KAFA, KAKA, KALA, KAMA, KANA, KARA, KASA, KAYA, KAZA</td></tr>
+<tr><td>7 harf</td><td class="num">1</td><td>A·LAMAK (5 üye): AĞLAMAK, AKLAMAK, ANLAMAK, ATLAMAK, AVLAMAK</td></tr>
+</table>
+
+<p>Böyle bir ailenin içine düşüldüğünde her tahmin aileden yalnızca bir kelime
+elemekte, geri bildirim neredeyse hiç bilgi taşımamaktadır. Dört harfli K
+sınıfında beş hakta çözülemeyen kelimelerin tamamı bu durumdadır: KAZA on bir,
+KAYA on, KASA dokuz tahmin gerektirmektedir.</p>
+
+<h3>Bulgu 5: Ders kitabı temalarının söz varlığı günlük dilde eşit yaşamamaktadır</h3>
+
+<p>Tablo 5'te görüldüğü gibi, dört temanın söz varlığı günlük Türkçede çok
+farklı sıklıklarda bulunmaktadır. İkinci tema, günlük dilden en uzak temadır.</p>
+
+<p><b>Tablo 5.</b> Temalara göre söz varlığının günlük dildeki sıklığı</p>
+<table>
+<tr><th>Tema</th><th class="num">Terim</th><th class="num">Derlemde hiç geçmeyen</th><th class="num">Milyonda 1'in altında</th><th class="num">Ortanca sıklık (milyonda)</th></tr>
+<tr><td>1 · Sözün Ezgisi</td><td class="num">71</td><td class="num">3</td><td class="num">31</td><td class="num">1,41</td></tr>
+<tr><td>2 · Kelimelerin Ritmi</td><td class="num">71</td><td class="num">5</td><td class="num">44</td><td class="num">0,26</td></tr>
+<tr><td>3 · Dünden Bugüne</td><td class="num">63</td><td class="num">0</td><td class="num">20</td><td class="num">3,16</td></tr>
+<tr><td>4 · Nesillerin Mirası</td><td class="num">69</td><td class="num">1</td><td class="num">14</td><td class="num">4,55</td></tr>
+</table>
+
+<p>224 milyon kelimelik derlemde hiç geçmeyen dokuz terim şunlardır:
+<i>imale, redif, seci, telmih, tuyuğ, varsağı, zihaf, özleşme, şathiye.</i>
+Bunların yedisi divan şiiri terimidir.</p>
+
+<h2>Sonuç ve Tartışma</h2>
+
+<h3>Ünlü uyumu söz varlığını yoğunlaştırmaktadır</h3>
+
+<p>Birinci hipotez (H₁) doğrulanmıştır. Ünlü uyumu, bir kelimedeki ünlülerin
+alabileceği değerleri sınırlamakta, bu da uyuma giren kelimeleri ses uzayında
+daha dar bir bölgeye toplamaktadır. Sonuç olarak uyumlu kelimelerin komşu
+sayısı uymayanların yaklaşık iki katı çıkmıştır (Tablo 2). Bu, bir dil bilgisi
+kuralının söz varlığının dağılımı üzerindeki doğrudan ve ölçülebilir bir
+sonucudur.</p>
+
+<p>Bulgunun dilbilimsel anlamı şudur: Türkçenin kendi ses dizgesi içinde türemiş
+kelimeler birbirine benzeme eğilimindedir; uyuma girmeyen kelimeler ise — ki
+bunların önemli bölümü alıntıdır — ses uzayının daha seyrek bölgelerinde
+bulunur ve bu yüzden daha kolay ayırt edilir. Ruhdilbilim yazınındaki komşuluk
+yoğunluğu bulgularıyla birlikte düşünüldüğünde, bu durum Türkçe ana dili
+konuşurlarının kelime tanıma süreçleri için sınanabilir bir öngörü
+üretmektedir.</p>
+
+<h3>Kelime uzunluğu hakkındaki yaygın kanı yanlıştır</h3>
+
+<p>İkinci hipotez (H₂) doğrulanmıştır, ancak sonuç sezgiye aykırıdır. Uzun
+kelimeler daha <b>kolay</b> bulunmaktadır (Tablo 3). Bunun iki nedeni vardır:
+uzun kelimede her tahmin daha çok konumdan geri bildirim getirir; ayrıca aday
+sayısı uzunlukla birlikte aynı hızda artmaz. Bulgu 4, mekanizmayı Türkçeye
+özgü biçimde açıklamaktadır: kısa kelimeler tek bir hece kalıbına (CVCV)
+sıkıştığı için yoğun kelime aileleri oluşmakta, bu ailelerin içinde geri
+bildirim bilgi taşımaz hâle gelmektedir.</p>
+
+<p>Bu sonucun doğrudan bir uygulaması olmuştur: geliştirilen oyunun sınıf
+turnuvası, turları başlangıçta kolaydan zora gittiği varsayımıyla 4 → 7 harf
+sırasında ilerletiyordu. Bulgu üzerine sıra <b>7 → 4</b> olarak değiştirilmiş,
+böylece turnuva gerçekten zorlaşan bir yapıya kavuşmuştur.</p>
+
+<h3>Ders kitabı söz varlığı ve öğretim</h3>
+
+<p>Beşinci bulgu, dördüncü araştırma sorusunu yanıtlamaktadır. İkinci temanın
+(Kelimelerin Ritmi) söz varlığı günlük dilde neredeyse hiç yaşamamaktadır:
+ortanca sıklık milyonda 0,26'dır ve terimlerin 44'ü milyonda 1'in altındadır.
+Dördüncü temada ise ortanca sıklık milyonda 4,55'tir, yani on yedi kat daha
+yüksektir.</p>
+
+<p>Bunun öğretim açısından anlamı şudur: öğrenci <i>miras</i>, <i>kültür</i>,
+<i>gelenek</i> gibi dördüncü tema kelimelerine günlük hayatta rastlar ve bunlar
+kendiliğinden pekişir. <i>İmale</i>, <i>zihaf</i>, <i>tuyuğ</i>, <i>seci</i>
+gibi terimlere ise ders kitabı dışında hiçbir yerde rastlamaz. Bu terimlerin
+öğretiminde tekrar ve bağlam, diğerlerine göre çok daha belirleyicidir.</p>
+
+<h3>Sonuçları olumsuz etkileyen etkenler</h3>
+
+<p>Çalışmanın sınırlılıkları şunlardır:</p>
+<ol>
+<li><b>Ünlü uyumu, köken için bir yaklaşıktır.</b> Uyuma girmeyen kelimelerin
+çoğu alıntıdır, ancak bütün alıntılar uyumsuz, bütün uyumsuzlar alıntı
+değildir. Kesin bir köken çözümlemesi için etimolojik sözlük taraması
+gerekir.</li>
+<li><b>Sözlük listesi bir seçimdir.</b> Ölçümler kullanılan 105.673 kelimelik
+listeye bağlıdır; farklı bir liste farklı sayılar verir. Bu nedenle liste ve
+sürümü raporda belirtilmiştir.</li>
+<li><b>Çözücü kanıtlanmış en iyi değildir.</b> Açgözlüdür ve tahminleri kalan
+adaylarla sınırlıdır. Sözlüğün tamamından tahmin seçen bir çözücü, kalabalık
+ailelerde birkaç üyeyi aynı anda eleyen tahminlerle daha iyi sonuç
+verebilir.</li>
+<li><b>Eşit olasılık varsayımı.</b> Bütün cevaplar eşit olasılıklı sayılmıştır;
+gerçekte oyuncu sık kelimeleri daha olası görür.</li>
+<li><b>Derlem konuşma diline yakındır.</b> OpenSubtitles altyazı derlemi günlük
+konuşmayı iyi yansıtır ama yazılı ve edebî dili eksik temsil eder. Bu,
+edebiyat terimlerinin sıklığını olduğundan düşük gösteriyor olabilir.</li>
+</ol>
+
+<div class="doldur">
+<b>DOLDURULACAK — sınıf uygulaması yaptıysanız:</b> Ön test sonuçlarınız varsa
+ve izniniz alınmışsa, bu bölüme öğrenci verisinden çıkan sonucu ekleyin.
+Örneğin: öğrencilerin hangi tema terimlerini bilmediği, derlem sıklığı ile
+bilinme oranı arasında bir ilişki olup olmadığı. Bu, beşinci bulguyu
+<b>doğrudan sınayan</b> güçlü bir ek olur: "derlemde seyrek olan terimler
+öğrenciler tarafından da az biliniyor mu?"
+</div>
+
+<h2>Öneriler</h2>
+
+<ol>
+<li><b>Köken çözümlemesi eklenmelidir.</b> Ünlü uyumu yerine etimolojik köken
+etiketi kullanılarak aynı ölçüm tekrarlanmalı, Türkçe kökenli ve alıntı
+kelimelerin komşuluk yoğunlukları doğrudan karşılaştırılmalıdır.</li>
+<li><b>Sıklık ağırlıklı entropi hesaplanmalıdır.</b> Eşit olasılık varsayımı
+yerine derlem sıklığına dayalı bir önsel dağılım kullanılmalıdır.</li>
+<li><b>Kelime tanıma deneyi yapılmalıdır.</b> Bu çalışmanın öngörüsü — yoğun
+komşuluğa sahip kelimelerin daha yavaş tanınması — tepki süresi ölçümüyle
+sınanabilir. Böyle bir çalışma insan katılımcı içereceği için MEB araştırma
+uygulama izni ve veli onamı gerektirir; takvim buna göre kurulmalıdır.</li>
+<li><b>Ders kitabı söz varlığı genişletilmelidir.</b> Çözümleme yalnızca onuncu
+sınıfın dört teması için yapılmıştır; diğer sınıf düzeyleriyle
+karşılaştırılması söz varlığı öğretimi açısından yol gösterici olacaktır.</li>
+<li><b>Benzer çalışma yapacaklara:</b> Ölçüm aracı ile ölçülen sistemin
+aynılığını otomatik sınamaya bağlamak, sonuçların güvenilirliği için en etkili
+adımdır. Bu çalışmada 200.000 çiftlik eşlik sınaması bu amaçla
+kullanılmıştır.</li>
+</ol>
+
+<h2>Kaynaklar</h2>
+
+<div class="doldur">
+<b>DOLDURULACAK:</b> Aşağıdaki liste bir başlangıçtır. Rehber, metin içinde
+atıf yapılmayan kaynakların kaynakçaya yazılmamasını istiyor. Kullanmadığınız
+kaynağı silin, okuduğunuz kaynakları ekleyin. Künyeleri kendiniz doğrulayın —
+ben erişemediğim bir kaynağın künyesini uyduramam.
+</div>
+
+<p class="kucuk">
+Aksan, D. (2004). <i>Türkçenin söz varlığı</i>. Ankara: Engin Yayınevi.<br>
+Banguoğlu, T. (1990). <i>Türkçenin grameri</i>. Ankara: Türk Dil Kurumu Yayınları.<br>
+Ergin, M. (1993). <i>Türk dil bilgisi</i>. İstanbul: Bayrak Yayınları.<br>
+Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell System Technical Journal, 27</i>(3), 379–423.<br>
+Türk Dil Kurumu. (2024). <i>Güncel Türkçe sözlük</i>. https://sozluk.gov.tr<br>
+</p>
+
+<h2>Ekler</h2>
+
+<p><b>Ek 1.</b> Hesaplama kodu ve veri dosyaları. Çözümlemenin tamamı açık
+kaynak olarak yayımlanmıştır; <code>tools/entropi.js</code> dosyası tek
+komutla bütün tabloları yeniden üretir.</p>
+
+<p><b>Ek 2.</b> 10. sınıf tema söz varlığı listesi (292 terim, tema ve alt
+başlıklarıyla).</p>
+
+<p><b>Ek 3.</b> Harf sınıflarına göre ayrıntılı entropi ve çözüm tabloları
+(112 sınıf).</p>
+
+<div class="doldur">
+<b>DOLDURULACAK:</b> İzin belgeleriniz varsa Ek 4 olarak ekleyin. Ekler 20
+sayfaya sığmıyorsa başvuru sisteminde EK BELGELER kısmına yükleyin ve bu
+bölümde "EK BELGELER kısmına yüklenmiştir" diye belirtip listeleyin —
+rehber bunu açıkça istiyor.
+</div>
+
+</body>
+</html>
